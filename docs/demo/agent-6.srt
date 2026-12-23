@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:04,000
+Agent 6 died with food in its inventory.
+Why didn’t it eat?
+
+2
+00:00:04,000 --> 00:00:08,000
+Rewind to tick 33.
+It harvested one unit of food.
+
+3
+00:00:08,000 --> 00:00:13,000
+Eating was legal. The trained policy
+ranked resting higher.
+
+4
+00:00:13,000 --> 00:00:18,000
+Energy fell from 19 to 1. All 19 choices
+used the same Q-table row.
+
+5
+00:00:18,000 --> 00:00:22,000
+Rest gave it one energy. Each tick cost two.
+At tick 52, it ran out.
+
+6
+00:00:22,000 --> 00:00:28,000
+Training helped agents last longer.
+After 100 ticks, both Q-learning groups were extinct.
+
+7
+00:00:28,000 --> 00:00:33,000
+Fixed rules kept 292 of 300 agents alive.
+Survival was identical without the food shock.
+
+8
+00:00:33,000 --> 00:00:39,000
+Would you change the energy buckets?
+Open Decision Replay and inspect row 35.

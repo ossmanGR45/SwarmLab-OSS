@@ -1,0 +1,6 @@
+# Keep the raw recording embedded by Vite identical on Windows and Linux.
+frontend/src/decisionReplay.json text eol=lf
+LICENSE text eol=lf
+NOTICE text eol=lf
+backend/LICENSE text eol=lf
+backend/NOTICE text eol=lf

@@ -1,0 +1,7828 @@
+{
+  "schema_version": 1,
+  "raw_sha256": "6aa5cf28af4d4c485479090d5b6c315a28ed2b2cd363c03b2c3425ab019933b5",
+  "provenance": {
+    "backend_tree": "2cf0ecdcceb9162a8d74221cac4f8eceb66aa230",
+    "build": {
+      "dependency_lock_sha256": "c3faea4fdbdb1a1cf20e0326318e1546e262ab3d5e57e4d1addbe6bf7be0d98b",
+      "machine": "AMD64",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+      "python": "3.14.6",
+      "source_revision": "8435688f29666b161ef2403eceebce03aae753d5",
+      "swarmlab": "0.0.0"
+    },
+    "freeze_sha256": "772b737b30997977b333d8ae8852aecf4e5fd59d0dd534c81b7c80470ff7207d",
+    "hardware": {
+      "cpu_model": "AMD Ryzen 5 7535HS with Radeon Graphics",
+      "logical_cpus": 12,
+      "total_memory_bytes": 16452968448
+    },
+    "plan_sha256": "64a4b2b61d84303583e6412e1d360e27eee57ed90c2f5c90a2dfdfb0289e4d08",
+    "schema_version": 1,
+    "tracked_source_dirty": false,
+    "versions": {
+      "event_ruleset": 1,
+      "metrics": 1,
+      "q_algorithm": 1,
+      "q_encoding": 1,
+      "reward": 1,
+      "rng": 1,
+      "world_ruleset": 1
+    }
+  },
+  "outcome_denominators": {
+    "horizon_survival": 10,
+    "mean_survival": 1000
+  },
+  "groups": [
+    {
+      "scenario": "control",
+      "condition": "random",
+      "outcomes": {
+        "horizon_survival": {
+          "count": 30,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "mean_survival": {
+          "count": 30,
+          "mean": 0.45466666666666666,
+          "median": 0.453,
+          "q25": 0.434,
+          "q75": 0.475,
+          "minimum": 0.424,
+          "maximum": 0.497
+        }
+      },
+      "statuses": {
+        "completed": 30
+      },
+      "terminal_reasons": {
+        "extinction": 30
+      },
+      "recovery_counts": {
+        "no_shock": 30
+      },
+      "recovery_median_ticks": null
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "outcomes": {
+        "horizon_survival": {
+          "count": 30,
+          "mean": 0.9733333333333334,
+          "median": 1.0,
+          "q25": 1.0,
+          "q75": 1.0,
+          "minimum": 0.8,
+          "maximum": 1.0
+        },
+        "mean_survival": {
+          "count": 30,
+          "mean": 0.9906666666666667,
+          "median": 1.0,
+          "q25": 1.0,
+          "q75": 1.0,
+          "minimum": 0.93,
+          "maximum": 1.0
+        }
+      },
+      "statuses": {
+        "completed": 30
+      },
+      "terminal_reasons": {
+        "time_limit": 30
+      },
+      "recovery_counts": {
+        "no_shock": 30
+      },
+      "recovery_median_ticks": null
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "outcomes": {
+        "horizon_survival": {
+          "count": 30,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "mean_survival": {
+          "count": 30,
+          "mean": 0.33,
+          "median": 0.33,
+          "q25": 0.33,
+          "q75": 0.33,
+          "minimum": 0.33,
+          "maximum": 0.33
+        }
+      },
+      "statuses": {
+        "completed": 30
+      },
+      "terminal_reasons": {
+        "extinction": 30
+      },
+      "recovery_counts": {
+        "no_shock": 30
+      },
+      "recovery_median_ticks": null
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "outcomes": {
+        "horizon_survival": {
+          "count": 30,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "mean_survival": {
+          "count": 30,
+          "mean": 0.5906333333333333,
+          "median": 0.591,
+          "q25": 0.584,
+          "q75": 0.599,
+          "minimum": 0.551,
+          "maximum": 0.622
+        }
+      },
+      "statuses": {
+        "completed": 30
+      },
+      "terminal_reasons": {
+        "extinction": 30
+      },
+      "recovery_counts": {
+        "no_shock": 30
+      },
+      "recovery_median_ticks": null
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "outcomes": {
+        "horizon_survival": {
+          "count": 30,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "mean_survival": {
+          "count": 30,
+          "mean": 0.45466666666666666,
+          "median": 0.453,
+          "q25": 0.434,
+          "q75": 0.475,
+          "minimum": 0.424,
+          "maximum": 0.497
+        }
+      },
+      "statuses": {
+        "completed": 30
+      },
+      "terminal_reasons": {
+        "extinction": 30
+      },
+      "recovery_counts": {
+        "extinction": 30
+      },
+      "recovery_median_ticks": null
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "outcomes": {
+        "horizon_survival": {
+          "count": 30,
+          "mean": 0.9733333333333334,
+          "median": 1.0,
+          "q25": 1.0,
+          "q75": 1.0,
+          "minimum": 0.8,
+          "maximum": 1.0
+        },
+        "mean_survival": {
+          "count": 30,
+          "mean": 0.9906666666666667,
+          "median": 1.0,
+          "q25": 1.0,
+          "q75": 1.0,
+          "minimum": 0.93,
+          "maximum": 1.0
+        }
+      },
+      "statuses": {
+        "completed": 30
+      },
+      "terminal_reasons": {
+        "time_limit": 30
+      },
+      "recovery_counts": {
+        "not_observed_by_horizon": 30
+      },
+      "recovery_median_ticks": null
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "outcomes": {
+        "horizon_survival": {
+          "count": 30,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "mean_survival": {
+          "count": 30,
+          "mean": 0.33,
+          "median": 0.33,
+          "q25": 0.33,
+          "q75": 0.33,
+          "minimum": 0.33,
+          "maximum": 0.33
+        }
+      },
+      "statuses": {
+        "completed": 30
+      },
+      "terminal_reasons": {
+        "extinction": 30
+      },
+      "recovery_counts": {
+        "extinction": 30
+      },
+      "recovery_median_ticks": null
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "outcomes": {
+        "horizon_survival": {
+          "count": 30,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "mean_survival": {
+          "count": 30,
+          "mean": 0.5906333333333333,
+          "median": 0.591,
+          "q25": 0.584,
+          "q75": 0.599,
+          "minimum": 0.551,
+          "maximum": 0.622
+        }
+      },
+      "statuses": {
+        "completed": 30
+      },
+      "terminal_reasons": {
+        "extinction": 30
+      },
+      "recovery_counts": {
+        "extinction": 30
+      },
+      "recovery_median_ticks": null
+    }
+  ],
+  "contrasts": [
+    {
+      "scenario": "control",
+      "candidate": "frozen",
+      "reference": "untrained",
+      "outcome": "horizon_survival",
+      "denominator": 10,
+      "complete_pairs": 30,
+      "missing_roots": [],
+      "mean_difference": 0.0,
+      "bootstrap_interval": [
+        0.0,
+        0.0
+      ],
+      "pairs": [
+        {
+          "seed": "189176112453944855",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "8232071882132087640",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "15094393635807258850",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "6944548255901416670",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "8848124376963865371",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "1619571242256936355",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "5437600989306202444",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "7368756889828654462",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "17870477120110313237",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "4291974546646364478",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "14405173525108577623",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "14577182946610981786",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "6072242356026290161",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "4817617398461231370",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2434381051696959901",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2910909439658776308",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "9313154870929969877",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2069374342418675219",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "10052423582289818691",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "1114182101515236382",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "6124493344667408549",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "17840198103320776073",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2352629072203471930",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "16654875652509849571",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "12388920715969776005",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "14938334733072333525",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "10914809511228508572",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "11557885522336586308",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2830748599833677211",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "12579132094028755308",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        }
+      ]
+    },
+    {
+      "scenario": "control",
+      "candidate": "frozen",
+      "reference": "untrained",
+      "outcome": "mean_survival",
+      "denominator": 1000,
+      "complete_pairs": 30,
+      "missing_roots": [],
+      "mean_difference": 0.26063333333333333,
+      "bootstrap_interval": [
+        0.2551,
+        0.266
+      ],
+      "pairs": [
+        {
+          "seed": "189176112453944855",
+          "candidate": 590,
+          "reference": 330,
+          "difference": 260
+        },
+        {
+          "seed": "8232071882132087640",
+          "candidate": 571,
+          "reference": 330,
+          "difference": 241
+        },
+        {
+          "seed": "15094393635807258850",
+          "candidate": 596,
+          "reference": 330,
+          "difference": 266
+        },
+        {
+          "seed": "6944548255901416670",
+          "candidate": 606,
+          "reference": 330,
+          "difference": 276
+        },
+        {
+          "seed": "8848124376963865371",
+          "candidate": 584,
+          "reference": 330,
+          "difference": 254
+        },
+        {
+          "seed": "1619571242256936355",
+          "candidate": 617,
+          "reference": 330,
+          "difference": 287
+        },
+        {
+          "seed": "5437600989306202444",
+          "candidate": 591,
+          "reference": 330,
+          "difference": 261
+        },
+        {
+          "seed": "7368756889828654462",
+          "candidate": 598,
+          "reference": 330,
+          "difference": 268
+        },
+        {
+          "seed": "17870477120110313237",
+          "candidate": 591,
+          "reference": 330,
+          "difference": 261
+        },
+        {
+          "seed": "4291974546646364478",
+          "candidate": 591,
+          "reference": 330,
+          "difference": 261
+        },
+        {
+          "seed": "14405173525108577623",
+          "candidate": 592,
+          "reference": 330,
+          "difference": 262
+        },
+        {
+          "seed": "14577182946610981786",
+          "candidate": 622,
+          "reference": 330,
+          "difference": 292
+        },
+        {
+          "seed": "6072242356026290161",
+          "candidate": 587,
+          "reference": 330,
+          "difference": 257
+        },
+        {
+          "seed": "4817617398461231370",
+          "candidate": 600,
+          "reference": 330,
+          "difference": 270
+        },
+        {
+          "seed": "2434381051696959901",
+          "candidate": 596,
+          "reference": 330,
+          "difference": 266
+        },
+        {
+          "seed": "2910909439658776308",
+          "candidate": 605,
+          "reference": 330,
+          "difference": 275
+        },
+        {
+          "seed": "9313154870929969877",
+          "candidate": 588,
+          "reference": 330,
+          "difference": 258
+        },
+        {
+          "seed": "2069374342418675219",
+          "candidate": 591,
+          "reference": 330,
+          "difference": 261
+        },
+        {
+          "seed": "10052423582289818691",
+          "candidate": 570,
+          "reference": 330,
+          "difference": 240
+        },
+        {
+          "seed": "1114182101515236382",
+          "candidate": 551,
+          "reference": 330,
+          "difference": 221
+        },
+        {
+          "seed": "6124493344667408549",
+          "candidate": 576,
+          "reference": 330,
+          "difference": 246
+        },
+        {
+          "seed": "17840198103320776073",
+          "candidate": 588,
+          "reference": 330,
+          "difference": 258
+        },
+        {
+          "seed": "2352629072203471930",
+          "candidate": 585,
+          "reference": 330,
+          "difference": 255
+        },
+        {
+          "seed": "16654875652509849571",
+          "candidate": 572,
+          "reference": 330,
+          "difference": 242
+        },
+        {
+          "seed": "12388920715969776005",
+          "candidate": 606,
+          "reference": 330,
+          "difference": 276
+        },
+        {
+          "seed": "14938334733072333525",
+          "candidate": 592,
+          "reference": 330,
+          "difference": 262
+        },
+        {
+          "seed": "10914809511228508572",
+          "candidate": 614,
+          "reference": 330,
+          "difference": 284
+        },
+        {
+          "seed": "11557885522336586308",
+          "candidate": 570,
+          "reference": 330,
+          "difference": 240
+        },
+        {
+          "seed": "2830748599833677211",
+          "candidate": 580,
+          "reference": 330,
+          "difference": 250
+        },
+        {
+          "seed": "12579132094028755308",
+          "candidate": 599,
+          "reference": 330,
+          "difference": 269
+        }
+      ]
+    },
+    {
+      "scenario": "control",
+      "candidate": "frozen",
+      "reference": "heuristic",
+      "outcome": "horizon_survival",
+      "denominator": 10,
+      "complete_pairs": 30,
+      "missing_roots": [],
+      "mean_difference": -0.9733333333333334,
+      "bootstrap_interval": [
+        -0.99,
+        -0.95
+      ],
+      "pairs": [
+        {
+          "seed": "189176112453944855",
+          "candidate": 0,
+          "reference": 9,
+          "difference": -9
+        },
+        {
+          "seed": "8232071882132087640",
+          "candidate": 0,
+          "reference": 9,
+          "difference": -9
+        },
+        {
+          "seed": "15094393635807258850",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "6944548255901416670",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "8848124376963865371",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "1619571242256936355",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "5437600989306202444",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "7368756889828654462",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "17870477120110313237",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "4291974546646364478",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "14405173525108577623",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "14577182946610981786",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "6072242356026290161",
+          "candidate": 0,
+          "reference": 8,
+          "difference": -8
+        },
+        {
+          "seed": "4817617398461231370",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "2434381051696959901",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "2910909439658776308",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "9313154870929969877",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "2069374342418675219",
+          "candidate": 0,
+          "reference": 9,
+          "difference": -9
+        },
+        {
+          "seed": "10052423582289818691",
+          "candidate": 0,
+          "reference": 8,
+          "difference": -8
+        },
+        {
+          "seed": "1114182101515236382",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "6124493344667408549",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "17840198103320776073",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "2352629072203471930",
+          "candidate": 0,
+          "reference": 9,
+          "difference": -9
+        },
+        {
+          "seed": "16654875652509849571",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "12388920715969776005",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "14938334733072333525",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "10914809511228508572",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "11557885522336586308",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "2830748599833677211",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "12579132094028755308",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        }
+      ]
+    },
+    {
+      "scenario": "control",
+      "candidate": "frozen",
+      "reference": "heuristic",
+      "outcome": "mean_survival",
+      "denominator": 1000,
+      "complete_pairs": 30,
+      "missing_roots": [],
+      "mean_difference": -0.40003333333333335,
+      "bootstrap_interval": [
+        -0.4074333333333333,
+        -0.39226666666666665
+      ],
+      "pairs": [
+        {
+          "seed": "189176112453944855",
+          "candidate": 590,
+          "reference": 965,
+          "difference": -375
+        },
+        {
+          "seed": "8232071882132087640",
+          "candidate": 571,
+          "reference": 965,
+          "difference": -394
+        },
+        {
+          "seed": "15094393635807258850",
+          "candidate": 596,
+          "reference": 1000,
+          "difference": -404
+        },
+        {
+          "seed": "6944548255901416670",
+          "candidate": 606,
+          "reference": 1000,
+          "difference": -394
+        },
+        {
+          "seed": "8848124376963865371",
+          "candidate": 584,
+          "reference": 1000,
+          "difference": -416
+        },
+        {
+          "seed": "1619571242256936355",
+          "candidate": 617,
+          "reference": 1000,
+          "difference": -383
+        },
+        {
+          "seed": "5437600989306202444",
+          "candidate": 591,
+          "reference": 1000,
+          "difference": -409
+        },
+        {
+          "seed": "7368756889828654462",
+          "candidate": 598,
+          "reference": 1000,
+          "difference": -402
+        },
+        {
+          "seed": "17870477120110313237",
+          "candidate": 591,
+          "reference": 1000,
+          "difference": -409
+        },
+        {
+          "seed": "4291974546646364478",
+          "candidate": 591,
+          "reference": 1000,
+          "difference": -409
+        },
+        {
+          "seed": "14405173525108577623",
+          "candidate": 592,
+          "reference": 1000,
+          "difference": -408
+        },
+        {
+          "seed": "14577182946610981786",
+          "candidate": 622,
+          "reference": 1000,
+          "difference": -378
+        },
+        {
+          "seed": "6072242356026290161",
+          "candidate": 587,
+          "reference": 930,
+          "difference": -343
+        },
+        {
+          "seed": "4817617398461231370",
+          "candidate": 600,
+          "reference": 1000,
+          "difference": -400
+        },
+        {
+          "seed": "2434381051696959901",
+          "candidate": 596,
+          "reference": 1000,
+          "difference": -404
+        },
+        {
+          "seed": "2910909439658776308",
+          "candidate": 605,
+          "reference": 1000,
+          "difference": -395
+        },
+        {
+          "seed": "9313154870929969877",
+          "candidate": 588,
+          "reference": 1000,
+          "difference": -412
+        },
+        {
+          "seed": "2069374342418675219",
+          "candidate": 591,
+          "reference": 965,
+          "difference": -374
+        },
+        {
+          "seed": "10052423582289818691",
+          "candidate": 570,
+          "reference": 930,
+          "difference": -360
+        },
+        {
+          "seed": "1114182101515236382",
+          "candidate": 551,
+          "reference": 1000,
+          "difference": -449
+        },
+        {
+          "seed": "6124493344667408549",
+          "candidate": 576,
+          "reference": 1000,
+          "difference": -424
+        },
+        {
+          "seed": "17840198103320776073",
+          "candidate": 588,
+          "reference": 1000,
+          "difference": -412
+        },
+        {
+          "seed": "2352629072203471930",
+          "candidate": 585,
+          "reference": 965,
+          "difference": -380
+        },
+        {
+          "seed": "16654875652509849571",
+          "candidate": 572,
+          "reference": 1000,
+          "difference": -428
+        },
+        {
+          "seed": "12388920715969776005",
+          "candidate": 606,
+          "reference": 1000,
+          "difference": -394
+        },
+        {
+          "seed": "14938334733072333525",
+          "candidate": 592,
+          "reference": 1000,
+          "difference": -408
+        },
+        {
+          "seed": "10914809511228508572",
+          "candidate": 614,
+          "reference": 1000,
+          "difference": -386
+        },
+        {
+          "seed": "11557885522336586308",
+          "candidate": 570,
+          "reference": 1000,
+          "difference": -430
+        },
+        {
+          "seed": "2830748599833677211",
+          "candidate": 580,
+          "reference": 1000,
+          "difference": -420
+        },
+        {
+          "seed": "12579132094028755308",
+          "candidate": 599,
+          "reference": 1000,
+          "difference": -401
+        }
+      ]
+    },
+    {
+      "scenario": "control",
+      "candidate": "frozen",
+      "reference": "random",
+      "outcome": "horizon_survival",
+      "denominator": 10,
+      "complete_pairs": 30,
+      "missing_roots": [],
+      "mean_difference": 0.0,
+      "bootstrap_interval": [
+        0.0,
+        0.0
+      ],
+      "pairs": [
+        {
+          "seed": "189176112453944855",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "8232071882132087640",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "15094393635807258850",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "6944548255901416670",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "8848124376963865371",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "1619571242256936355",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "5437600989306202444",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "7368756889828654462",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "17870477120110313237",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "4291974546646364478",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "14405173525108577623",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "14577182946610981786",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "6072242356026290161",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "4817617398461231370",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2434381051696959901",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2910909439658776308",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "9313154870929969877",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2069374342418675219",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "10052423582289818691",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "1114182101515236382",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "6124493344667408549",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "17840198103320776073",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2352629072203471930",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "16654875652509849571",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "12388920715969776005",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "14938334733072333525",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "10914809511228508572",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "11557885522336586308",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2830748599833677211",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "12579132094028755308",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        }
+      ]
+    },
+    {
+      "scenario": "control",
+      "candidate": "frozen",
+      "reference": "random",
+      "outcome": "mean_survival",
+      "denominator": 1000,
+      "complete_pairs": 30,
+      "missing_roots": [],
+      "mean_difference": 0.13596666666666668,
+      "bootstrap_interval": [
+        0.1266,
+        0.1446
+      ],
+      "pairs": [
+        {
+          "seed": "189176112453944855",
+          "candidate": 590,
+          "reference": 451,
+          "difference": 139
+        },
+        {
+          "seed": "8232071882132087640",
+          "candidate": 571,
+          "reference": 462,
+          "difference": 109
+        },
+        {
+          "seed": "15094393635807258850",
+          "candidate": 596,
+          "reference": 453,
+          "difference": 143
+        },
+        {
+          "seed": "6944548255901416670",
+          "candidate": 606,
+          "reference": 458,
+          "difference": 148
+        },
+        {
+          "seed": "8848124376963865371",
+          "candidate": 584,
+          "reference": 434,
+          "difference": 150
+        },
+        {
+          "seed": "1619571242256936355",
+          "candidate": 617,
+          "reference": 430,
+          "difference": 187
+        },
+        {
+          "seed": "5437600989306202444",
+          "candidate": 591,
+          "reference": 453,
+          "difference": 138
+        },
+        {
+          "seed": "7368756889828654462",
+          "candidate": 598,
+          "reference": 479,
+          "difference": 119
+        },
+        {
+          "seed": "17870477120110313237",
+          "candidate": 591,
+          "reference": 445,
+          "difference": 146
+        },
+        {
+          "seed": "4291974546646364478",
+          "candidate": 591,
+          "reference": 456,
+          "difference": 135
+        },
+        {
+          "seed": "14405173525108577623",
+          "candidate": 592,
+          "reference": 449,
+          "difference": 143
+        },
+        {
+          "seed": "14577182946610981786",
+          "candidate": 622,
+          "reference": 447,
+          "difference": 175
+        },
+        {
+          "seed": "6072242356026290161",
+          "candidate": 587,
+          "reference": 431,
+          "difference": 156
+        },
+        {
+          "seed": "4817617398461231370",
+          "candidate": 600,
+          "reference": 434,
+          "difference": 166
+        },
+        {
+          "seed": "2434381051696959901",
+          "candidate": 596,
+          "reference": 479,
+          "difference": 117
+        },
+        {
+          "seed": "2910909439658776308",
+          "candidate": 605,
+          "reference": 462,
+          "difference": 143
+        },
+        {
+          "seed": "9313154870929969877",
+          "candidate": 588,
+          "reference": 455,
+          "difference": 133
+        },
+        {
+          "seed": "2069374342418675219",
+          "candidate": 591,
+          "reference": 428,
+          "difference": 163
+        },
+        {
+          "seed": "10052423582289818691",
+          "candidate": 570,
+          "reference": 445,
+          "difference": 125
+        },
+        {
+          "seed": "1114182101515236382",
+          "candidate": 551,
+          "reference": 424,
+          "difference": 127
+        },
+        {
+          "seed": "6124493344667408549",
+          "candidate": 576,
+          "reference": 497,
+          "difference": 79
+        },
+        {
+          "seed": "17840198103320776073",
+          "candidate": 588,
+          "reference": 429,
+          "difference": 159
+        },
+        {
+          "seed": "2352629072203471930",
+          "candidate": 585,
+          "reference": 454,
+          "difference": 131
+        },
+        {
+          "seed": "16654875652509849571",
+          "candidate": 572,
+          "reference": 485,
+          "difference": 87
+        },
+        {
+          "seed": "12388920715969776005",
+          "candidate": 606,
+          "reference": 475,
+          "difference": 131
+        },
+        {
+          "seed": "14938334733072333525",
+          "candidate": 592,
+          "reference": 491,
+          "difference": 101
+        },
+        {
+          "seed": "10914809511228508572",
+          "candidate": 614,
+          "reference": 485,
+          "difference": 129
+        },
+        {
+          "seed": "11557885522336586308",
+          "candidate": 570,
+          "reference": 482,
+          "difference": 88
+        },
+        {
+          "seed": "2830748599833677211",
+          "candidate": 580,
+          "reference": 438,
+          "difference": 142
+        },
+        {
+          "seed": "12579132094028755308",
+          "candidate": 599,
+          "reference": 429,
+          "difference": 170
+        }
+      ]
+    },
+    {
+      "scenario": "scarcity",
+      "candidate": "frozen",
+      "reference": "untrained",
+      "outcome": "horizon_survival",
+      "denominator": 10,
+      "complete_pairs": 30,
+      "missing_roots": [],
+      "mean_difference": 0.0,
+      "bootstrap_interval": [
+        0.0,
+        0.0
+      ],
+      "pairs": [
+        {
+          "seed": "189176112453944855",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "8232071882132087640",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "15094393635807258850",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "6944548255901416670",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "8848124376963865371",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "1619571242256936355",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "5437600989306202444",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "7368756889828654462",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "17870477120110313237",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "4291974546646364478",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "14405173525108577623",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "14577182946610981786",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "6072242356026290161",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "4817617398461231370",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2434381051696959901",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2910909439658776308",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "9313154870929969877",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2069374342418675219",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "10052423582289818691",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "1114182101515236382",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "6124493344667408549",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "17840198103320776073",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2352629072203471930",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "16654875652509849571",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "12388920715969776005",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "14938334733072333525",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "10914809511228508572",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "11557885522336586308",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2830748599833677211",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "12579132094028755308",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        }
+      ]
+    },
+    {
+      "scenario": "scarcity",
+      "candidate": "frozen",
+      "reference": "untrained",
+      "outcome": "mean_survival",
+      "denominator": 1000,
+      "complete_pairs": 30,
+      "missing_roots": [],
+      "mean_difference": 0.26063333333333333,
+      "bootstrap_interval": [
+        0.2551,
+        0.266
+      ],
+      "pairs": [
+        {
+          "seed": "189176112453944855",
+          "candidate": 590,
+          "reference": 330,
+          "difference": 260
+        },
+        {
+          "seed": "8232071882132087640",
+          "candidate": 571,
+          "reference": 330,
+          "difference": 241
+        },
+        {
+          "seed": "15094393635807258850",
+          "candidate": 596,
+          "reference": 330,
+          "difference": 266
+        },
+        {
+          "seed": "6944548255901416670",
+          "candidate": 606,
+          "reference": 330,
+          "difference": 276
+        },
+        {
+          "seed": "8848124376963865371",
+          "candidate": 584,
+          "reference": 330,
+          "difference": 254
+        },
+        {
+          "seed": "1619571242256936355",
+          "candidate": 617,
+          "reference": 330,
+          "difference": 287
+        },
+        {
+          "seed": "5437600989306202444",
+          "candidate": 591,
+          "reference": 330,
+          "difference": 261
+        },
+        {
+          "seed": "7368756889828654462",
+          "candidate": 598,
+          "reference": 330,
+          "difference": 268
+        },
+        {
+          "seed": "17870477120110313237",
+          "candidate": 591,
+          "reference": 330,
+          "difference": 261
+        },
+        {
+          "seed": "4291974546646364478",
+          "candidate": 591,
+          "reference": 330,
+          "difference": 261
+        },
+        {
+          "seed": "14405173525108577623",
+          "candidate": 592,
+          "reference": 330,
+          "difference": 262
+        },
+        {
+          "seed": "14577182946610981786",
+          "candidate": 622,
+          "reference": 330,
+          "difference": 292
+        },
+        {
+          "seed": "6072242356026290161",
+          "candidate": 587,
+          "reference": 330,
+          "difference": 257
+        },
+        {
+          "seed": "4817617398461231370",
+          "candidate": 600,
+          "reference": 330,
+          "difference": 270
+        },
+        {
+          "seed": "2434381051696959901",
+          "candidate": 596,
+          "reference": 330,
+          "difference": 266
+        },
+        {
+          "seed": "2910909439658776308",
+          "candidate": 605,
+          "reference": 330,
+          "difference": 275
+        },
+        {
+          "seed": "9313154870929969877",
+          "candidate": 588,
+          "reference": 330,
+          "difference": 258
+        },
+        {
+          "seed": "2069374342418675219",
+          "candidate": 591,
+          "reference": 330,
+          "difference": 261
+        },
+        {
+          "seed": "10052423582289818691",
+          "candidate": 570,
+          "reference": 330,
+          "difference": 240
+        },
+        {
+          "seed": "1114182101515236382",
+          "candidate": 551,
+          "reference": 330,
+          "difference": 221
+        },
+        {
+          "seed": "6124493344667408549",
+          "candidate": 576,
+          "reference": 330,
+          "difference": 246
+        },
+        {
+          "seed": "17840198103320776073",
+          "candidate": 588,
+          "reference": 330,
+          "difference": 258
+        },
+        {
+          "seed": "2352629072203471930",
+          "candidate": 585,
+          "reference": 330,
+          "difference": 255
+        },
+        {
+          "seed": "16654875652509849571",
+          "candidate": 572,
+          "reference": 330,
+          "difference": 242
+        },
+        {
+          "seed": "12388920715969776005",
+          "candidate": 606,
+          "reference": 330,
+          "difference": 276
+        },
+        {
+          "seed": "14938334733072333525",
+          "candidate": 592,
+          "reference": 330,
+          "difference": 262
+        },
+        {
+          "seed": "10914809511228508572",
+          "candidate": 614,
+          "reference": 330,
+          "difference": 284
+        },
+        {
+          "seed": "11557885522336586308",
+          "candidate": 570,
+          "reference": 330,
+          "difference": 240
+        },
+        {
+          "seed": "2830748599833677211",
+          "candidate": 580,
+          "reference": 330,
+          "difference": 250
+        },
+        {
+          "seed": "12579132094028755308",
+          "candidate": 599,
+          "reference": 330,
+          "difference": 269
+        }
+      ]
+    },
+    {
+      "scenario": "scarcity",
+      "candidate": "frozen",
+      "reference": "heuristic",
+      "outcome": "horizon_survival",
+      "denominator": 10,
+      "complete_pairs": 30,
+      "missing_roots": [],
+      "mean_difference": -0.9733333333333334,
+      "bootstrap_interval": [
+        -0.99,
+        -0.95
+      ],
+      "pairs": [
+        {
+          "seed": "189176112453944855",
+          "candidate": 0,
+          "reference": 9,
+          "difference": -9
+        },
+        {
+          "seed": "8232071882132087640",
+          "candidate": 0,
+          "reference": 9,
+          "difference": -9
+        },
+        {
+          "seed": "15094393635807258850",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "6944548255901416670",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "8848124376963865371",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "1619571242256936355",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "5437600989306202444",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "7368756889828654462",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "17870477120110313237",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "4291974546646364478",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "14405173525108577623",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "14577182946610981786",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "6072242356026290161",
+          "candidate": 0,
+          "reference": 8,
+          "difference": -8
+        },
+        {
+          "seed": "4817617398461231370",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "2434381051696959901",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "2910909439658776308",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "9313154870929969877",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "2069374342418675219",
+          "candidate": 0,
+          "reference": 9,
+          "difference": -9
+        },
+        {
+          "seed": "10052423582289818691",
+          "candidate": 0,
+          "reference": 8,
+          "difference": -8
+        },
+        {
+          "seed": "1114182101515236382",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "6124493344667408549",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "17840198103320776073",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "2352629072203471930",
+          "candidate": 0,
+          "reference": 9,
+          "difference": -9
+        },
+        {
+          "seed": "16654875652509849571",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "12388920715969776005",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "14938334733072333525",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "10914809511228508572",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "11557885522336586308",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "2830748599833677211",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        },
+        {
+          "seed": "12579132094028755308",
+          "candidate": 0,
+          "reference": 10,
+          "difference": -10
+        }
+      ]
+    },
+    {
+      "scenario": "scarcity",
+      "candidate": "frozen",
+      "reference": "heuristic",
+      "outcome": "mean_survival",
+      "denominator": 1000,
+      "complete_pairs": 30,
+      "missing_roots": [],
+      "mean_difference": -0.40003333333333335,
+      "bootstrap_interval": [
+        -0.4074333333333333,
+        -0.39226666666666665
+      ],
+      "pairs": [
+        {
+          "seed": "189176112453944855",
+          "candidate": 590,
+          "reference": 965,
+          "difference": -375
+        },
+        {
+          "seed": "8232071882132087640",
+          "candidate": 571,
+          "reference": 965,
+          "difference": -394
+        },
+        {
+          "seed": "15094393635807258850",
+          "candidate": 596,
+          "reference": 1000,
+          "difference": -404
+        },
+        {
+          "seed": "6944548255901416670",
+          "candidate": 606,
+          "reference": 1000,
+          "difference": -394
+        },
+        {
+          "seed": "8848124376963865371",
+          "candidate": 584,
+          "reference": 1000,
+          "difference": -416
+        },
+        {
+          "seed": "1619571242256936355",
+          "candidate": 617,
+          "reference": 1000,
+          "difference": -383
+        },
+        {
+          "seed": "5437600989306202444",
+          "candidate": 591,
+          "reference": 1000,
+          "difference": -409
+        },
+        {
+          "seed": "7368756889828654462",
+          "candidate": 598,
+          "reference": 1000,
+          "difference": -402
+        },
+        {
+          "seed": "17870477120110313237",
+          "candidate": 591,
+          "reference": 1000,
+          "difference": -409
+        },
+        {
+          "seed": "4291974546646364478",
+          "candidate": 591,
+          "reference": 1000,
+          "difference": -409
+        },
+        {
+          "seed": "14405173525108577623",
+          "candidate": 592,
+          "reference": 1000,
+          "difference": -408
+        },
+        {
+          "seed": "14577182946610981786",
+          "candidate": 622,
+          "reference": 1000,
+          "difference": -378
+        },
+        {
+          "seed": "6072242356026290161",
+          "candidate": 587,
+          "reference": 930,
+          "difference": -343
+        },
+        {
+          "seed": "4817617398461231370",
+          "candidate": 600,
+          "reference": 1000,
+          "difference": -400
+        },
+        {
+          "seed": "2434381051696959901",
+          "candidate": 596,
+          "reference": 1000,
+          "difference": -404
+        },
+        {
+          "seed": "2910909439658776308",
+          "candidate": 605,
+          "reference": 1000,
+          "difference": -395
+        },
+        {
+          "seed": "9313154870929969877",
+          "candidate": 588,
+          "reference": 1000,
+          "difference": -412
+        },
+        {
+          "seed": "2069374342418675219",
+          "candidate": 591,
+          "reference": 965,
+          "difference": -374
+        },
+        {
+          "seed": "10052423582289818691",
+          "candidate": 570,
+          "reference": 930,
+          "difference": -360
+        },
+        {
+          "seed": "1114182101515236382",
+          "candidate": 551,
+          "reference": 1000,
+          "difference": -449
+        },
+        {
+          "seed": "6124493344667408549",
+          "candidate": 576,
+          "reference": 1000,
+          "difference": -424
+        },
+        {
+          "seed": "17840198103320776073",
+          "candidate": 588,
+          "reference": 1000,
+          "difference": -412
+        },
+        {
+          "seed": "2352629072203471930",
+          "candidate": 585,
+          "reference": 965,
+          "difference": -380
+        },
+        {
+          "seed": "16654875652509849571",
+          "candidate": 572,
+          "reference": 1000,
+          "difference": -428
+        },
+        {
+          "seed": "12388920715969776005",
+          "candidate": 606,
+          "reference": 1000,
+          "difference": -394
+        },
+        {
+          "seed": "14938334733072333525",
+          "candidate": 592,
+          "reference": 1000,
+          "difference": -408
+        },
+        {
+          "seed": "10914809511228508572",
+          "candidate": 614,
+          "reference": 1000,
+          "difference": -386
+        },
+        {
+          "seed": "11557885522336586308",
+          "candidate": 570,
+          "reference": 1000,
+          "difference": -430
+        },
+        {
+          "seed": "2830748599833677211",
+          "candidate": 580,
+          "reference": 1000,
+          "difference": -420
+        },
+        {
+          "seed": "12579132094028755308",
+          "candidate": 599,
+          "reference": 1000,
+          "difference": -401
+        }
+      ]
+    },
+    {
+      "scenario": "scarcity",
+      "candidate": "frozen",
+      "reference": "random",
+      "outcome": "horizon_survival",
+      "denominator": 10,
+      "complete_pairs": 30,
+      "missing_roots": [],
+      "mean_difference": 0.0,
+      "bootstrap_interval": [
+        0.0,
+        0.0
+      ],
+      "pairs": [
+        {
+          "seed": "189176112453944855",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "8232071882132087640",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "15094393635807258850",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "6944548255901416670",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "8848124376963865371",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "1619571242256936355",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "5437600989306202444",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "7368756889828654462",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "17870477120110313237",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "4291974546646364478",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "14405173525108577623",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "14577182946610981786",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "6072242356026290161",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "4817617398461231370",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2434381051696959901",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2910909439658776308",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "9313154870929969877",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2069374342418675219",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "10052423582289818691",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "1114182101515236382",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "6124493344667408549",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "17840198103320776073",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2352629072203471930",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "16654875652509849571",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "12388920715969776005",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "14938334733072333525",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "10914809511228508572",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "11557885522336586308",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "2830748599833677211",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        },
+        {
+          "seed": "12579132094028755308",
+          "candidate": 0,
+          "reference": 0,
+          "difference": 0
+        }
+      ]
+    },
+    {
+      "scenario": "scarcity",
+      "candidate": "frozen",
+      "reference": "random",
+      "outcome": "mean_survival",
+      "denominator": 1000,
+      "complete_pairs": 30,
+      "missing_roots": [],
+      "mean_difference": 0.13596666666666668,
+      "bootstrap_interval": [
+        0.1266,
+        0.1446
+      ],
+      "pairs": [
+        {
+          "seed": "189176112453944855",
+          "candidate": 590,
+          "reference": 451,
+          "difference": 139
+        },
+        {
+          "seed": "8232071882132087640",
+          "candidate": 571,
+          "reference": 462,
+          "difference": 109
+        },
+        {
+          "seed": "15094393635807258850",
+          "candidate": 596,
+          "reference": 453,
+          "difference": 143
+        },
+        {
+          "seed": "6944548255901416670",
+          "candidate": 606,
+          "reference": 458,
+          "difference": 148
+        },
+        {
+          "seed": "8848124376963865371",
+          "candidate": 584,
+          "reference": 434,
+          "difference": 150
+        },
+        {
+          "seed": "1619571242256936355",
+          "candidate": 617,
+          "reference": 430,
+          "difference": 187
+        },
+        {
+          "seed": "5437600989306202444",
+          "candidate": 591,
+          "reference": 453,
+          "difference": 138
+        },
+        {
+          "seed": "7368756889828654462",
+          "candidate": 598,
+          "reference": 479,
+          "difference": 119
+        },
+        {
+          "seed": "17870477120110313237",
+          "candidate": 591,
+          "reference": 445,
+          "difference": 146
+        },
+        {
+          "seed": "4291974546646364478",
+          "candidate": 591,
+          "reference": 456,
+          "difference": 135
+        },
+        {
+          "seed": "14405173525108577623",
+          "candidate": 592,
+          "reference": 449,
+          "difference": 143
+        },
+        {
+          "seed": "14577182946610981786",
+          "candidate": 622,
+          "reference": 447,
+          "difference": 175
+        },
+        {
+          "seed": "6072242356026290161",
+          "candidate": 587,
+          "reference": 431,
+          "difference": 156
+        },
+        {
+          "seed": "4817617398461231370",
+          "candidate": 600,
+          "reference": 434,
+          "difference": 166
+        },
+        {
+          "seed": "2434381051696959901",
+          "candidate": 596,
+          "reference": 479,
+          "difference": 117
+        },
+        {
+          "seed": "2910909439658776308",
+          "candidate": 605,
+          "reference": 462,
+          "difference": 143
+        },
+        {
+          "seed": "9313154870929969877",
+          "candidate": 588,
+          "reference": 455,
+          "difference": 133
+        },
+        {
+          "seed": "2069374342418675219",
+          "candidate": 591,
+          "reference": 428,
+          "difference": 163
+        },
+        {
+          "seed": "10052423582289818691",
+          "candidate": 570,
+          "reference": 445,
+          "difference": 125
+        },
+        {
+          "seed": "1114182101515236382",
+          "candidate": 551,
+          "reference": 424,
+          "difference": 127
+        },
+        {
+          "seed": "6124493344667408549",
+          "candidate": 576,
+          "reference": 497,
+          "difference": 79
+        },
+        {
+          "seed": "17840198103320776073",
+          "candidate": 588,
+          "reference": 429,
+          "difference": 159
+        },
+        {
+          "seed": "2352629072203471930",
+          "candidate": 585,
+          "reference": 454,
+          "difference": 131
+        },
+        {
+          "seed": "16654875652509849571",
+          "candidate": 572,
+          "reference": 485,
+          "difference": 87
+        },
+        {
+          "seed": "12388920715969776005",
+          "candidate": 606,
+          "reference": 475,
+          "difference": 131
+        },
+        {
+          "seed": "14938334733072333525",
+          "candidate": 592,
+          "reference": 491,
+          "difference": 101
+        },
+        {
+          "seed": "10914809511228508572",
+          "candidate": 614,
+          "reference": 485,
+          "difference": 129
+        },
+        {
+          "seed": "11557885522336586308",
+          "candidate": 570,
+          "reference": 482,
+          "difference": 88
+        },
+        {
+          "seed": "2830748599833677211",
+          "candidate": 580,
+          "reference": 438,
+          "difference": 142
+        },
+        {
+          "seed": "12579132094028755308",
+          "candidate": 599,
+          "reference": 429,
+          "difference": 170
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "189176112453944855",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 54,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 451
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "189176112453944855",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 9,
+        "mean_survival": 965
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "189176112453944855",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "189176112453944855",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 590
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "8232071882132087640",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 65,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 462
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "8232071882132087640",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 9,
+        "mean_survival": 965
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "8232071882132087640",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "8232071882132087640",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 73,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 571
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "15094393635807258850",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 54,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 453
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "15094393635807258850",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "15094393635807258850",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "15094393635807258850",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 70,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 596
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "6944548255901416670",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 52,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 458
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "6944548255901416670",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "6944548255901416670",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "6944548255901416670",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 73,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 606
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "8848124376963865371",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 57,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 434
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "8848124376963865371",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "8848124376963865371",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "8848124376963865371",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 584
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "1619571242256936355",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 57,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 430
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "1619571242256936355",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "1619571242256936355",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "1619571242256936355",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 73,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 617
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "5437600989306202444",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 65,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 453
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "5437600989306202444",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "5437600989306202444",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "5437600989306202444",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 591
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "7368756889828654462",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 63,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 479
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "7368756889828654462",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "7368756889828654462",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "7368756889828654462",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 598
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "17870477120110313237",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 62,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 445
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "17870477120110313237",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "17870477120110313237",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "17870477120110313237",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 73,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 591
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "4291974546646364478",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 68,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 456
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "4291974546646364478",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "4291974546646364478",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "4291974546646364478",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 591
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "14405173525108577623",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 65,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 449
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "14405173525108577623",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "14405173525108577623",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "14405173525108577623",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 81,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 592
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "14577182946610981786",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 57,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 447
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "14577182946610981786",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "14577182946610981786",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "14577182946610981786",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 74,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 622
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "6072242356026290161",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 57,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 431
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "6072242356026290161",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 8,
+        "mean_survival": 930
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "6072242356026290161",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "6072242356026290161",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 72,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 587
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "4817617398461231370",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 53,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 434
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "4817617398461231370",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "4817617398461231370",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "4817617398461231370",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 70,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 600
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "2434381051696959901",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 72,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 479
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "2434381051696959901",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "2434381051696959901",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "2434381051696959901",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 72,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 596
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "2910909439658776308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 58,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 462
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "2910909439658776308",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "2910909439658776308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "2910909439658776308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 72,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 605
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "9313154870929969877",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 57,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 455
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "9313154870929969877",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "9313154870929969877",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "9313154870929969877",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 72,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 588
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "2069374342418675219",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 54,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 428
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "2069374342418675219",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 9,
+        "mean_survival": 965
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "2069374342418675219",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "2069374342418675219",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 70,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 591
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "10052423582289818691",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 52,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 445
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "10052423582289818691",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 8,
+        "mean_survival": 930
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "10052423582289818691",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "10052423582289818691",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 73,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 570
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "1114182101515236382",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 55,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 424
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "1114182101515236382",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "1114182101515236382",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "1114182101515236382",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 72,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 551
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "6124493344667408549",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 79,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 497
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "6124493344667408549",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "6124493344667408549",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "6124493344667408549",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 72,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 576
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "17840198103320776073",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 51,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 429
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "17840198103320776073",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "17840198103320776073",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "17840198103320776073",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 588
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "2352629072203471930",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 53,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 454
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "2352629072203471930",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 9,
+        "mean_survival": 965
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "2352629072203471930",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "2352629072203471930",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 585
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "16654875652509849571",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 58,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 485
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "16654875652509849571",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "16654875652509849571",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "16654875652509849571",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 67,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 572
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "12388920715969776005",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 67,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 475
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "12388920715969776005",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "12388920715969776005",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "12388920715969776005",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 73,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 606
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "14938334733072333525",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 68,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 491
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "14938334733072333525",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "14938334733072333525",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "14938334733072333525",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 70,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 592
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "10914809511228508572",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 65,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 485
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "10914809511228508572",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "10914809511228508572",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "10914809511228508572",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 70,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 614
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "11557885522336586308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 482
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "11557885522336586308",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "11557885522336586308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "11557885522336586308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 73,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 570
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "2830748599833677211",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 54,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 438
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "2830748599833677211",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "2830748599833677211",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "2830748599833677211",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 70,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 580
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "random",
+      "seed": "12579132094028755308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 64,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 429
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "heuristic",
+      "seed": "12579132094028755308",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "untrained",
+      "seed": "12579132094028755308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "control",
+      "condition": "frozen",
+      "seed": "12579132094028755308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 70,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "no_shock",
+        "shock": null,
+        "baseline_ticks": 0,
+        "threshold": null
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 599
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "189176112453944855",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 54,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 47.934
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 451
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "189176112453944855",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 69.21
+      },
+      "scores": {
+        "horizon_survival": 9,
+        "mean_survival": 965
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "189176112453944855",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "189176112453944855",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 52.7355
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 590
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "8232071882132087640",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 65,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 48.0645
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 462
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "8232071882132087640",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.49
+      },
+      "scores": {
+        "horizon_survival": 9,
+        "mean_survival": 965
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "8232071882132087640",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "8232071882132087640",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 73,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 49.3515
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 571
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "15094393635807258850",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 54,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 46.962
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 453
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "15094393635807258850",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.49
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "15094393635807258850",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "15094393635807258850",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 70,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 51.2775
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 596
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "6944548255901416670",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 52,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 46.8675
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 458
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "6944548255901416670",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 69.21
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "6944548255901416670",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "6944548255901416670",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 73,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 52.3035
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 606
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "8848124376963865371",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 57,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 46.269
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 434
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "8848124376963865371",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 67.59
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "8848124376963865371",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "8848124376963865371",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 50.661
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 584
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "1619571242256936355",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 57,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 46.548
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 430
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "1619571242256936355",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.67
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "1619571242256936355",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "1619571242256936355",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 73,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 54.7425
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 617
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "5437600989306202444",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 65,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 48.8745
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 453
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "5437600989306202444",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.67
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "5437600989306202444",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "5437600989306202444",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 51.111
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 591
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "7368756889828654462",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 63,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 46.4625
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 479
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "7368756889828654462",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 69.21
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "7368756889828654462",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "7368756889828654462",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 52.335
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 598
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "17870477120110313237",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 62,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 47.808
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 445
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "17870477120110313237",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 69.03
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "17870477120110313237",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "17870477120110313237",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 73,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 50.7465
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 591
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "4291974546646364478",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 68,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 48.69
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 456
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "4291974546646364478",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 69.03
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "4291974546646364478",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "4291974546646364478",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 51.8895
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 591
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "14405173525108577623",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 65,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 47.862
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 449
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "14405173525108577623",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 69.21
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "14405173525108577623",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "14405173525108577623",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 81,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 53.046
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 592
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "14577182946610981786",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 57,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 47.835
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 447
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "14577182946610981786",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.49
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "14577182946610981786",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "14577182946610981786",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 74,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 52.0605
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 622
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "6072242356026290161",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 57,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 49.2525
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 431
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "6072242356026290161",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.67
+      },
+      "scores": {
+        "horizon_survival": 8,
+        "mean_survival": 930
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "6072242356026290161",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "6072242356026290161",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 72,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 52.0245
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 587
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "4817617398461231370",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 53,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 48.051
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 434
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "4817617398461231370",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 67.95
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "4817617398461231370",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "4817617398461231370",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 70,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 52.812
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 600
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "2434381051696959901",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 72,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 49.9275
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 479
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "2434381051696959901",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 69.21
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "2434381051696959901",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "2434381051696959901",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 72,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 51.741
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 596
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "2910909439658776308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 58,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 48.447
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 462
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "2910909439658776308",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.13
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "2910909439658776308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "2910909439658776308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 72,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 52.4745
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 605
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "9313154870929969877",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 57,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 47.376
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 455
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "9313154870929969877",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.85
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "9313154870929969877",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "9313154870929969877",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 72,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 50.9085
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 588
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "2069374342418675219",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 54,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 48.3525
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 428
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "2069374342418675219",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.67
+      },
+      "scores": {
+        "horizon_survival": 9,
+        "mean_survival": 965
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "2069374342418675219",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "2069374342418675219",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 70,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 51.93
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 591
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "10052423582289818691",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 52,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 47.997
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 445
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "10052423582289818691",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.67
+      },
+      "scores": {
+        "horizon_survival": 8,
+        "mean_survival": 930
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "10052423582289818691",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "10052423582289818691",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 73,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 49.968
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 570
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "1114182101515236382",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 55,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 46.2735
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 424
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "1114182101515236382",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.13
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "1114182101515236382",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "1114182101515236382",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 72,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 49.7115
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 551
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "6124493344667408549",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 79,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 50.5215
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 497
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "6124493344667408549",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.67
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "6124493344667408549",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "6124493344667408549",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 72,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 51.264
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 576
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "17840198103320776073",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 51,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 45.216
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 429
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "17840198103320776073",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.13
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "17840198103320776073",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "17840198103320776073",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 52.443
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 588
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "2352629072203471930",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 53,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 49.1355
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 454
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "2352629072203471930",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.67
+      },
+      "scores": {
+        "horizon_survival": 9,
+        "mean_survival": 965
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "2352629072203471930",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "2352629072203471930",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 49.9185
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 585
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "16654875652509849571",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 58,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 50.2875
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 485
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "16654875652509849571",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.67
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "16654875652509849571",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "16654875652509849571",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 67,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 50.1795
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 572
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "12388920715969776005",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 67,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 51.0795
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 475
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "12388920715969776005",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.67
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "12388920715969776005",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "12388920715969776005",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 73,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 51.8895
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 606
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "14938334733072333525",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 68,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 51.156
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 491
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "14938334733072333525",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 67.77
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "14938334733072333525",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "14938334733072333525",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 70,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 51.7005
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 592
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "10914809511228508572",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 65,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 50.418
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 485
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "10914809511228508572",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.31
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "10914809511228508572",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "10914809511228508572",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 70,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 54.432
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 614
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "11557885522336586308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 71,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 51.5835
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 482
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "11557885522336586308",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.67
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "11557885522336586308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "11557885522336586308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 73,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 50.616
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 570
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "2830748599833677211",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 54,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 45.999
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 438
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "2830748599833677211",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 68.13
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "2830748599833677211",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "2830748599833677211",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 70,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 52.227
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 580
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "random",
+      "seed": "12579132094028755308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 64,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 42.8895
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 429
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "heuristic",
+      "seed": "12579132094028755308",
+      "status": "completed",
+      "terminal_reason": "time_limit",
+      "failure": null,
+      "ticks_observed": 100,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "not_observed_by_horizon",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 67.59
+      },
+      "scores": {
+        "horizon_survival": 10,
+        "mean_survival": 1000
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "untrained",
+      "seed": "12579132094028755308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 34,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 34.65
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 330
+      }
+    },
+    {
+      "scenario": "scarcity",
+      "condition": "frozen",
+      "seed": "12579132094028755308",
+      "status": "completed",
+      "terminal_reason": "extinction",
+      "failure": null,
+      "ticks_observed": 70,
+      "recovery": {
+        "ticks": null,
+        "undefined_reason": "extinction",
+        "shock": {
+          "trigger": 30,
+          "end": 40
+        },
+        "baseline_ticks": 20,
+        "threshold": 52.245
+      },
+      "scores": {
+        "horizon_survival": 0,
+        "mean_survival": 599
+      }
+    }
+  ]
+}

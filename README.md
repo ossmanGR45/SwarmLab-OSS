@@ -1,0 +1,117 @@
+# SwarmLab
+
+**Agent 6 died with food in its inventory.** It had 19 chances to eat. Each time, its trained policy chose to rest.
+
+SwarmLab is a local lab for multi-agent simulation and reinforcement learning. Run the same village under different decision rules, compare who survives, then step inside a recorded decision to see how the agent chose.
+
+[![Watch the 39-second SwarmLab demo. Agent 6 stands on a berry patch at tick 34 with Rest selected.](docs/demo/cover.png)](docs/demo/agent-6.mp4)
+
+**[Watch the demo](docs/demo/agent-6.mp4)** · **[Try Decision Replay offline](docs/demo/decision-replay.zip)** · [Read the transcript](docs/demo/agent-6.srt) · [Explore the code](#how-one-decision-works)
+
+## Try it without installing anything
+
+Download the [replay ZIP](docs/demo/decision-replay.zip), extract it and open `SwarmLab-Decision-Replay.html` in a browser. The file includes the village, ten agents and all 73 ticks of one reconstructed episode. It works offline. You can also [build it from source](docs/DEVELOPMENT.md#decision-replay).
+
+1. Choose **33 · Harvest**. Agent 6 picks up one unit of food.
+2. Step to **34 · Rest**. Eating is legal. Compare its Q-value with Rest, then open **Observation and outcome**.
+3. Jump to **52 · Last decision**. Energy has fallen from 19 to 1. Which inputs changed? Which Q-table row did the agent use?
+
+## How one decision works
+
+The clue is one line in [`encode_observation`](backend/src/swarmlab/simulation/q_learning.py#L29-L47).
+
+```python
+energy = bisect_left((25, 50, 75), agent.energy)
+```
+
+The policy groups energy levels 1 through 25 together. The other four inputs stayed in their respective buckets too. For 19 consecutive decisions, Agent 6 looked up **row 35** in its own frozen table.
+
+| Legal action at tick 34 | Estimated return |
+| --- | ---: |
+| Rest | 0.1196 |
+| Move west | 0.1194 |
+| Wait | 0.0998 |
+| Move south, Harvest, Eat | 0.0000 each |
+
+The [policy](backend/src/swarmlab/simulation/q_learning.py#L98-L117) takes the highest value among legal actions. The [scheduler](backend/src/swarmlab/simulation/scheduler.py#L162-L247) resolves everyone's choices, then charges two energy per tick. Rest restores only one. At tick 52, the agent spent its last unit.
+
+That explains the choice. **Why did training give Eat a value of zero here?** To tell an unvisited action from one that learned a value near zero, we need [training visit counts](planning/BACKLOG.md#sl-038--audit-missed-food-opportunities).
+
+Follow the implementation from [immutable observations](backend/src/swarmlab/simulation/policy.py) through [reward accounting](backend/src/swarmlab/simulation/rewards.py) to the [Python replay generator](research/decision_replay.py) and [React inspector](frontend/src/DecisionReplay.tsx). The [simulation core](docs/ARCHITECTURE.md) runs independently of the browser and database.
+
+## Did training help?
+
+The trained agents lasted longer on average. At the 100-tick horizon, the primary difference in survival between trained and untrained agents was **0 percentage points**.
+
+| Policy | Average share alive across 100 ticks | Alive after 100 ticks |
+| --- | ---: | ---: |
+| Rule-based | 99.07% | 292 of 300 |
+| Trained Q-learning, frozen | 59.06% | 0 of 300 |
+| Random | 45.47% | 0 of 300 |
+| Untrained Q-learning, greedy | 33.00% | 0 of 300 |
+
+These are the scarcity results for **30 matched starting worlds**, each with ten agents per policy. Food stopped regrowing for ticks 30–39. Removing that shock left every survival path unchanged. The study covers one checkpoint in a synthetic economy. Agent 6 is a case selected for inspection after evaluation.
+
+[Study design](research/EVALUATION_PROTOCOL_V1.md) · [Results and uncertainty](research/EVALUATION_V1.md) · [Raw measurements](research/evaluation-v1/raw.jsonl.gz) · [Frozen checkpoint](research/evaluation-v1/checkpoint.json)
+
+## Reproduce the decision
+
+Open a terminal in the project root. For a fresh copy, use **Code → Download ZIP** on the repository page and extract it, or clone the URL under **Code → HTTPS**. Choose the branch containing this README and `research/decision_replay.py`.
+
+With [Python 3.14 and uv](docs/DEVELOPMENT.md#toolchain), run these commands in PowerShell or Bash.
+
+```sh
+uv sync --project backend --locked --no-dev
+uv run --project backend --no-sync python research/decision_replay.py
+```
+
+Look for **Verified 73 ticks, seed 11557885522336586308**. The script reconstructs the 10 × 11 world and checks the starting state, ordered actions, survival counts, final state and bundled recording. To reproduce the full 240-episode study, follow the [archived procedure](research/EVALUATION_V1.md#provenance-and-reproduction).
+
+## Run locally
+
+Testing the **v1.0.0 candidate**? The [release notes](docs/releases/v1.0.0.md) cover the prebuilt ZIP, upgrade precautions and known limitations. Publication is pending.
+
+To build your own experiments, continue from the repository root with [Node.js 24.22.3 and npm 11.19.1](docs/DEVELOPMENT.md#toolchain). SwarmLab runs on a CPU without a cloud account, GPU or paid API.
+
+```sh
+npm --prefix frontend ci
+npm --prefix frontend run build
+uv run --project backend --no-sync swarmlab-lab
+```
+
+Open [the local lab](http://127.0.0.1:8000/). Experiments and recordings stay on your machine. Stop the server with **Ctrl+C**. [Setup, backups and upgrades](docs/DEPLOYMENT.md)
+
+### Try the Village example
+
+Change just the policy. This separate **12 × 12** example uses seed **42** and no shock.
+
+1. In **Experiments**, choose **Save Village example** → **Queue run** → **Open laboratory**. Follow Agent 8 as it harvests at tick 51 and eats at tick 52.
+2. In **Laboratory**, reopen **Village example**, set **Run policy** to **Random** and queue the second run.
+3. In **Compare runs**, add Rule-based as the reference and Random as the candidate. Choose **Compare**. Find the first tick where survival differs.
+
+### Run without a browser
+
+After the backend setup, these two commands run the same example headlessly.
+
+```sh
+uv run --project backend --no-sync swarmlab --policy heuristic --seed 42 --width 12 --height 12 --population 10 --ticks 100
+uv run --project backend --no-sync swarmlab --policy random --seed 42 --width 12 --height 12 --population 10 --ticks 100
+```
+
+Check that `initial_state_sha256` matches. For this seed, `measurements.surviving_agents` was 10 under fixed rules and 0 under Random. Try a different seed in both commands to see how much this one example generalizes.
+
+## Contributing
+
+A good first contribution is a test that makes the row 35 puzzle easy to understand. Start with [the observation helper and boundary tests](backend/tests/test_q_learning.py). Can you construct two observations with different energy levels that encode to 35, then cross the threshold with one more unit? [Run the focused test and propose a change](CONTRIBUTING.md#your-first-contribution).
+
+Other questions to explore include [when two runs first diverge](planning/BACKLOG.md#sl-037--synchronized-decision-comparison), [whether longer training helps](planning/BACKLOG.md#sl-039--training-budget-experiment) and [whether agents need to distinguish food here from food nearby](planning/BACKLOG.md#sl-040--observation-encoding-experiment).
+
+[Roadmap](ROADMAP.md) · [Backlog](planning/BACKLOG.md) · [Project status](planning/STATUS.md) · [Training guide](docs/DEVELOPMENT.md#train-and-evaluate-q-learning) · [Tests](docs/TESTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
+
+### Working with a coding assistant
+
+Ask “What’s next?” or name a backlog item. The [agent instructions](AGENTS.md) explain how to use the [handoff](planning/HANDOFF.md).
+
+## License
+
+Copyright 2026 Othman. SwarmLab’s original code, documentation, artwork, demo and research materials are licensed under [Apache-2.0](LICENSE). See the [project notice](NOTICE) and [third-party browser notices](frontend/public/THIRD_PARTY_NOTICES.txt).

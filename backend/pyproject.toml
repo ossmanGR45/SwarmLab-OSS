@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "swarmlab"
+version = "1.0.0"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+description = "A local laboratory for reproducible artificial-society experiments"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn==0.55.0",
+    "websockets==17.4",
+]
+
+[project.scripts]
+swarmlab = "swarmlab.cli:main"
+swarmlab-lab = "swarmlab.local_lab:main"
+
+[dependency-groups]
+dev = [
+    "hatchling==1.33.0",
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/swarmlab"]
+
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]

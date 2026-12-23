@@ -1,0 +1,1 @@
+"""SwarmLab's Python package."""

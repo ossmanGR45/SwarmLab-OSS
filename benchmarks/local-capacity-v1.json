@@ -1,0 +1,383 @@
+{
+  "architecture": "AMD64",
+  "cases": [
+    {
+      "case": "reference",
+      "config": {
+        "duration": 1000,
+        "height": 20,
+        "policy": "heuristic",
+        "population": 100,
+        "seed": "201",
+        "snapshotEvery": 100,
+        "width": 20
+      },
+      "path": "headless",
+      "peak_rss_bytes": 65040384,
+      "peak_rss_method": "Windows PeakWorkingSetSize",
+      "repetition": 1,
+      "snapshot_count": 11,
+      "stop_reason": "time_limit",
+      "ticks": 1000,
+      "ticks_per_second": 331.2261827673059,
+      "wall_seconds": 3.0190849999999045
+    },
+    {
+      "case": "reference",
+      "config": {
+        "duration": 1000,
+        "height": 20,
+        "policy": "heuristic",
+        "population": 100,
+        "seed": "201",
+        "snapshotEvery": 100,
+        "width": 20
+      },
+      "first_snapshot_seconds": 1.091788899997482,
+      "frame_count": 34,
+      "json_export": {
+        "bytes": 841127,
+        "seconds": 0.05579089999810094
+      },
+      "max_frame_bytes": 23687,
+      "max_snapshot_bytes": 23302,
+      "path": "local",
+      "repetition": 1,
+      "service_and_client_peak_rss_bytes": 81129472,
+      "service_and_client_peak_rss_method": "Windows PeakWorkingSetSize",
+      "snapshot_bytes": 249536,
+      "snapshot_count": 11,
+      "snapshot_page": {
+        "bytes": 245214,
+        "items": 11,
+        "seconds": 0.02157400000578491
+      },
+      "sqlite_bytes": 1093632,
+      "startup_seconds": 0.08511390000057872,
+      "status": "completed",
+      "stop_reason": "time_limit",
+      "terminal_seconds": 9.34913349999988,
+      "ticks": 1000,
+      "ticks_per_second": 106.96178421240994
+    },
+    {
+      "case": "reference",
+      "config": {
+        "duration": 1000,
+        "height": 20,
+        "policy": "heuristic",
+        "population": 100,
+        "seed": "201",
+        "snapshotEvery": 100,
+        "width": 20
+      },
+      "path": "headless",
+      "peak_rss_bytes": 64655360,
+      "peak_rss_method": "Windows PeakWorkingSetSize",
+      "repetition": 2,
+      "snapshot_count": 11,
+      "stop_reason": "time_limit",
+      "ticks": 1000,
+      "ticks_per_second": 210.75555571666374,
+      "wall_seconds": 4.744833400000061
+    },
+    {
+      "case": "reference",
+      "config": {
+        "duration": 1000,
+        "height": 20,
+        "policy": "heuristic",
+        "population": 100,
+        "seed": "201",
+        "snapshotEvery": 100,
+        "width": 20
+      },
+      "first_snapshot_seconds": 1.37338859999727,
+      "frame_count": 54,
+      "json_export": {
+        "bytes": 841127,
+        "seconds": 0.08935159999964526
+      },
+      "max_frame_bytes": 23687,
+      "max_snapshot_bytes": 23302,
+      "path": "local",
+      "repetition": 2,
+      "service_and_client_peak_rss_bytes": 81309696,
+      "service_and_client_peak_rss_method": "Windows PeakWorkingSetSize",
+      "snapshot_bytes": 249536,
+      "snapshot_count": 11,
+      "snapshot_page": {
+        "bytes": 245214,
+        "items": 11,
+        "seconds": 0.0316714000000502
+      },
+      "sqlite_bytes": 1093632,
+      "startup_seconds": 0.1349229999977979,
+      "status": "completed",
+      "stop_reason": "time_limit",
+      "terminal_seconds": 15.084228100000473,
+      "ticks": 1000,
+      "ticks_per_second": 66.29440985448693
+    },
+    {
+      "case": "reference",
+      "config": {
+        "duration": 1000,
+        "height": 20,
+        "policy": "heuristic",
+        "population": 100,
+        "seed": "201",
+        "snapshotEvery": 100,
+        "width": 20
+      },
+      "path": "headless",
+      "peak_rss_bytes": 64950272,
+      "peak_rss_method": "Windows PeakWorkingSetSize",
+      "repetition": 3,
+      "snapshot_count": 11,
+      "stop_reason": "time_limit",
+      "ticks": 1000,
+      "ticks_per_second": 211.9484003139442,
+      "wall_seconds": 4.718129500004579
+    },
+    {
+      "case": "reference",
+      "config": {
+        "duration": 1000,
+        "height": 20,
+        "policy": "heuristic",
+        "population": 100,
+        "seed": "201",
+        "snapshotEvery": 100,
+        "width": 20
+      },
+      "first_snapshot_seconds": 1.3615753000049153,
+      "frame_count": 49,
+      "json_export": {
+        "bytes": 841127,
+        "seconds": 0.09223709999787388
+      },
+      "max_frame_bytes": 23687,
+      "max_snapshot_bytes": 23302,
+      "path": "local",
+      "repetition": 3,
+      "service_and_client_peak_rss_bytes": 81113088,
+      "service_and_client_peak_rss_method": "Windows PeakWorkingSetSize",
+      "snapshot_bytes": 249536,
+      "snapshot_count": 11,
+      "snapshot_page": {
+        "bytes": 245214,
+        "items": 11,
+        "seconds": 0.021810099999129307
+      },
+      "sqlite_bytes": 1093632,
+      "startup_seconds": 0.10751739999977872,
+      "status": "completed",
+      "stop_reason": "time_limit",
+      "terminal_seconds": 13.70387430000119,
+      "ticks": 1000,
+      "ticks_per_second": 72.97206454965172
+    },
+    {
+      "case": "stress",
+      "config": {
+        "duration": 1000,
+        "height": 100,
+        "policy": "heuristic",
+        "population": 500,
+        "seed": "201",
+        "snapshotEvery": 4,
+        "width": 100
+      },
+      "path": "headless",
+      "peak_rss_bytes": 68579328,
+      "peak_rss_method": "Windows PeakWorkingSetSize",
+      "repetition": 1,
+      "snapshot_count": 251,
+      "stop_reason": "time_limit",
+      "ticks": 1000,
+      "ticks_per_second": 40.29392110634296,
+      "wall_seconds": 24.817639300003066
+    },
+    {
+      "case": "stress",
+      "config": {
+        "duration": 1000,
+        "height": 100,
+        "policy": "heuristic",
+        "population": 500,
+        "seed": "201",
+        "snapshotEvery": 4,
+        "width": 100
+      },
+      "first_snapshot_seconds": 1.4006421000012779,
+      "frame_count": 143,
+      "json_export": {
+        "bytes": 867625,
+        "seconds": 0.0789297000010265
+      },
+      "max_frame_bytes": 157519,
+      "max_snapshot_bytes": 158733,
+      "path": "local",
+      "repetition": 1,
+      "service_and_client_peak_rss_bytes": 93949952,
+      "service_and_client_peak_rss_method": "Windows PeakWorkingSetSize",
+      "snapshot_bytes": 39569666,
+      "snapshot_count": 251,
+      "snapshot_page": {
+        "bytes": 1984809,
+        "items": 13,
+        "seconds": 0.2973894000024302
+      },
+      "sqlite_bytes": 1196032,
+      "startup_seconds": 0.125785200005339,
+      "status": "completed",
+      "stop_reason": "time_limit",
+      "terminal_seconds": 42.06343979999656,
+      "ticks": 1000,
+      "ticks_per_second": 23.77361444415399
+    },
+    {
+      "case": "stress",
+      "config": {
+        "duration": 1000,
+        "height": 100,
+        "policy": "heuristic",
+        "population": 500,
+        "seed": "201",
+        "snapshotEvery": 4,
+        "width": 100
+      },
+      "path": "headless",
+      "peak_rss_bytes": 68419584,
+      "peak_rss_method": "Windows PeakWorkingSetSize",
+      "repetition": 2,
+      "snapshot_count": 251,
+      "stop_reason": "time_limit",
+      "ticks": 1000,
+      "ticks_per_second": 38.038583501427716,
+      "wall_seconds": 26.28909669999848
+    },
+    {
+      "case": "stress",
+      "config": {
+        "duration": 1000,
+        "height": 100,
+        "policy": "heuristic",
+        "population": 500,
+        "seed": "201",
+        "snapshotEvery": 4,
+        "width": 100
+      },
+      "first_snapshot_seconds": 1.3633671999996295,
+      "frame_count": 140,
+      "json_export": {
+        "bytes": 867625,
+        "seconds": 0.06470270000136225
+      },
+      "max_frame_bytes": 157519,
+      "max_snapshot_bytes": 158733,
+      "path": "local",
+      "repetition": 2,
+      "service_and_client_peak_rss_bytes": 95289344,
+      "service_and_client_peak_rss_method": "Windows PeakWorkingSetSize",
+      "snapshot_bytes": 39569666,
+      "snapshot_count": 251,
+      "snapshot_page": {
+        "bytes": 1984809,
+        "items": 13,
+        "seconds": 0.2718886000002385
+      },
+      "sqlite_bytes": 1196032,
+      "startup_seconds": 0.1072786999939126,
+      "status": "completed",
+      "stop_reason": "time_limit",
+      "terminal_seconds": 41.138611900001706,
+      "ticks": 1000,
+      "ticks_per_second": 24.308063734157216
+    },
+    {
+      "case": "stress",
+      "config": {
+        "duration": 1000,
+        "height": 100,
+        "policy": "heuristic",
+        "population": 500,
+        "seed": "201",
+        "snapshotEvery": 4,
+        "width": 100
+      },
+      "path": "headless",
+      "peak_rss_bytes": 68792320,
+      "peak_rss_method": "Windows PeakWorkingSetSize",
+      "repetition": 3,
+      "snapshot_count": 251,
+      "stop_reason": "time_limit",
+      "ticks": 1000,
+      "ticks_per_second": 44.135801801651965,
+      "wall_seconds": 22.657342999998946
+    },
+    {
+      "case": "stress",
+      "config": {
+        "duration": 1000,
+        "height": 100,
+        "policy": "heuristic",
+        "population": 500,
+        "seed": "201",
+        "snapshotEvery": 4,
+        "width": 100
+      },
+      "first_snapshot_seconds": 1.402425399995991,
+      "frame_count": 135,
+      "json_export": {
+        "bytes": 867625,
+        "seconds": 0.0825221999984933
+      },
+      "max_frame_bytes": 157519,
+      "max_snapshot_bytes": 158733,
+      "path": "local",
+      "repetition": 3,
+      "service_and_client_peak_rss_bytes": 93593600,
+      "service_and_client_peak_rss_method": "Windows PeakWorkingSetSize",
+      "snapshot_bytes": 39569666,
+      "snapshot_count": 251,
+      "snapshot_page": {
+        "bytes": 1984809,
+        "items": 13,
+        "seconds": 0.24434520000068005
+      },
+      "sqlite_bytes": 1196032,
+      "startup_seconds": 0.10758079999504844,
+      "status": "completed",
+      "stop_reason": "time_limit",
+      "terminal_seconds": 39.45434839999507,
+      "ticks": 1000,
+      "ticks_per_second": 25.345748708401555
+    }
+  ],
+  "command": [
+    "python",
+    "-m",
+    "benchmarks.local_capacity",
+    "--out",
+    "benchmarks/local-capacity-v1.json"
+  ],
+  "dependencies": {
+    "fastapi": "0.165.0",
+    "swarmlab": "0.0.0",
+    "uvicorn": "0.55.0",
+    "websockets": "17.4"
+  },
+  "hardware": {
+    "cpu_model": "AMD Ryzen 5 7535HS with Radeon Graphics",
+    "logical_cpus": 12,
+    "total_memory_bytes": 16452968448
+  },
+  "lock_sha256": "3ce645a16c519e7cf052e963574ff01a3a627e5642a6e6c0dacbd33e60b1e444",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.6",
+  "revision": "8841519d220c359b9b1c0ad2f4cf0435d3a2dd04",
+  "schema_version": 1,
+  "source_dirty": false
+}
