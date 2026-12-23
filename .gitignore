@@ -1,0 +1,39 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+.codex-log/
+
+# Python and Node tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+node_modules/
+.vite/
+coverage/
+dist/
+build/
+
+# Generated experiments and test reports
+/artifacts/
+/frontend/playwright-report/
+/frontend/test-results/
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+
+# OS and editor-local files
+.DS_Store
+Thumbs.db
+.idea/

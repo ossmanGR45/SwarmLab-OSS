@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "study": "sl-020-held-out-v1",
+  "world": {
+    "width": 10,
+    "height": 11
+  },
+  "agents": {
+    "population": 10,
+    "duration": 100,
+    "energy_cap": 100,
+    "initial_energy": 100,
+    "initial_money": 50
+  },
+  "training": {
+    "roots": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "tuning_roots": [],
+    "alpha": 0.1,
+    "gamma": 0.95,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05
+  },
+  "held_out": {
+    "namespace": "SwarmLab/SL-020/evaluation-v1/held-out",
+    "roots": [
+      "189176112453944855",
+      "8232071882132087640",
+      "15094393635807258850",
+      "6944548255901416670",
+      "8848124376963865371",
+      "1619571242256936355",
+      "5437600989306202444",
+      "7368756889828654462",
+      "17870477120110313237",
+      "4291974546646364478",
+      "14405173525108577623",
+      "14577182946610981786",
+      "6072242356026290161",
+      "4817617398461231370",
+      "2434381051696959901",
+      "2910909439658776308",
+      "9313154870929969877",
+      "2069374342418675219",
+      "10052423582289818691",
+      "1114182101515236382",
+      "6124493344667408549",
+      "17840198103320776073",
+      "2352629072203471930",
+      "16654875652509849571",
+      "12388920715969776005",
+      "14938334733072333525",
+      "10914809511228508572",
+      "11557885522336586308",
+      "2830748599833677211",
+      "12579132094028755308"
+    ],
+    "replay_root": "189176112453944855"
+  },
+  "pilot_roots": [
+    "101",
+    "102",
+    "103",
+    "201",
+    "202",
+    "1001",
+    "1002",
+    "1003",
+    "1004"
+  ],
+  "scenarios": {
+    "control": [],
+    "scarcity": [
+      {
+        "event_id": "scarcity-v1",
+        "kind": "scarcity",
+        "trigger": 30,
+        "duration": 10,
+        "regeneration": {
+          "numerator": 0,
+          "denominator": 1
+        }
+      }
+    ]
+  },
+  "conditions": [
+    "random",
+    "heuristic",
+    "untrained",
+    "frozen"
+  ],
+  "analysis": {
+    "primary": {
+      "scenario": "scarcity",
+      "outcome": "horizon_survival",
+      "candidate": "frozen",
+      "reference": "untrained"
+    },
+    "outcomes": [
+      "horizon_survival",
+      "mean_survival"
+    ],
+    "comparisons": [
+      {
+        "candidate": "frozen",
+        "reference": "untrained"
+      },
+      {
+        "candidate": "frozen",
+        "reference": "heuristic"
+      },
+      {
+        "candidate": "frozen",
+        "reference": "random"
+      }
+    ],
+    "bootstrap": {
+      "replicates": 10000,
+      "confidence": 0.95,
+      "root": "17053726230591926798"
+    }
+  },
+  "case_timeout_seconds": 30
+}
