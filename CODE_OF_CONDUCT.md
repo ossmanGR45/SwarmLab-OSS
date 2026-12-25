@@ -6,6 +6,6 @@ Harassment, threats, discriminatory abuse, doxxing and sustained disruption are 
 
 ## Reporting
 
-For a private report, email **Othman**, the primary moderator, at [mmo.technology.jo@gmail.com](mailto:mmo.technology.jo@gmail.com) with the subject “SwarmLab conduct report”. Share dates, context and any relevant messages you are comfortable providing. Keep sensitive details out of public issues.
+For a private report, email **Othman**, the sole maintainer and moderator, at [mmo.technology.jo@gmail.com](mailto:mmo.technology.jo@gmail.com) with the subject “SwarmLab conduct report”. Share dates, context and any relevant messages you are comfortable providing. Keep sensitive details out of public issues.
 
-Moderators should limit access to reports, protect reporters from retaliation and recuse themselves where a conflict exists. An independent alternate and their private contact route are still required before public release.
+Othman will limit access to reports, protect reporters from retaliation and step aside when personally involved. SwarmLab currently has no independent moderator to review such cases. For conduct on GitHub, you can [report abuse directly to GitHub](https://github.com/contact/report-abuse). We will revisit independent moderation when the maintainer team grows.

@@ -1,6 +1,6 @@
 # Project status
 
-The local lab includes SL-001 through SL-023 and SL-025 through SL-035. See the [roadmap](../ROADMAP.md) and [backlog](BACKLOG.md) for the next experiments. The first public release is awaiting owner sign-off.
+The local lab includes SL-001 through SL-023 and SL-025 through SL-035. See the [roadmap](../ROADMAP.md) and [backlog](BACKLOG.md) for the next experiments. [SwarmLab v1.0.0](https://github.com/ossmanGR45/SwarmLab-OSS/releases/tag/v1.0.0) is the first public release.
 
 ## SL-024 release verification
 
@@ -9,7 +9,7 @@ The [release notes](../docs/releases/v1.0.0.md) map the four delivery gates to t
 - The [backend and frontend checks](../docs/TESTING.md) passed 285 backend tests, 34 frontend tests and eight browser tests. The POSIX-only pipe test skipped on Windows. The capacity smoke covered 100 ticks and 11 snapshots on both paths.
 - The [packaging check](../scripts/package_smoke.py) reproduced two 100-tick runs, 101 snapshots per run, matching exports and a verified checkpoint after restore.
 - The [reproduction procedure](../research/EVALUATION_V1.md#provenance-and-reproduction) verified all 30 held-out roots and replayed the prespecified eight cases on the separate study-v1 branch. The current lab verified the 73-tick [Decision Replay](../docs/demo/README.md).
-- The project uses [Apache-2.0](../LICENSE). The alternate conduct contact, final CI and publication approval remain pending.
+- The project uses [Apache-2.0](../LICENSE). The owner approved the release with a [sole moderator](../CODE_OF_CONDUCT.md). [CI runs](https://github.com/ossmanGR45/SwarmLab-OSS/actions/workflows/ci.yml) cover Ubuntu and Windows.
 
 ## Village renderer verification
 

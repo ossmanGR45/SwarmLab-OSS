@@ -32,7 +32,7 @@ The protocol and runner were committed at `5ba63e8` before training. The trained
 
 The original checkout was `9ec4967`. The clean distribution preserves the frozen runtime and study inputs on a separate `study-v1` branch. The historical commit IDs above are provenance identifiers. In a full Git clone of the clean distribution, run `git worktree add --detach ../swarmlab-study origin/study-v1` and open a terminal in that directory. A source ZIP lacks the Git tree needed for verification.
 
-The [operator guide](../docs/DEPLOYMENT.md#research-artifacts) covers installation and interactive reproduction for the current candidate. The freeze record validates the full backend source tree. `verify` recomputes the saved summaries and intervals from the compressed tick records. `replay` re-executes the prespecified seed `189176112453944855` for all eight scenario and policy combinations, checking every recorded field apart from elapsed time. `run` can reproduce the full study in a new output directory while retaining the canonical records.
+The [operator guide](../docs/DEPLOYMENT.md#research-artifacts) covers installation and interactive reproduction for the current release. The freeze record validates the full backend source tree. `verify` recomputes the saved summaries and intervals from the compressed tick records. `replay` re-executes the prespecified seed `189176112453944855` for all eight scenario and policy combinations, checking every recorded field apart from elapsed time. `run` can reproduce the full study in a new output directory while retaining the canonical records.
 
 ```powershell
 uv sync --project backend --locked

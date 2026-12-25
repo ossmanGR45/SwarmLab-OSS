@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-## [1.0.0](docs/releases/v1.0.0.md) · Candidate, unpublished
+## [1.0.0](docs/releases/v1.0.0.md) · 2026-12-25
 
 This first release brings together a local experiment lab, reproducible training and a held-out study. [Install from source](docs/DEPLOYMENT.md#install-and-start) or test the [local ZIP](docs/DEPLOYMENT.md#install-the-local-zip).
 

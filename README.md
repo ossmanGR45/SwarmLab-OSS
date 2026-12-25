@@ -4,13 +4,13 @@
 
 SwarmLab is a local lab for multi-agent simulation and reinforcement learning. Run the same village under different decision rules, compare who survives, then step inside a recorded decision to see how the agent chose.
 
-[![Watch the 39-second SwarmLab demo. Agent 6 stands on a berry patch at tick 34 with Rest selected.](docs/demo/cover.png)](docs/demo/agent-6.mp4)
+[![Watch the 39-second SwarmLab demo. Agent 6 stands on a berry patch at tick 34 with Rest selected.](docs/demo/cover.png)](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.0.0/agent-6.mp4)
 
-**[Watch the demo](docs/demo/agent-6.mp4)** · **[Try Decision Replay offline](docs/demo/decision-replay.zip)** · [Read the transcript](docs/demo/agent-6.srt) · [Explore the code](#how-one-decision-works)
+**[Watch the demo](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.0.0/agent-6.mp4)** · **[Try Decision Replay offline](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.0.0/decision-replay.zip)** · [Read the transcript](docs/demo/agent-6.srt) · [Explore the code](#how-one-decision-works)
 
 ## Try it without installing anything
 
-Download the [replay ZIP](docs/demo/decision-replay.zip), extract it and open `SwarmLab-Decision-Replay.html` in a browser. The file includes the village, ten agents and all 73 ticks of one reconstructed episode. It works offline. You can also [build it from source](docs/DEVELOPMENT.md#decision-replay).
+Download the [replay ZIP](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.0.0/decision-replay.zip), extract it and open `SwarmLab-Decision-Replay.html` in a browser. The file includes the village, ten agents and all 73 ticks of one reconstructed episode. It works offline. You can also [build it from source](docs/DEVELOPMENT.md#decision-replay).
 
 1. Choose **33 · Harvest**. Agent 6 picks up one unit of food.
 2. Step to **34 · Rest**. Eating is legal. Compare its Q-value with Rest, then open **Observation and outcome**.
@@ -56,7 +56,12 @@ These are the scarcity results for **30 matched starting worlds**, each with ten
 
 ## Reproduce the decision
 
-Open a terminal in the project root. For a fresh copy, use **Code → Download ZIP** on the repository page and extract it, or clone the URL under **Code → HTTPS**. Choose the branch containing this README and `research/decision_replay.py`.
+Already have a checkout? Start at `uv sync` in the project root. For a fresh copy, run
+
+```sh
+git clone https://github.com/ossmanGR45/SwarmLab-OSS.git
+cd SwarmLab-OSS
+```
 
 With [Python 3.14 and uv](docs/DEVELOPMENT.md#toolchain), run these commands in PowerShell or Bash.
 
@@ -69,7 +74,7 @@ Look for **Verified 73 ticks, seed 11557885522336586308**. The script reconstruc
 
 ## Run locally
 
-Testing the **v1.0.0 candidate**? The [release notes](docs/releases/v1.0.0.md) cover the prebuilt ZIP, upgrade precautions and known limitations. Publication is pending.
+**[Download SwarmLab v1.0.0](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.0.0/SwarmLab-1.0.0-local.zip)** to skip the frontend build. You’ll need Python 3.14 and uv. Follow the [ZIP installation guide](docs/DEPLOYMENT.md#install-the-local-zip) or continue below to build from source. [Release notes](docs/releases/v1.0.0.md)
 
 To build your own experiments, continue from the repository root with [Node.js 24.22.3 and npm 11.19.1](docs/DEVELOPMENT.md#toolchain). SwarmLab runs on a CPU without a cloud account, GPU or paid API.
 

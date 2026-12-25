@@ -13,7 +13,7 @@ Use CPython 3.14, uv 0.13.12, Node.js 24.22.3, and npm 11.19.1. The backend runt
 
 ## Install the local ZIP
 
-The [candidate](releases/v1.0.0.md) is awaiting publication. If you have the local ZIP, compare its SHA-256 against the matching `SHA256SUMS` using `Get-FileHash` in PowerShell or `sha256sum` on Ubuntu. Extract into a fresh directory and open a terminal there. You need uv and Python 3.14. The browser app is prebuilt. The first install downloads pinned Python dependencies unless cached.
+Download the local ZIP and checksum file from the [v1.0.0 release](https://github.com/ossmanGR45/SwarmLab-OSS/releases/tag/v1.0.0). Compare the ZIP’s SHA-256 against the matching `SHA256SUMS` using `Get-FileHash` in PowerShell or `sha256sum` on Ubuntu. Extract into a fresh directory and open a terminal there. You need uv and Python 3.14. The browser app is prebuilt. The first install downloads pinned Python dependencies unless cached.
 
 ```sh
 uv venv --python 3.14
