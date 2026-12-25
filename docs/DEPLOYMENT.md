@@ -93,7 +93,7 @@ The backend and frontend locks identify the exact versions. For the backend runt
 
 For the browser runtime, React, React DOM and scheduler declare MIT in `frontend/package-lock.json`. Use `npm --prefix frontend ls --omit=dev --all` and the upstream package license files as attribution inputs. The locks also track build and test dependencies. If those tools are distributed with an artifact, include their license files in the release review.
 
-The lab ships [browser notices](../frontend/public/THIRD_PARTY_NOTICES.txt) alongside the built assets. The [offline replay](demo/README.md) embeds the three React runtime notices. Python dependencies install separately. The [release review](releases/v1.0.0.md#publication-checklist) tracks project licensing, attribution and approval.
+The lab ships [browser notices](../frontend/public/THIRD_PARTY_NOTICES.txt) alongside the built assets. The [offline replay](demo/README.md) embeds the three React runtime notices. Python dependencies install separately. The [release notes](releases/v1.0.0.md#distribution-and-support) list attribution and support resources.
 
 ## Research artifacts
 
