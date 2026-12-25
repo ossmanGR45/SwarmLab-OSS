@@ -10,3 +10,7 @@ The [release notes](../docs/releases/v1.0.0.md) map the four delivery gates to t
 - The [packaging check](../scripts/package_smoke.py) reproduced two 100-tick runs, 101 snapshots per run, matching exports and a verified checkpoint after restore.
 - The [reproduction procedure](../research/EVALUATION_V1.md#provenance-and-reproduction) verified all 30 held-out roots and replayed the prespecified eight cases on the separate study-v1 branch. The current lab verified the 73-tick [Decision Replay](../docs/demo/README.md).
 - The project uses [Apache-2.0](../LICENSE). The alternate conduct contact, final CI and publication approval remain pending.
+
+## Village renderer verification
+
+The Village and Grid views share [world geometry](../frontend/src/worldGeometry.ts). Tests covered stock levels 0 through 10. A browser check reopened a completed run, cycled two agents on one cell in both views and confirmed keyboard access at narrow widths. Independent review verified that the [art generator](../frontend/art/build_village.py) reproduced the sprite sheet with 512 distinct character tiles.
