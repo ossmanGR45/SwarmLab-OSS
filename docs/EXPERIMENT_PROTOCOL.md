@@ -38,3 +38,11 @@ Pair seeds only when each group contributes one run for the root seed and those 
 Group summaries describe available outcomes. Matched differences use candidate minus reference and report the empirical median and full range of the available pairs. The range describes observed variability. A confidence interval requires a prespecified held-out evaluation with independently established sampling and pairing, covered by SL-020.
 
 The [SL-020 protocol](../research/EVALUATION_PROTOCOL_V1.md) freezes the study before measuring held-out roots. The [evaluation report](../research/EVALUATION_V1.md) links the measured episodes, checkpoint, seed manifest, uncertainty estimates and reproduction commands.
+
+## Decision comparison
+
+Align two terminal recordings by zero-based decision tick and stable agent ID. Count each shared living decision once. Compare the recorded environment and agent inputs including legal options, then intended action, execution and conflict, and finally settled state and reward components. Policy identity, policy-specific values and rule labels are explanatory metadata. Same-tick differences are simultaneous. Agent ID only orders navigation.
+
+For **first divergence**, require equal seeds, scenario fields including events and duration, and matching recorded build fields. Missing source revisions on both sides cannot establish binary identity. Start with all agents alive. Require every living agent on both sides at every tick from zero through the first different intended action, updating membership from the recorded settled states. A missing tick, omitted live agent or earlier membership difference prevents verification even if subsequent samples agree. Later missing coverage does not erase a verified prefix.
+
+Use **first observed action difference** for partial evidence or descriptive comparisons under different conditions. A zero count of shared decisions is insufficient evidence. No observed difference is a statement about covered samples only. Carry no decision past extinction. Read held maps as context only. No causal attribution or general policy ranking follows from a single pair.

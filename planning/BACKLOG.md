@@ -389,7 +389,7 @@ The owner requested this sequence on 2026-12-23. Implement one item per change. 
 ### SL-037 — Synchronized decision comparison
 
 - **Dependencies** SL-036 and SL-019.
-- **Scope** Link two matched recordings to one tick and agent selector. Identify the first observed action difference and explain later divergence. Keep scenario differences, sampling gaps and terminal states visible.
+- **Scope** Link two matched recordings to one tick and agent selector. Identify the first observed action difference and explain later divergence. Keep scenario differences, sampling gaps and terminal states visible. Include the [approved head-to-head launcher and comparison workspace](../docs/decisions/0010-decision-comparison.md).
 - **Acceptance** Test identical runs, divergent policies, different starting conditions, missing frames, early extinction and keyboard navigation. Claim a first divergence only with complete preceding coverage.
 
 ### SL-038 — Audit missed food opportunities

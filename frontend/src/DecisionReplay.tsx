@@ -1,24 +1,8 @@
 import { useEffect, useState } from 'react'
-import type { AgentSnapshot, ExperimentConfig, Snapshot } from './api'
+import type { ExperimentConfig, Snapshot } from './api'
 import { WorldCanvas, type WorldView } from './WorldCanvas'
 import recording from './decisionReplay.json?raw'
-import './decisionReplay.css'
-
-interface Decision {
-  row: number
-  energy: number
-  food: number
-  position: [number, number]
-  money: number
-  marketInRange: boolean
-  foodHere: number
-  adjacentFood: Record<string, number>
-  legal: [string, number][]
-  intended: string
-  executed: string
-  conflict: string | null
-  rewards: Record<string, number>
-}
+import { Evidence, type Decision } from './DecisionEvidence'
 
 interface Recording {
   config: ExperimentConfig
@@ -36,56 +20,6 @@ const study: Recording = JSON.parse(recording)
 const { config, frames } = study
 const end = frames.length - 1
 const bookmarks = [[33, 'Harvest'], [34, 'Rest'], [52, 'Last decision']] as const
-
-function label(action: string) {
-  return action[0].toUpperCase() + action.slice(1).replaceAll('_', ' ')
-}
-
-function Evidence({ decision: d, agent, reward }: {
-  decision: Decision; agent: AgentSnapshot; reward: number | undefined
-}) {
-  const ranked = [...d.legal].sort((a, b) => b[1] - a[1])
-  const scale = Math.max(...ranked.map(([, value]) => Math.abs(value))) || 1
-  return <>
-    <div className="replay-outcome" role="status">
-      <strong>{label(d.executed)}{!agent.alive && ' · Died'}</strong>
-      <span>Energy {d.energy} → {agent.energy}</span>
-      <span>Food {d.food} → {agent.food}</span>
-    </div>
-    {!agent.alive && <p className="hint">Energy reached zero. Death settlement clears remaining food and credits.</p>}
-    <div className="replay-line">
-      <h3>Legal actions</h3>
-      <span className="hint">Q-table row {d.row}</span>
-    </div>
-    <table className="q-ranking">
-      <thead><tr><th>Action</th><th>Choice</th><th>Q-value</th></tr></thead>
-      <tbody>{ranked.map(([name, value]) => <tr key={name} className={name === d.intended ? 'chosen' : ''}>
-        <th scope="row">{label(name)}</th>
-        <td>{name === d.intended ? 'Chosen' : ''}</td>
-        <td><span aria-hidden="true" className="q-axis">
-          <i style={{ left: (50 + 50 * Math.min(0, value / scale)) + '%', width: Math.abs(value / scale) * 50 + '%' }} />
-        </span><span className="q-value">{value.toFixed(4)}</span></td>
-      </tr>)}</tbody>
-    </table>
-    <p className="hint">The frozen policy picks the highest estimated return. Ties follow action order. Values are rounded to four decimals.</p>
-    <details>
-      <summary>Observation and outcome</summary>
-      <dl className="lab-values">
-        <div><dt>Cell before → after</dt><dd>{d.position.join(', ')} → {agent.position.join(', ')}</dd></div>
-        <div><dt>Credits before → after</dt><dd>{d.money} → {agent.money}</dd></div>
-        <div><dt>Food on cell before</dt><dd>{d.foodHere}</dd></div>
-        <div><dt>Adjacent food before</dt><dd>{Object.entries(d.adjacentFood).map(([move, n]) =>
-          label(move.slice(5)) + ' ' + n).join(', ')}</dd></div>
-        <div><dt>Market in range before</dt><dd>{d.marketInRange ? 'Yes' : 'No'}</dd></div>
-        <div><dt>Intended → executed</dt><dd>{label(d.intended)} → {label(d.executed)}</dd></div>
-        <div><dt>Conflict</dt><dd>{d.conflict ?? 'None'}</dd></div>
-        <div><dt>Tick reward</dt><dd>{reward?.toFixed(3) ?? 'Unavailable'}</dd></div>
-        {Object.entries(d.rewards).map(([name, value]) =>
-          <div key={name}><dt>{label(name)} reward</dt><dd>{value.toFixed(3)}</dd></div>)}
-      </dl>
-    </details>
-  </>
-}
 
 export default function DecisionReplay() {
   const [tick, setTick] = useState(34)

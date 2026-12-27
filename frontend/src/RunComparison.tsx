@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { compareRuns, errorMessage, getRunCatalogEntry } from './api'
 import type { ComparisonGroup, ComparisonMetric, ComparisonResult, Distribution, PairStatus, RunCatalogEntry } from './api'
+import { DecisionComparison } from './DecisionComparison'
 import { policies } from './experimentForm'
 import { axisLabel, plotNumber } from './measurementPlot'
 import { statusNames, stopDescription } from './runStream'
@@ -127,6 +128,8 @@ export function RunComparison({ initialReference, initialCandidate = '' }: { ini
   const referenceId = runPattern.test(initialReference) ? initialReference : ''
   const candidateId = runPattern.test(initialCandidate) && initialCandidate !== referenceId ? initialCandidate : ''
   const [selection, setSelection] = useState<SelectedRuns>({ reference: [], candidate: [] })
+  const [decisions, setDecisions] = useState(() => new URLSearchParams(window.location.search).get('mode') === 'decisions')
+  const paired = selection.reference.length === 1 && selection.candidate.length === 1
   const [filter, setFilter] = useState('')
   const [loadingSelection, setLoadingSelection] = useState(Boolean(referenceId || candidateId))
   const [prefillMessage, setPrefillMessage] = useState(
@@ -210,17 +213,25 @@ export function RunComparison({ initialReference, initialCandidate = '' }: { ini
     <div className="workspace-heading">
       <div><h2>Compare runs</h2><p>Align saved runs by tick and inspect outcomes across matched seeds.</p></div>
     </div>
-    <form className="panel results-panel" onSubmit={(event) => { void submit(event) }}>
+    <div className="world-switch" role="group" aria-label="Comparison view">
+      <button type="button" aria-pressed={!decisions} onClick={() => setDecisions(false)}>Outcomes</button>
+      <button type="button" aria-pressed={decisions} onClick={() => setDecisions(true)}>Decisions</button>
+    </div>
+    {decisions && paired && <DecisionComparison key={selection.reference[0].id + selection.candidate[0].id}
+      reference={selection.reference[0].id} candidate={selection.candidate[0].id} />}
+    <form className="panel results-panel" onSubmit={(event) => { if (decisions) event.preventDefault(); else void submit(event) }}>
       <div className="field comparison-search">
         <label htmlFor="comparison-search">Find runs by experiment name</label>
         <input id="comparison-search" type="search" value={filter} maxLength={120}
           onChange={event => setFilter(event.target.value)} />
       </div>
-      <p className="hint" id="comparison-run-help">Choose at least one run for each group. Each run can be used once, with up to 12 per group.</p>
+      <p className="hint" id="comparison-run-help">{decisions ? 'Choose one run per side. Remove extra runs to inspect a pair.' :
+        'Choose at least one run for each group. Each run can be used once, with up to 12 per group.'}</p>
       {loadingSelection && <p className="hint" role="status">Loading linked runs…</p>}
       {prefillMessage && <p className="hint" role="status">{prefillMessage}</p>}
       <ComparisonRunPickers key={filter.trim()} filter={filter.trim()} selection={selection}
-        disabled={working || loadingSelection} add={addRun} remove={removeRun} />
+        limit={decisions ? 1 : comparisonLimit} disabled={working || loadingSelection} add={addRun} remove={removeRun} />
+      {!decisions && <>
       <div className="comparison-columns">
         <div className="field"><label htmlFor="comparison-metric">Metric</label>
           <select id="comparison-metric" value={metric} onChange={(event) => setMetric(event.target.value as ComparisonMetric)}>
@@ -230,10 +241,10 @@ export function RunComparison({ initialReference, initialCandidate = '' }: { ini
           <input id="comparison-tick" type="number" min={0} max={9999} step={1} placeholder="Final shared tick"
             value={tick} onChange={(event) => setTick(event.target.value)} /></div>
       </div>
-      <div><button className="button primary" type="submit" disabled={working || loadingSelection || !selection.reference.length || !selection.candidate.length}>Compare</button></div>
+      <div><button className="button primary" type="submit" disabled={working || loadingSelection || !selection.reference.length || !selection.candidate.length}>Compare</button></div></>}
     </form>
-    {working && <p className="hint" role="status">Reading committed measurements…</p>}
-    {issue && <p className="notice error" role="alert">{issue}</p>}
-    {result && <ComparisonReport result={result} />}
+    {!decisions && working && <p className="hint" role="status">Reading committed measurements…</p>}
+    {!decisions && issue && <p className="notice error" role="alert">{issue}</p>}
+    {!decisions && result && <ComparisonReport result={result} />}
   </div>
 }

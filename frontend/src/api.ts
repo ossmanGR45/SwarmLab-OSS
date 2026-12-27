@@ -63,7 +63,7 @@ export type StartRun = (
   | { mode: 'baseline_evaluation' }
   | { mode: 'frozen_evaluation'; checkpointId: string }
   | { mode: 'online_adaptation'; checkpointId: string; epsilon: number }
-) & { policy?: Policy }
+) & { policy?: Policy; trace?: TracePlan }
 
 export interface RunCatalogEntry extends ExperimentRun {
   ordinal: number
@@ -81,6 +81,7 @@ export interface RunSummary extends RunReceipt {
   experimentId: string
   provenance?: Record<string, unknown>
   seed: string
+  checkpointId?: string | null
   mode: StartRun['mode']
   status: RunStatus
   targetTicks: number
@@ -277,7 +278,7 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   return body as T
 }
 
-function post<T>(path: string, body: ExperimentDraft | StartRun, signal?: AbortSignal) {
+function post<T>(path: string, body: ExperimentDraft | StartRun | DecisionPair | MatchRequest, signal?: AbortSignal) {
   return request<T>(path, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal,
   })
@@ -396,3 +397,55 @@ export function listSnapshots(id: string, cursor: string | null, signal: AbortSi
   if (cursor !== null) params.set('cursor', cursor)
   return request<Page<Snapshot>>(`/runs/${encodeURIComponent(id)}/snapshots?${params}`, { signal })
 }
+
+export interface TracePlan {
+  agents: number[]
+  start: number
+  end: number
+  stride: number
+}
+
+export type TracePage = { state: 'unavailable' | 'deleted' } | {
+  state: 'recorded' | 'limited'
+  plan: TracePlan
+  records: number
+  bytes: number
+  lastTick: number | null
+  tick?: number
+  decisions?: Partial<Record<number, import('./DecisionEvidence').Decision & {
+    after: Pick<AgentSnapshot, 'position' | 'money' | 'alive' | 'energy' | 'food'>
+    reward: number
+  }>>
+}
+
+export const getTrace = (id: string, tick: number | null, signal: AbortSignal) =>
+  request<TracePage>(`/runs/${encodeURIComponent(id)}/trace` + (tick === null ? '' : '?tick=' + tick), { signal })
+
+export const deleteTrace = (id: string) =>
+  localResponse(`/runs/${encodeURIComponent(id)}/trace`, { method: 'DELETE', signal: AbortSignal.timeout(10000) })
+
+export interface TraceUsage { storedBytes: number; runs: number; bytes: number; maxBytes: number; maxAgents: number; maxDecisions: number }
+export const getTraceUsage = (signal: AbortSignal) => request<TraceUsage>('/settings/traces', { signal })
+
+export interface DecisionPair { reference: string; candidate: string }
+export interface MatchChoice { policy: Policy; checkpointId?: string }
+interface MatchRequest { reference: MatchChoice; candidate: MatchChoice; trace: TracePlan }
+export interface Difference {
+  tick: number
+  agent: number
+  kinds: ('observation' | 'decision' | 'execution' | 'outcome')[]
+}
+export interface DecisionReport {
+  mismatches: string[]
+  compared: number
+  complete: boolean
+  verifiedFirst: boolean
+  differences: Difference[]
+  sharedTicks: number[]
+}
+export const launchPair = (id: string, command: MatchRequest) =>
+  post<DecisionPair>(`/experiments/${encodeURIComponent(id)}/head-to-head`, command)
+export const compareDecisions = (pair: DecisionPair, signal: AbortSignal) =>
+  post<DecisionReport>('/comparisons/decisions', pair, signal)
+export const snapshotAt = (id: string, tick: number, signal: AbortSignal) =>
+  request<{ snapshot: Snapshot | null }>(`/runs/${encodeURIComponent(id)}/snapshot-at?tick=${tick}`, { signal })

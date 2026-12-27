@@ -158,6 +158,18 @@ Use the versioned API to create constant- and seasonal-regrowth runs or vary the
 
 Previously saved guided-study runs are available in experiment history and in the comparison picker.
 
+## Record local decisions
+
+Open **Save Village example**. Under **Run setup**, turn on **Record agent decisions**. Choose **Selected agents**, enter `8`, and set the first and last ticks to `51` and `52`. Leave **Every N ticks** at `1`. Queue the run and open **Laboratory → Inspect decisions**. Use the range control or Previous decision to compare Harvest and Eat. **Observation and outcome** shows credits, position, food, conflicts and reward components.
+
+Tick numbers and agent IDs start at zero. To inspect multiple agents, enter comma-separated IDs. Recording defaults off and belongs to this run only. Rule-based decisions include the matching rule. Random decisions show the uniform choice set. Frozen Q-learning includes the encoded row and legal values. Online adaptation is unsupported because its table changes.
+
+In Laboratory, pause the map or select an agent. The inspector follows the sampled tick when available. Decision navigation can show a different tick without moving the map. **Follow map** restores alignment. On Results, open the same inspector to revisit the last recorded tick. Tab to the slider and use arrows, Home or End. An unavailable tick is never replaced by a nearby decision. Dead agents have no later choices.
+
+Select up to 50 agents and 10,000 possible decisions. The estimate assumes 1 KiB per decision. The worker stops capture before the first batch beyond 16 MiB uncompressed per run or 128 KiB per tick. Simulation continues. Narrow the selection or increase the interval on large runs. **Settings → Decision recordings** shows stored payloads and the uncompressed budget use, excluding SQLite overhead.
+
+After completion, failure or cancellation, use **Delete recording → Confirm deletion** to remove the trace. Metrics, snapshots and existing backups remain. Old runs cannot recover unrecorded decisions. Back up any existing store before using this build. [Upgrade procedure](DEPLOYMENT.md#back-up-restore-and-upgrade)
+
 ## Decision Replay
 
 Choose **Decision Replay** in the experiment library or open [the local replay](http://127.0.0.1:8000/?view=decision-replay). The example is a reconstruction of the frozen SL-020 scarcity episode with seed `11557885522336586308`, grid 10 × 11 and ten agents. The run ended at zero-based tick 72. The study recorded metrics each tick. The viewer reconstructs the missing map frames from the checkpoint and checks the resulting episode against the archive.
@@ -206,6 +218,16 @@ Use **Download CSV** for per-tick rows or **Download JSON** for the typed docume
 Select **Add to comparison** from a run's Results page or use **Compare runs** in the main navigation. Choose saved runs by experiment name in the Reference and Candidate groups. Search by name or load more runs to find older recordings. The run number, policy, seed, and status distinguish repeat attempts. Each saved run can be used once per comparison, with up to 12 runs in each group. Choose a metric and optionally enter an analysis tick. Leaving it blank uses the final tick of the shortest planned run.
 
 Review each run's observed coverage and outcome at the analysis tick. The seed table identifies completed matches, missing runs, incomplete outcomes and incompatible conditions. Matched differences use candidate minus reference. Their observed range describes the selected seeds. Select a run name to reopen its Results page. [Pairing and coverage rules](EXPERIMENT_PROTOCOL.md#interactive-comparison)
+
+## Compare decisions
+
+In a saved experiment, open **Run head-to-head**. Choose a policy on each side. Identical policies are useful for reproducibility. For frozen Q-learning choose a registered checkpoint on a supported world. Select **Run comparison** to queue both runs. Each records the first 50 agents or the entire population if smaller. The launcher uses the smallest whole stride that fits 10,000 choices per run. For different selections, record each run separately.
+
+Alternatively, select **Compare decisions** in Laboratory or Results, or open **Compare runs → Decisions**. Add one saved run to each side. Wait for both to finish. Switch to **Outcomes** to keep the pair for metric comparisons.
+
+- Click a map cell or select an agent. Both maps share the selection. Each map shows settled state. Expand **Observation and outcome** for the inputs that preceded a choice.
+- Use the timeline arrow keys, Home and End, or play at up to eight ticks per second. Playback waits for both frames. Rewind returns to tick zero. Previous and next difference move through all four categories in tick and agent order. Several agents can differ at one tick.
+- A held map shows its original tick. A missing decision stays empty. Compare terminal reasons when one run stops early. A [verified first divergence](EXPERIMENT_PROTOCOL.md#decision-comparison) may precede a later gap.
 
 ## Instruction discovery check
 

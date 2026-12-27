@@ -51,6 +51,8 @@ From the root run `uv run --project backend --no-sync python research/decision_r
 
 From `frontend/`, run `npm run build` and `npm run test:e2e -- decisionReplay.e2e.ts`. The npm pretest builds the standalone HTML. The tests cover keyboard seeking, ranked values, selection, playback, terminal behavior, offline rendering and viewport widths of 320, 810 and 1440 pixels.
 
+For local recording, run `uv run --no-sync pytest tests/test_decision_traces.py tests/test_rest.py tests/test_storage.py` from backend. Compare traced and plain samples, including actual actions and rewards, across the three supported policies. Check inactive and partial runs, backup and restore, budget enforcement, corruption and export compatibility. From frontend, build and run `npm run test:e2e -- trace.e2e.ts` to inspect selected actions, navigate by keyboard across sparse map samples and delete a recording. From the root, profile the [worker overhead](PERFORMANCE.md#decision-recording-overhead) separately from correctness checks.
+
 ## Full browser workflow
 
 The browser tests use [Playwright](https://playwright.dev/docs/ci), pinned as an Apache-2.0 development dependency. The test launcher serves the built frontend and the normal API over one ephemeral loopback origin. Each test uses its own temporary SQLite and artifact store.
@@ -89,3 +91,7 @@ The smoke checks 100 committed ticks and 11 snapshots with 50 agents on the head
 Use the clean distribution’s `study-v1` branch (historical source `9ec4967`) for the frozen SL-020 `check-plan`, `verify`, and `replay` commands. The freeze record matches the entire backend source tree at that revision. The v1.0 release has a different backend tree after the SL-021 API and storage changes. [Held-out reproduction commands](../research/EVALUATION_V1.md#provenance-and-reproduction)
 
 Record the checked revision or working tree, platform, exact commands, exit codes, results, and artifacts where applicable. Record skipped or blocked checks separately. Deterministic fixtures assert observable behavior and document synthetic inputs. Never use fabricated outputs for acceptance. Independent review and verified evidence are required by [Contributing](../CONTRIBUTING.md).
+
+## Synchronized comparison
+
+Run `uv run --no-sync pytest tests/test_decision_traces.py tests/test_rest.py` from backend for full and partial populations, matched and different starts, extinction, cancelled prefixes, frozen checkpoints and atomic pair rollback. From frontend run `npm run test:ci`, `npm run build` and `npm run test:e2e -- decisionComparison.e2e.ts`. Exercise keyboard navigation, held maps, playback, a narrow viewport and the switch back to Outcomes. See [comparison measurements](PERFORMANCE.md#decision-comparison-overhead).

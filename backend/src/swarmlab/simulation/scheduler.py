@@ -49,6 +49,7 @@ class Snapshot:
     market: MarketState | None = None
 
 
+type Blocked = dict[int, dict[Action, str]]
 type ChooseAction = Callable[[Snapshot, AgentState, ActionMask], Action]
 type PrepareDecisions = Callable[
     [Snapshot, tuple[tuple[AgentState, ActionMask], ...]], None
@@ -146,6 +147,7 @@ class Simulation:
         choose: ChooseAction,
         *,
         prepare: PrepareDecisions | None = None,
+        blocked: Blocked | None = None,
         on_resolved: Callable[[TickResult], None] | None = None,
     ) -> TickResult:
         """Run one tick. A failed decision leaves the simulation at its prior tick."""
@@ -155,7 +157,7 @@ class Simulation:
             raise RuntimeError(f"simulation has stopped: {self._stop_reason}")
         self._stepping = True
         try:
-            return self._step(choose, prepare, on_resolved)
+            return self._step(choose, prepare, on_resolved, blocked)
         finally:
             self._stepping = False
 
@@ -164,6 +166,7 @@ class Simulation:
         choose: ChooseAction,
         prepare: PrepareDecisions | None,
         on_resolved: Callable[[TickResult], None] | None,
+        blocked: Blocked | None,
     ) -> TickResult:
         tick = self._tick
         active = tuple(event for event in self._events if event.active_at(tick))
@@ -189,7 +192,9 @@ class Simulation:
             )
             ledger = regeneration_entries(tick, self._world, world)
         pre_action = _snapshot(tick, world, self._agents, economy)
-        intentions = self._collect_intentions(choose, pre_action, economy, prepare)
+        intentions = self._collect_intentions(
+            choose, pre_action, economy, prepare, blocked
+        )
         order = list(intentions)
         make_rng(world.config.root_seed, f"scheduler.order/{tick}").shuffle(order)
 
@@ -251,17 +256,23 @@ class Simulation:
         snapshot: Snapshot,
         economy: Economy | None,
         prepare: PrepareDecisions | None,
+        blocked: Blocked | None,
     ) -> dict[int, Action]:
         decisions = []
         for agent in snapshot.agents:
             if not agent.alive:
                 continue
-            legal = tuple(
-                action
-                for action in Action
-                if self._blocked_reason(agent, action, snapshot.world, economy) is None
-            )
-            decisions.append((agent, legal))
+            reasons = blocked.get(agent.id) if blocked is not None else None
+            if reasons is not None:
+                reasons.clear()
+            allowed: list[Action] = []
+            for action in Action:
+                reason = self._blocked_reason(agent, action, snapshot.world, economy)
+                if reason is None:
+                    allowed.append(action)
+                elif reasons is not None:
+                    reasons[action] = reason
+            decisions.append((agent, tuple(allowed)))
         if prepare is not None:
             prepare(snapshot, tuple(decisions))
 

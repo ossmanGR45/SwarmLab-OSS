@@ -1,3 +1,13 @@
+# Decision Intelligence
+
+[Watch the 42-second comparison](head-to-head.mp4) · [Captions](head-to-head.srt) · [Run the example](../../README.md#try-a-head-to-head-run)
+
+The maps come from the local Village comparison viewer with seed 42, ten agents and a 12 × 12 world. Titles, energy readouts and timing are editorial overlays. Each map shows the settled state after its labeled zero-based tick. The white square follows Agent 0.
+
+- **0–16 s** · Compare Wait and Move north at tick zero, then follow the two paths.
+- **16–30 s** · Rewind to the recorded rule, legal choices, energy and reward. Rest was unavailable at full energy.
+- **30–42 s** · Random reaches extinction at tick 56. Its map stays there while Rule-based continues to tick 99. This single example cannot establish causation.
+
 # Inside Agent 6’s last decision
 
 [Watch the video](agent-6.mp4) · [Read the captions](agent-6.srt) · [Download the offline viewer](decision-replay.zip) · [Reproduce the decision](../../README.md#reproduce-the-decision)

@@ -13,7 +13,7 @@ Use CPython 3.14, uv 0.13.12, Node.js 24.22.3, and npm 11.19.1. The backend runt
 
 ## Install the local ZIP
 
-Download the local ZIP and checksum file from the [v1.0.0 release](https://github.com/ossmanGR45/SwarmLab-OSS/releases/tag/v1.0.0). Compare the ZIP’s SHA-256 against the matching `SHA256SUMS` using `Get-FileHash` in PowerShell or `sha256sum` on Ubuntu. Extract into a fresh directory and open a terminal there. You need uv and Python 3.14. The browser app is prebuilt. The first install downloads pinned Python dependencies unless cached.
+Download the local ZIP and checksum file from the [v1.1.0 release](https://github.com/ossmanGR45/SwarmLab-OSS/releases/tag/v1.1.0). Compare the ZIP’s SHA-256 against the matching `SHA256SUMS` using `Get-FileHash` in PowerShell or `sha256sum` on Ubuntu. Extract into a fresh directory and open a terminal there. You need uv and Python 3.14. The browser app is prebuilt. The first install downloads pinned Python dependencies unless cached.
 
 ```sh
 uv venv --python 3.14
@@ -60,7 +60,7 @@ uv run --project backend --no-sync swarmlab-lab --data-dir artifacts/restored
 
 A clean copy and audit each print `[]`. Both commands verify the copied database and check referenced artifacts against their sizes and SHA-256 hashes. Missing or corrupt files prevent publication. Orphan files are retained in the copy and reported with exit status 1. An interrupted publication is marked incomplete and the launcher rejects it. Repeat the restore to a fresh destination after resolving the cause. Review an audit before using the restored store. Reopen a known run by its original URL and check its coverage, snapshots and JSON export.
 
-Before an upgrade, verify a backup with the current version. Copy commands preserve the source database schema, including v1. Opening a v1 copy with the current launcher or its standalone reconcile command performs the v2 migration. Install and build the target revision in a separate checkout, start it against a verified restored copy, and check a known run and a fresh sample. Use the verified copy for the upgraded lab. For rollback, restore the pre-upgrade backup to a new directory, then use the previous locked checkout to audit and open that restoration.
+Before an upgrade, verify a backup with the current version. Copy commands preserve the source database schema, including v1. Opening a v1 or v2 copy with the current launcher or its standalone reconcile command migrates it to v3. This adds local decision traces. Backups preserve and audit these records. SwarmLab v1.0.0 cannot open a migrated store. Install and build the target revision in a separate checkout, start it against a verified restored copy, and check a known run and a fresh sample. Use the verified copy for the upgraded lab. For rollback, restore the pre-upgrade backup to a new directory, then use the previous locked checkout to audit and open that restoration.
 
 Storage is retained until the operator removes an offline store. Completed and partial runs, checkpoints and exports worth keeping belong in your retention plan. Keep at least one verified pre-upgrade backup on a separate volume and choose an archive schedule based on the value and size of the runs. Preserve the database and managed files as a unit. Keep CSV and JSON exports alongside the study provenance when sharing results.
 
@@ -93,7 +93,7 @@ The backend and frontend locks identify the exact versions. For the backend runt
 
 For the browser runtime, React, React DOM and scheduler declare MIT in `frontend/package-lock.json`. Use `npm --prefix frontend ls --omit=dev --all` and the upstream package license files as attribution inputs. The locks also track build and test dependencies. If those tools are distributed with an artifact, include their license files in the release review.
 
-The lab ships [browser notices](../frontend/public/THIRD_PARTY_NOTICES.txt) alongside the built assets. The [offline replay](demo/README.md) embeds the three React runtime notices. Python dependencies install separately. The [release notes](releases/v1.0.0.md#distribution-and-support) list attribution and support resources.
+The lab ships [browser notices](../frontend/public/THIRD_PARTY_NOTICES.txt) alongside the built assets. The [offline replay](demo/README.md) embeds the three React runtime notices. Python dependencies install separately. The [release notes](releases/v1.1.0.md#distribution-and-support) list attribution and support resources.
 
 ## Research artifacts
 

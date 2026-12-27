@@ -3,7 +3,7 @@
 import json
 import sqlite3
 import stat
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
@@ -33,6 +33,7 @@ from swarmlab.simulation.rewards import REWARD_VERSION
 from swarmlab.simulation.scheduler import Snapshot, StopReason
 from swarmlab.simulation.world import WORLD_RULESET_VERSION, WorldConfig
 
+from . import traces
 from .artifacts import (
     MAX_SNAPSHOT_BYTES,
     Artifact,
@@ -40,7 +41,7 @@ from .artifacts import (
     ArtifactStore,
     ArtifactUnavailable,
 )
-from .schema import SCHEMA_V1, SCHEMA_V2, SCHEMA_VERSION
+from .schema import SCHEMA_V1, SCHEMA_V2, SCHEMA_V3, SCHEMA_VERSION
 
 MAX_RECORD_BYTES = 128 * 1024
 MAX_QUEUED_RUNS = 32
@@ -194,7 +195,11 @@ class Repository:
             if version == 1:
                 for statement in SCHEMA_V2:
                     connection.execute(statement)
-                connection.execute("PRAGMA user_version = 2")
+                version = 2
+            if version == 2:
+                for statement in SCHEMA_V3:
+                    connection.execute(statement)
+                connection.execute("PRAGMA user_version = 3")
             elif version != SCHEMA_VERSION:
                 raise ValueError("unsupported repository schema version")
 
@@ -442,110 +447,226 @@ class Repository:
         epsilon: float | None = None,
         provenance: BuildProvenance | None = None,
         policy: PolicyKind | None = None,
+        trace: traces.TracePlan | None = None,
+    ) -> Run:
+        with self._connect(write=True) as db:
+            return self._enqueue(
+                db,
+                experiment_id,
+                mode,
+                checkpoint_id=checkpoint_id,
+                epsilon=epsilon,
+                provenance=provenance,
+                policy=policy,
+                trace=trace,
+            )
+
+    def enqueue_pair(
+        self,
+        experiment_id: str,
+        choices: tuple[tuple[PolicyKind, str | None], tuple[PolicyKind, str | None]],
+        trace: traces.TracePlan,
+    ) -> list[Run]:
+        # Roll back both variants on checkpoint or queue failure.
+        with self._connect(write=True) as db:
+            return [
+                self._enqueue(
+                    db,
+                    experiment_id,
+                    RunMode.FROZEN if checkpoint else RunMode.BASELINE,
+                    policy=policy,
+                    checkpoint_id=checkpoint,
+                    trace=trace,
+                )
+                for policy, checkpoint in choices
+            ]
+
+    def _enqueue(
+        self,
+        connection: sqlite3.Connection,
+        experiment_id: str,
+        mode: RunMode,
+        *,
+        checkpoint_id: str | None = None,
+        epsilon: float | None = None,
+        provenance: BuildProvenance | None = None,
+        policy: PolicyKind | None = None,
+        trace: traces.TracePlan | None = None,
     ) -> Run:
         _validate_mode(mode, checkpoint_id, epsilon)
         if provenance is None:
             provenance = BuildProvenance.capture()
         raw = _encode(asdict(provenance)).decode()
-        with self._connect(write=True) as connection:
-            experiment = self._active_experiment(connection, experiment_id)
-            effective_policy = policy or PolicyKind(experiment["policy"])
-            learned = effective_policy is PolicyKind.Q_LEARNING
-            if learned == (mode is RunMode.BASELINE):
-                raise Conflict("run mode is incompatible with the experiment policy")
-            config = _decode(experiment["config"])
-            if learned and config["worldRulesetVersion"] != WORLD_RULESET_VERSION:
-                raise Conflict(
-                    f"world ruleset v{config['worldRulesetVersion']} "
-                    "supports baseline policies"
+        experiment = self._active_experiment(connection, experiment_id)
+        effective_policy = policy or PolicyKind(experiment["policy"])
+        learned = effective_policy is PolicyKind.Q_LEARNING
+        if learned == (mode is RunMode.BASELINE):
+            raise Conflict("run mode is incompatible with the experiment policy")
+        config = _decode(experiment["config"])
+        if learned and config["worldRulesetVersion"] != WORLD_RULESET_VERSION:
+            raise Conflict(
+                f"world ruleset v{config['worldRulesetVersion']} "
+                "supports baseline policies"
+            )
+        interval = config["snapshotEvery"]
+        horizon: int = experiment["target_ticks"]
+        if type(interval) is not int or interval < 1:
+            raise ValueError("stored snapshot interval is invalid")
+        if 2 + (horizon - 1) // interval > MAX_RUN_SNAPSHOTS:
+            raise SnapshotBudgetExceeded(
+                f"The run can produce more than {MAX_RUN_SNAPSHOTS} snapshots. "
+                "Increase snapshotEvery in a new experiment."
+            )
+        if checkpoint_id is not None:
+            checkpoint = self._checkpoint_by_id(connection, checkpoint_id)
+            try:
+                tables = decode_checkpoint(
+                    self._checkpoint_bytes(connection, checkpoint)
                 )
-            interval = config["snapshotEvery"]
-            horizon: int = experiment["target_ticks"]
-            if type(interval) is not int or interval < 1:
-                raise ValueError("stored snapshot interval is invalid")
-            if 2 + (horizon - 1) // interval > MAX_RUN_SNAPSHOTS:
-                raise SnapshotBudgetExceeded(
-                    f"The run can produce more than {MAX_RUN_SNAPSHOTS} snapshots. "
-                    "Increase snapshotEvery in a new experiment."
+            except (ValueError, ArtifactUnavailable) as exc:
+                raise IncompatibleCheckpoint(
+                    "checkpoint artifact is unavailable or incompatible"
+                ) from exc
+            if tables.plan.agents.population != experiment["population"]:
+                raise IncompatibleCheckpoint("checkpoint population is incompatible")
+            seeds = tables.plan.seeds
+            root = int(experiment["seed"])
+            if root in seeds.training or root in seeds.tuning:
+                raise IncompatibleCheckpoint(
+                    "run seed overlaps checkpoint training or tuning"
                 )
-            if checkpoint_id is not None:
-                checkpoint = self._checkpoint_by_id(connection, checkpoint_id)
-                try:
-                    tables = decode_checkpoint(
-                        self._checkpoint_bytes(connection, checkpoint)
-                    )
-                except (ValueError, ArtifactUnavailable) as exc:
-                    raise IncompatibleCheckpoint(
-                        "checkpoint artifact is unavailable or incompatible"
-                    ) from exc
-                if tables.plan.agents.population != experiment["population"]:
-                    raise IncompatibleCheckpoint(
-                        "checkpoint population is incompatible"
-                    )
-                seeds = tables.plan.seeds
-                root = int(experiment["seed"])
-                if root in seeds.training or root in seeds.tuning:
-                    raise IncompatibleCheckpoint(
-                        "run seed overlaps checkpoint training or tuning"
-                    )
-                if (
-                    mode is RunMode.FROZEN
-                    and seeds.held_out
-                    and root not in seeds.held_out
-                ):
-                    raise IncompatibleCheckpoint(
-                        "run seed is outside the declared held-out roots"
-                    )
-                if mode is RunMode.ADAPTATION and root in seeds.held_out:
-                    raise IncompatibleCheckpoint(
-                        "adaptation seed overlaps declared held-out roots"
-                    )
-            count = connection.execute(
-                "SELECT COUNT(*) FROM runs WHERE status='queued'"
-            ).fetchone()[0]
-            if count >= MAX_QUEUED_RUNS:
-                raise QueueFull("local run queue is full")
-            if effective_policy.value != experiment["policy"]:
-                record = _decode(experiment["config"])
-                record["policy"] = effective_policy.value
-                variant = _encode(record)
-                variant_id = uuid4().hex
-                connection.execute(
-                    "INSERT INTO experiments "
-                    "(id,name,config,config_sha256,created_at,seed,policy,"
-                    "population,target_ticks,library_id,catalog_state) "
-                    "SELECT ?,name,?,?,?,seed,?,population,target_ticks,library_id,"
-                    "'run_variant' "
-                    "FROM experiments WHERE id=?",
-                    (
-                        variant_id,
-                        variant.decode(),
-                        sha256(variant).hexdigest(),
-                        _now(),
-                        effective_policy.value,
-                        experiment_id,
-                    ),
+            if mode is RunMode.FROZEN and seeds.held_out and root not in seeds.held_out:
+                raise IncompatibleCheckpoint(
+                    "run seed is outside the declared held-out roots"
                 )
-                experiment_id = variant_id
-            run_id, timestamp = uuid4().hex, _now()
+            if mode is RunMode.ADAPTATION and root in seeds.held_out:
+                raise IncompatibleCheckpoint(
+                    "adaptation seed overlaps declared held-out roots"
+                )
+        count = connection.execute(
+            "SELECT COUNT(*) FROM runs WHERE status='queued'"
+        ).fetchone()[0]
+        if count >= MAX_QUEUED_RUNS:
+            raise QueueFull("local run queue is full")
+        if effective_policy.value != experiment["policy"]:
+            record = _decode(experiment["config"])
+            record["policy"] = effective_policy.value
+            variant = _encode(record)
+            variant_id = uuid4().hex
             connection.execute(
-                "INSERT INTO runs (id,experiment_id,seed,mode,checkpoint_id,epsilon,"
-                "provenance,target_ticks,status,created_at,updated_at) "
-                "VALUES (?,?,?,?,?,?,?,?,'queued',?,?)",
+                "INSERT INTO experiments "
+                "(id,name,config,config_sha256,created_at,seed,policy,"
+                "population,target_ticks,library_id,catalog_state) "
+                "SELECT ?,name,?,?,?,seed,?,population,target_ticks,library_id,"
+                "'run_variant' "
+                "FROM experiments WHERE id=?",
                 (
-                    run_id,
+                    variant_id,
+                    variant.decode(),
+                    sha256(variant).hexdigest(),
+                    _now(),
+                    effective_policy.value,
                     experiment_id,
-                    experiment["seed"],
-                    mode.value,
-                    checkpoint_id,
-                    epsilon,
-                    raw,
-                    experiment["target_ticks"],
-                    timestamp,
-                    timestamp,
                 ),
             )
-            return self._run_by_id(connection, run_id)
+            experiment_id = variant_id
+        run_id, timestamp = uuid4().hex, _now()
+        connection.execute(
+            "INSERT INTO runs (id,experiment_id,seed,mode,checkpoint_id,epsilon,"
+            "provenance,target_ticks,status,created_at,updated_at) "
+            "VALUES (?,?,?,?,?,?,?,?,'queued',?,?)",
+            (
+                run_id,
+                experiment_id,
+                experiment["seed"],
+                mode.value,
+                checkpoint_id,
+                epsilon,
+                raw,
+                experiment["target_ticks"],
+                timestamp,
+                timestamp,
+            ),
+        )
+        if trace is not None:
+            if mode is RunMode.ADAPTATION:
+                raise Conflict("Adaptive policies do not support decision recording.")
+            try:
+                trace.validate(experiment["population"], horizon)
+            except ValueError as exc:
+                raise Conflict(str(exc)) from exc
+            traces.register(connection, run_id, trace)
+        return self._run_by_id(connection, run_id)
+
+    @contextmanager
+    def paired_traces(
+        self, left: str, right: str
+    ) -> Iterator[Callable[[int], tuple[dict[str, object], dict[str, object]]]]:
+        with self._connect() as db:
+            db.execute("BEGIN")
+            for run_id in (left, right):
+                if not self._run_by_id(db, run_id).status.terminal:
+                    raise Conflict(
+                        "Wait for both runs to finish before comparing decisions."
+                    )
+            yield lambda tick: (
+                traces.read(db, left, tick),
+                traces.read(db, right, tick),
+            )
+
+    def snapshot_at(self, run_id: str, tick: int) -> dict[str, object] | None:
+        with self._connect() as db:
+            run = self._run_by_id(db, run_id)
+            last = run.last_committed_tick
+            row = db.execute(
+                "SELECT * FROM artifacts WHERE run_id=? AND tick<=? "
+                "ORDER BY tick DESC LIMIT 1",
+                (run_id, min(tick, last if last is not None else -1)),
+            ).fetchone()
+            return self.read_snapshot(_artifact(row)) if row else None
+
+    def trace_plan(self, run_id: str) -> traces.TracePlan | None:
+        with self._connect() as db:
+            row = db.execute(
+                "SELECT * FROM decision_traces WHERE run_id=? AND deleted=0",
+                (run_id,),
+            ).fetchone()
+            return traces.plan_from(row) if row else None
+
+    def trace(self, run_id: str, tick: int | None = None) -> dict[str, object]:
+        with self._connect() as db:
+            db.execute("BEGIN")
+            self._run_by_id(db, run_id)
+            return traces.read(db, run_id, tick)
+
+    def trace_usage(self) -> dict[str, int]:
+        with self._connect() as db:
+            total, size = db.execute(
+                "SELECT count(*),coalesce(sum(size),0) FROM decision_traces "
+                "WHERE deleted=0"
+            ).fetchone()
+            return {
+                "runs": total,
+                "bytes": size,
+                "storedBytes": db.execute(
+                    "SELECT coalesce(sum(length(payload)),0) FROM decision_frames"
+                ).fetchone()[0],
+                "maxAgents": traces.MAX_AGENTS,
+                "maxDecisions": traces.MAX_DECISIONS,
+                "maxBytes": traces.MAX_BYTES,
+            }
+
+    def delete_trace(self, run_id: str) -> None:
+        with self._connect(write=True) as db:
+            if not self._run_by_id(db, run_id).status.terminal:
+                raise Conflict("Wait for the run to finish before deleting decisions.")
+            db.execute("DELETE FROM decision_frames WHERE run_id=?", (run_id,))
+            db.execute(
+                "UPDATE decision_traces SET deleted=1,plan='{}',plan_checksum='',"
+                "size=0,"
+                "records=0,last_tick=NULL WHERE run_id=?",
+                (run_id,),
+            )
 
     def run(self, run_id: str) -> Run:
         with self._connect() as connection:
@@ -662,7 +783,12 @@ class Repository:
             self._store_snapshot(connection, run, -1, snapshot)
 
     def commit_sample(
-        self, run_id: str, sample: Sample, *, stop_reason: StopReason | None = None
+        self,
+        run_id: str,
+        sample: Sample,
+        *,
+        stop_reason: StopReason | None = None,
+        trace: traces.Frame | None = None,
     ) -> Run:
         tick = sample.metrics.tick
         if (
@@ -687,6 +813,8 @@ class Repository:
                 run.world.ruleset != WORLD_RULESET_VERSION
             ):
                 raise ValueError("regrowth measurements must match the world ruleset")
+            if trace is not None:
+                traces.store(connection, run_id, tick, trace)
             if sample.snapshot is not None:
                 self._store_snapshot(
                     connection, run, tick, sample.snapshot, sample.agent_actions
@@ -976,7 +1104,9 @@ def reconcile_artifacts(
         _artifact(row)
         for row in connection.execute("SELECT * FROM artifacts ORDER BY relative_key")
     ]
-    issues = []
+    issues = [
+        ReconciliationIssue(f"trace/{i}", "corrupt") for i in traces.audit(connection)
+    ]
     for ref in refs:
         try:
             artifacts.read(ref)

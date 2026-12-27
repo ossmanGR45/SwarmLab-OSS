@@ -142,6 +142,7 @@ def test_v1_library_migration_preserves_existing_experiment_and_run(
     assert head.experiment.config_sha256 == digest
     assert head.state == "active" and head.active_run_id == run_id
     assert repository.run(run_id).experiment_id == experiment_id
+    assert repository.trace(run_id)["state"] == "unavailable"
     assert repository.library_runs(experiment_id)[0].id == run_id
 
 
@@ -161,7 +162,7 @@ def test_migration_and_unicode_round_trip(tmp_path: Path) -> None:
     assert reopened.experiment(created.id) == created
     assert reopened.experiments(after=created.ordinal) == []
     with closing(sqlite3.connect(repo.database)) as conn:
-        assert conn.execute("PRAGMA user_version").fetchone() == (2,)
+        assert conn.execute("PRAGMA user_version").fetchone() == (3,)
         assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
         conn.execute("PRAGMA user_version=99")
     with pytest.raises(ValueError, match="schema version"):

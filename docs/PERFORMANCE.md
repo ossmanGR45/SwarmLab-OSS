@@ -66,3 +66,25 @@ The benchmark uses a disposable API data directory and creates two runs per scen
 | 500-agent stress | Grid | 256 | 0.80 / 1.30 | 14.15 | 1.39 | 0.71 |
 
 The example read 13 pages and the stress recording read 32, with one extra request per playback to check for newer samples. The largest response was 1,247,561 bytes and held eight samples. Both views painted every recorded frame, including all 256 stress snapshots. Changing views preserved the ordered snapshot digest. An independent seeded rerun reproduced the digest for each scenario.
+
+## Decision recording overhead
+
+Run `uv run --project backend --no-sync python -m benchmarks.decision_traces`. Four alternating pairs per case use a fresh temporary SQLite store, seed 42, Rule-based and a 12 × 12 world. Time covers spawn, execution, IPC, durable commits and worker shutdown, excluding admission, the browser and queue polling. These Windows 11 build 26300 measurements used CPython 3.14.6 and 12 logical processors. They describe this machine only.
+
+| Agents × ticks | Map interval | Decisions | Uncompressed bytes | Off median | On median | Change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 × 100 | 1 | 1,000 | 823,180 | 1.544 s | 1.705 s | +10.4% |
+| 50 × 200 | 10 | 10,000 | 8,191,064 | 2.137 s | 2.598 s | +21.6% |
+
+The Village run met the 15% target. The maximum selection exceeded it. Select fewer agents or increase recording stride for long runs. In the compressed build the Village runs ranged from 1.513–1.582 s off and 1.640–1.779 s on. At maximum selection the corresponding ranges were 2.081–2.229 s and 2.352–2.671 s. Earlier uncompressed passes measured +15.1% and +22.7% for Village and +31.2% and +32.9% at the maximum. Host load varied across passes. The 16 MiB cap counts uncompressed decision JSON separately from the existing snapshot budget. Settings also reports stored payload bytes. Neither measure includes SQLite page overhead.
+
+## Decision comparison overhead
+
+Run `uv run --project backend --no-sync python -m benchmarks.decision_comparison`. On Windows x64 with CPython 3.14.6, five passes over each temporary store included trace reads, index construction and JSON serialization. They excluded generating the runs, HTTP and map rendering. Each pair used seed 42 on a 12 × 12 world, Rule-based versus Random.
+
+| Requested agents × ticks | Paired decisions | Index bytes | Median | Range |
+| --- | ---: | ---: | ---: | ---: |
+| 10 × 100 | 489 | 36,740 | 93.6 ms | 80.6–121.7 ms |
+| 50 × 200 | 2,351 | 177,723 | 350.9 ms | 318.7–467.9 ms |
+
+Deaths reduce paired decisions. Worst-case timings remain unmeasured. The endpoint shares two comparison slots and processes one pair of batches at a time. At most 10,000 difference entries and 10,000 shared ticks are possible. Maps and decision details are fetched per tick. The launcher uses the normal worker queue.

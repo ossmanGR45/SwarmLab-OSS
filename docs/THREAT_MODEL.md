@@ -11,6 +11,12 @@ The MVP assumes one local operator on a trusted machine. Treat browser requests,
 | Misleading reports, sensitive logs and spreadsheet formulas | Preserve provenance and partial status, redact private data, and serialize CSV text so it is safe for spreadsheet import. | Operators must protect exported artifacts and avoid sharing local paths and private data. |
 | Dependency and CI compromise | Use locked dependencies, documented licenses, least-privilege workflow tokens and reviewed updates. Keep secrets out of untrusted build contexts. | Local toolchain and upstream registries remain dependencies. |
 
+Decision recording uses distinct IDs and a bounded range verified at admission. The worker checks the uncompressed tick and run budgets before sending data. The supervisor checks them again before storing payloads. Reads verify checksums and cap decompression output. A checksum detects accidental damage and cannot authenticate a store controlled by an attacker. Trace deletion removes logical records. Prior backups and unused database pages may still contain data.
+
 Admission bounds each run's planned snapshots. The storage transaction also checks the actual count before publishing a snapshot. A rejected commit preserves the last committed metric and snapshot. **Settings** shows per-run and per-file limits. The data volume must accommodate the accumulated database and retained artifacts.
 
 Avoid accepting arbitrary code, plugins or external URL fetches in the MVP. Public hosting requires a separate approved threat model, authentication, authorization, quotas, monitoring and privacy work. Follow [SECURITY.md](../SECURITY.md) for reporting.
+
+## Decision comparison
+
+Head-to-head admission applies the normal scenario, queue, trace and frozen checkpoint checks inside one SQLite write transaction. The index uses two distinct terminal run IDs, one consistent read transaction and the shared comparison semaphore. Only recorded decision differences and coverage leave the index route. Frame endpoints accept bounded tick numbers and resolve stored artifacts internally. A deleted recording cannot be recovered through comparison. Data already displayed in another tab may remain until its next read.

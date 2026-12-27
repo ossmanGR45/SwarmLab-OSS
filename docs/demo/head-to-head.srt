@@ -1,0 +1,44 @@
+1
+00:00:00,000 --> 00:00:04,000
+Same village. Different decisions.
+Ten agents / One shared seed / Two policies
+
+2
+00:00:04,000 --> 00:00:09,000
+What would you do at full energy?
+Agent 0 has 100 energy, no food and five legal actions.
+
+3
+00:00:09,000 --> 00:00:16,000
+Follow the white square
+Both worlds advance one recorded tick at a time.
+
+4
+00:00:16,000 --> 00:00:20,000
+Rewind to the first difference
+Tick 0 / Same inputs / Different choices
+
+5
+00:00:20,000 --> 00:00:25,000
+Why did Agent 0 wait?
+Rest was unavailable. The rule fell back to Wait. Random drew Move north.
+
+6
+00:00:25,000 --> 00:00:30,000
+Now compare the outcomes
+After one tick, energy differs by one point.
+
+7
+00:00:30,000 --> 00:00:35,000
+What happened to the village?
+By the end of tick 56, no agents survived under Random.
+
+8
+00:00:35,000 --> 00:00:38,000
+One run continues
+Rule-based reached 100 ticks. This is one seeded comparison.
+
+9
+00:00:38,000 --> 00:00:42,000
+Which policy would you try next?
+github.com/ossmanGR45/SwarmLab-OSS

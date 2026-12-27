@@ -35,6 +35,7 @@ from swarmlab.storage.repository import (
 from . import runner, stream
 from .boundary import ApiProblem, LocalBoundary, error_response, local_origins
 from .comparison import MAX_COMPARISON_BYTES, CompareRuns, ComparisonResult
+from .decisions import DecisionComparison, HeadToHead, Pair
 from .exports import MAX_EXPORT_BYTES, ExportFormat
 from .models import (
     ID_PATTERN,
@@ -48,12 +49,15 @@ from .models import (
     LibraryRunView,
     LocalLimits,
     MetricView,
+    MissingTrace,
     Page,
     RunCatalogView,
     RunExport,
     RunView,
     SnapshotView,
     StartRun,
+    TracePage,
+    TraceUsage,
 )
 from .runner import RunSupervisor
 from .service import MAX_SNAPSHOT_PAGE_BYTES, ExperimentService
@@ -223,6 +227,32 @@ def create_app(
     ) -> RunView:
         return api.start_run(experiment_id, command)
 
+    @router.post("/experiments/{experiment_id}/head-to-head", status_code=202)
+    def head_to_head(
+        experiment_id: ResourceID,
+        command: HeadToHead,
+        api: ExperimentService = Depends(service),
+    ) -> Pair:
+        return api.head_to_head(experiment_id, command)
+
+    @router.post(
+        "/comparisons/decisions",
+        dependencies=[Depends(comparison_slot, scope="request")],
+    )
+    def decision_comparison(
+        command: Pair, response: Response, api: ExperimentService = Depends(service)
+    ) -> DecisionComparison:
+        response.headers["Cache-Control"] = "no-store"
+        return api.decision_comparison(command)
+
+    @router.get("/runs/{run_id}/snapshot-at")
+    def snapshot_at(
+        run_id: ResourceID,
+        tick: Annotated[int, Query(ge=0, lt=10000)],
+        api: ExperimentService = Depends(service),
+    ) -> dict[str, SnapshotView | None]:
+        return {"snapshot": api.snapshot_at(run_id, tick)}
+
     @router.get("/runs")
     def list_runs(
         limit: Limit = 50,
@@ -250,6 +280,31 @@ def create_app(
         run_id: ResourceID, api: ExperimentService = Depends(service)
     ) -> RunView:
         return api.cancel(run_id)
+
+    @router.get(
+        "/runs/{run_id}/trace",
+        response_model=TracePage | MissingTrace,
+        response_model_exclude_unset=True,
+    )
+    def get_trace(
+        run_id: ResourceID,
+        response: Response,
+        tick: Annotated[int | None, Query(ge=0, lt=10000)] = None,
+        api: ExperimentService = Depends(service),
+    ) -> dict[str, object]:
+        response.headers["Cache-Control"] = "no-store"
+        return api.trace(run_id, tick)
+
+    @router.delete("/runs/{run_id}/trace", status_code=204)
+    def delete_trace(
+        run_id: ResourceID, api: ExperimentService = Depends(service)
+    ) -> Response:
+        api.delete_trace(run_id)
+        return Response(status_code=204)
+
+    @router.get("/settings/traces", response_model=TraceUsage)
+    def trace_usage(api: ExperimentService = Depends(service)) -> dict[str, int]:
+        return api.trace_usage()
 
     @router.get("/runs/{run_id}/metrics")
     def list_metrics(

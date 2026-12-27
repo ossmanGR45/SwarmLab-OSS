@@ -43,6 +43,7 @@ def copy_store(source: Path, destination: Path) -> list[ReconciliationIssue]:
             ) as db:
                 if db.execute("PRAGMA user_version").fetchone()[0] not in (
                     1,
+                    2,
                     SCHEMA_VERSION,
                 ):
                     raise ValueError(

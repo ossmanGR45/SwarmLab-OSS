@@ -49,9 +49,9 @@ The first table index is the stable agent ID. Loading validates the exact decode
 
 ## SQLite repository v1
 
-The original v1 store migrates to v2 as described below.
+The v1 store migrates through v2 to v3.
 
-`Repository(data_dir)` creates `swarmlab.sqlite3` and a managed `files` directory. Fresh databases migrate to schema v2. An existing v1 store receives a library identity and catalog state for each immutable experiment, with its original experiment and run IDs preserved. Runs still reference the exact configuration they used. The repository rejects a newer unknown schema. Per-connection foreign keys and serialized write transactions protect references and progress. The data directory comes from `SWARMLAB_DATA_DIR`, Windows `%LOCALAPPDATA%/SwarmLab`, or `$XDG_DATA_HOME/swarmlab` with `~/.local/share/swarmlab` as fallback. Set the environment variable explicitly when CLI and server should share a custom directory.
+`Repository(data_dir)` creates `swarmlab.sqlite3` and a managed `files` directory. Fresh databases migrate to schema v3. An existing v1 store receives a library identity and catalog state for each immutable experiment, with its original experiment and run IDs preserved. Runs still reference the exact configuration they used. The repository rejects a newer unknown schema. Per-connection foreign keys and serialized write transactions protect references and progress. The data directory comes from `SWARMLAB_DATA_DIR`, Windows `%LOCALAPPDATA%/SwarmLab`, or `$XDG_DATA_HOME/swarmlab` with `~/.local/share/swarmlab` as fallback. Set the environment variable explicitly when CLI and server should share a custom directory.
 
 Experiment IDs, run IDs, catalog checkpoint IDs and artifact IDs are separate opaque UUIDs rendered as 32 lowercase hexadecimal characters. Experiment revisions are immutable. An edit changes the active library head in one transaction. Archived entries keep every revision and run. New-run admission checks that the requested revision is still active. A run-only policy revision carries the effective policy. Its configuration digest covers normalized UTF-8 JSON with sorted object keys and reduced event fractions. Run rows retain mode, seed, provenance, checkpoint when applicable, horizon, status and last committed tick. An admission transaction caps queued runs at 32. Run progress and its metric and snapshot references commit together. The initial snapshot has internal key `-1` and external `tick: null`.
 
@@ -64,9 +64,17 @@ uv run --project backend --no-sync python -m swarmlab.storage --data-dir artifac
 
 Reconciliation reports missing, corrupt and orphan files, including interrupted temporary writes, and keeps them for inspection. It returns exit code 1 if issues are present. For a consistent copy, stop writers and use the offline `backup` and `restore` commands. They verify copied records before use. [Backup, restore and upgrade](DEPLOYMENT.md#back-up-restore-and-upgrade)
 
-Before first opening an existing v1 store with SQLite schema v2, stop writers and make a verified copy of the original database and artifact directory together. Validate the migration on a separate copy. For rollback, use the original v1 store or a fresh restoration of its pre-upgrade copy with the older release.
+Before first opening an existing v1 or v2 store with SQLite schema v3, stop writers and make a verified copy of the original database and artifact directory together. Validate the migration on a separate copy. For rollback, use the original store or a fresh restoration of its pre-upgrade copy with the older release.
 
 V2 experiments store the explicit `worldRulesetVersion` and Boolean `seasonalRegrowth` in existing configuration JSON. Both are covered by the configuration digest. V1 rows and snapshot files retain their format. The database layout is the same for both versions.
+
+## DecisionTrace v1 and SQLite v3
+
+The additive migration creates `decision_traces` and `decision_frames`. Historical runs have no trace row. Run admission stores the selection and a checksum. A frame contains the selected living agents keyed by decimal ID. Each record pairs the actual policy observation and ordered mask with the resolved action, conflict, reward components and settled outcome. A frozen row is read from the unchanged table. The pure heuristic selector supplies the rule ID. The random stream is never sampled twice.
+
+Each scheduled tick and its metadata commit with the metric. When smaller, zlib replaces raw JSON. The stored size is bounded by the uncompressed size. Frame checksums cover the version, run, tick, uncompressed length and stored payload. Decompression is bounded. Backup, restore and reconciliation audit checksums, tick order, totals and the last recorded tick. Missing or damaged evidence never triggers a replay to guess the result.
+
+Confirmed deletion on a terminal run removes frame rows and resets the plan and counters, retaining a deletion marker. SQLite may reuse freed pages. Backups made earlier retain the evidence. The original exports, checkpoint codec, run hash and world snapshots are unchanged. [Decision](decisions/0009-decision-traces.md)
 
 ## Publication and recovery
 

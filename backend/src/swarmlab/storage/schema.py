@@ -1,6 +1,6 @@
 """V1 SQLite migration statements for the local repository."""
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 SCHEMA_V1 = (
     """CREATE TABLE experiments (
@@ -77,4 +77,26 @@ SCHEMA_V2 = (
     "CREATE UNIQUE INDEX experiments_head ON experiments(library_id) "
     "WHERE catalog_state IN ('active','archived')",
     "CREATE INDEX runs_by_experiment ON runs(experiment_id, status)",
+)
+
+SCHEMA_V3 = (
+    """CREATE TABLE decision_traces (
+        run_id TEXT PRIMARY KEY REFERENCES runs(id),
+        plan TEXT NOT NULL,
+        plan_checksum TEXT NOT NULL,
+        records INTEGER NOT NULL DEFAULT 0 CHECK(records BETWEEN 0 AND 10000),
+        size INTEGER NOT NULL DEFAULT 0 CHECK(size BETWEEN 0 AND 16777216),
+        last_tick INTEGER,
+        limited INTEGER NOT NULL DEFAULT 0,
+        deleted INTEGER NOT NULL DEFAULT 0
+    ) WITHOUT ROWID""",
+    """CREATE TABLE decision_frames (
+        run_id TEXT NOT NULL REFERENCES decision_traces(run_id),
+        tick INTEGER NOT NULL,
+        payload BLOB NOT NULL CHECK(length(payload)<=131072),
+        checksum TEXT NOT NULL,
+        records INTEGER NOT NULL CHECK(records BETWEEN 0 AND 50),
+        size INTEGER NOT NULL CHECK(size BETWEEN 1 AND 131072),
+        PRIMARY KEY(run_id,tick)
+    ) WITHOUT ROWID""",
 )

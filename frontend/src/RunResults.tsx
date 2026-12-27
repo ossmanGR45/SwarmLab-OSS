@@ -1,3 +1,4 @@
+import { TracePanel } from './TracePanel'
 import { useEffect, useState } from 'react'
 import { downloadResults, errorMessage, getResults } from './api'
 import type { ExportFormat, RunResultsData } from './api'
@@ -54,7 +55,8 @@ export function RunResults({ id }: { id: string }) {
     <div className="workspace-heading lab-heading">
       <div><h2>Results</h2><p>{results?.experiment.name ?? 'Run'} <code className="lab-id">{id}</code></p></div>
       {results && <div className="button-row">
-        <a className="button quiet" href={`?view=compare&reference=${encodeURIComponent(id)}`}>Add to comparison</a>
+        <a className="button quiet" href={`?view=compare&mode=decisions&reference=${encodeURIComponent(id)}`}>Compare decisions</a>
+          <a className="button quiet" href={`?view=compare&reference=${encodeURIComponent(id)}`}>Add to comparison</a>
         <button className="button quiet" type="button" disabled={downloading !== null} onClick={refresh}>Refresh results</button>
         {(['csv', 'json'] as const).map((format) => <button className="button secondary" type="button" key={format}
           disabled={downloading !== null} onClick={() => { void save(format) }}>
@@ -83,6 +85,7 @@ export function RunResults({ id }: { id: string }) {
           {results.run.terminalReason && stopDescription(results.run.terminalReason)}
         </p>}
       </section>
+      <TracePanel run={results.run} key={results.run.id} />
       {results.metrics.length ? <ResultsChart rows={results.metrics} target={results.coverage.targetTicks} />
         : <p className="panel">No measurements have been committed for this run.</p>}
     </>}

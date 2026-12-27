@@ -4,7 +4,7 @@ SwarmLab is a local laboratory for comparing how agents make decisions in the sa
 
 ## Starting point
 
-The headless engine, baseline policies, tabular Q-learning, local experiment workspace, Village playback, comparisons, exports and packaging have [verification records](planning/STATUS.md). The [original four-week plan](docs/MASTER_PLAN.md) describes their development. [SwarmLab v1.0.0](docs/releases/v1.0.0.md) includes Decision Replay and an offline walkthrough.
+The headless engine, baseline policies, tabular Q-learning, local experiment workspace, Village playback, comparisons, exports and packaging have [verification records](planning/STATUS.md). The [original four-week plan](docs/MASTER_PLAN.md) describes their development. [SwarmLab v1.0.0](docs/releases/v1.0.0.md) includes Decision Replay and an offline walkthrough. [SwarmLab v1.1.0](docs/releases/v1.1.0.md) adds local decision recording and synchronized comparisons (SL-036 and SL-037).
 
 In the [held-out experiment](research/EVALUATION_V1.md), training extended survival relative to an untrained table, yet all trained populations died out. In one reconstruction, Agent 6 harvested food and then chose Rest on 19 consecutive decisions when Eat was legal. This is a diagnostic example from one checkpoint. The matched controls had identical survival paths.
 

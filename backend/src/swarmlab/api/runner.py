@@ -17,9 +17,10 @@ from swarmlab.simulation.episode import PolicyEpisode
 from swarmlab.simulation.metrics import AgentActionSample, MetricsCollector, Sample
 from swarmlab.simulation.policy import Policy
 from swarmlab.simulation.rewards import QLearningReward
-from swarmlab.simulation.scheduler import Simulation, Snapshot, StopReason
+from swarmlab.simulation.scheduler import Blocked, Simulation, Snapshot, StopReason
 from swarmlab.simulation.training import restore_learner
 from swarmlab.simulation.world import SEASONAL_WORLD_RULESET_VERSION
+from swarmlab.storage import traces
 from swarmlab.storage.repository import (
     Conflict,
     Repository,
@@ -27,8 +28,10 @@ from swarmlab.storage.repository import (
     RunStatus,
     SnapshotBudgetExceeded,
 )
+from swarmlab.storage.traces import TracePlan
 
 from .models import ConfigInput
+from .trace import frame
 
 if sys.platform == "win32":
     from multiprocessing.connection import PipeConnection as WorkerConnection
@@ -39,7 +42,7 @@ RUN_TIMEOUT = 600.0
 STOP_GRACE = 1.0
 POLL_INTERVAL = 0.1
 _LOG = logging.getLogger(__name__)
-type WorkerMessage = Snapshot | tuple[Sample, StopReason | None]
+type WorkerMessage = Snapshot | tuple[Sample, StopReason | None, traces.Frame | None]
 
 
 class RunSupervisor:
@@ -113,7 +116,14 @@ class RunSupervisor:
         process = context.Process(
             name=f"swarmlab-run-{run.id}",
             target=execute_run,
-            args=(child, config, run.mode, run.epsilon, checkpoint),
+            args=(
+                child,
+                config,
+                run.mode,
+                run.epsilon,
+                checkpoint,
+                self._repository.trace_plan(run.id),
+            ),
         )
         received: Queue[WorkerMessage | None] = Queue(maxsize=2)
         reader = Thread(target=_receive_samples, args=(parent, received))
@@ -162,9 +172,9 @@ class RunSupervisor:
                 if isinstance(message, Snapshot):
                     self._repository.commit_initial(run_id, message)
                 else:
-                    sample, stop_reason = message
+                    sample, stop_reason, trace = message
                     self._repository.commit_sample(
-                        run_id, sample, stop_reason=stop_reason
+                        run_id, sample, stop_reason=stop_reason, trace=trace
                     )
                     if stop_reason is not None:
                         return None
@@ -214,11 +224,12 @@ def execute_run(
     mode: RunMode,
     epsilon: float | None,
     checkpoint_bytes: bytes | None,
+    trace: TracePlan | None = None,
 ) -> None:
     """Send one sample at a time and wait for its commit before stepping again."""
     with channel:
         try:
-            _execute_episode(channel, config, mode, epsilon, checkpoint_bytes)
+            _execute_episode(channel, config, mode, epsilon, checkpoint_bytes, trace)
         except EOFError, OSError:
             return  # The supervisor closed the channel or exited.
 
@@ -229,6 +240,7 @@ def _execute_episode(
     mode: RunMode,
     epsilon: float | None,
     checkpoint_bytes: bytes | None,
+    trace: TracePlan | None = None,
 ) -> None:
     simulation = Simulation.with_market(
         config.world, config.agents, events=config.events
@@ -266,8 +278,14 @@ def _execute_episode(
     channel.send(_transmissible(collector.initial))
     if channel.recv_bytes():
         return
+    remaining = traces.MAX_BYTES
+    tick = 0
     while simulation.stop_reason is None:
-        result = episode.step()
+        blocked: Blocked | None = (
+            {i: {} for i in trace.agents} if trace and trace.includes(tick) else None
+        )
+        result = episode.step(capture=blocked)
+        tick += 1
         sample = collector.record(
             result, episode.last_rewards, regrowth=episode.last_regrowth
         )
@@ -286,7 +304,13 @@ def _execute_episode(
                     for outcome in result.outcomes
                 ),
             )
-        channel.send((sample, result.stop_reason))
+        batch = None
+        if blocked is not None:
+            batch = frame(episode, policy, result, blocked, remaining)
+            remaining -= batch.size
+            if not batch.payload:
+                trace = None
+        channel.send((sample, result.stop_reason, batch))
         if result.stop_reason is not None or channel.recv_bytes():
             return
 

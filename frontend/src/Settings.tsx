@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { errorMessage, getLocalLimits } from './api'
+import { errorMessage, getLocalLimits, getTraceUsage, type TraceUsage } from './api'
 import type { LocalLimits } from './api'
 
 function bytes(value: number) {
@@ -18,6 +18,7 @@ function LimitList({ title, items }: { title: string; items: [string, number | s
 }
 
 export function Settings({ highContrast, onContrastChange }: { highContrast: boolean; onContrastChange: (value: boolean) => void }) {
+  const [usage, setUsage] = useState<TraceUsage | null>(null)
   const [limits, setLimits] = useState<LocalLimits | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
@@ -25,6 +26,9 @@ export function Settings({ highContrast, onContrastChange }: { highContrast: boo
   useEffect(() => {
     const controller = new AbortController()
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(10_000)])
+    void getTraceUsage(signal).then(value => {
+      if (!controller.signal.aborted && value.maxBytes) setUsage(value)
+    }, () => { if (!controller.signal.aborted) setUsage(null) })
     void getLocalLimits(signal).then((value) => {
       if (!controller.signal.aborted) setLimits(value)
     }, (failure: unknown) => {
@@ -47,6 +51,12 @@ export function Settings({ highContrast, onContrastChange }: { highContrast: boo
           onChange={event => onContrastChange(event.target.checked)} /> High contrast</label>
         <p className="hint">SwarmLab follows your system’s reduced-motion preference.</p>
       </section>
+      {usage ? <LimitList title="Decision recordings" items={[
+        ['Saved recordings', usage.runs],
+        ['Stored payloads', (usage.storedBytes / 1024).toFixed(1) + ' KiB'],
+        ['Before compression', (usage.bytes / 1024).toFixed(1) + ' KiB'],
+        ['Per run', usage.maxAgents + ' agents · ' + usage.maxDecisions.toLocaleString() + ' decisions · ' + bytes(usage.maxBytes)],
+      ]} /> : <p className="hint">Decision recording usage unavailable.</p>}
       {error !== null ? <div className="catalog-error">
         <p className="notice error" role="alert">{error}</p>
         <button className="button secondary" type="button" onClick={() => {

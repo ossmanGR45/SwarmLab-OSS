@@ -25,6 +25,37 @@ The [master plan](MASTER_PLAN.md) defines the local API lifecycle. The versioned
 | `GET /api/runs/{id}/snapshots` | `cursor`, `limit` → committed sampled states, 200. |
 | `POST /api/comparisons` | `referenceRunIds`, `candidateRunIds`, `metric` and optional `tick` → aligned run series, coverage and seed pairs, 200. |
 | `GET /api/runs/{id}/export` | Required `format=csv` or `format=json`, optional `revision` → downloadable committed results, 200. |
+| `GET /api/runs/{id}/trace` | Optional zero-based `tick`. One decision batch and coverage, 200. |
+| `DELETE /api/runs/{id}/trace` | Remove only this terminal run’s decision recording, 204. Active or queued runs return 409. |
+| `GET /api/settings/traces` | Recording count, uncompressed and stored payload bytes, and per-run limits, 200. |
+
+## Decision comparison v1
+
+| Route | Contract |
+| --- | --- |
+| `POST /api/experiments/{id}/head-to-head` | One saved configuration, two policy choices and one required trace plan. Both queue entries commit together. Returns 202 with reference and candidate run IDs. |
+| `POST /api/comparisons/decisions` | Pass the pair of IDs returned above or two distinct saved run IDs in the same shape. Returns 200 with a versioned difference index. Active runs return 409. |
+| `GET /api/runs/{id}/snapshot-at?tick=12` | Returns 200 with `snapshot` holding the last committed map at or before the tick, including the initial map if applicable, or null. |
+
+Example launch body for Village
+
+```json
+{"reference":{"policy":"heuristic"},"candidate":{"policy":"random"},"trace":{"agents":[0,1,2,3,4,5,6,7,8,9],"start":0,"end":99,"stride":1}}
+```
+
+Use `q_learning` with a registered `checkpointId` for frozen evaluation. The index contains `sharedTicks`, `compared` agent pairs, field names in `mismatches`, and `differences` ordered by tick then agent with one or more kinds. `complete` describes full population coverage through equal completed horizons. `verifiedFirst` qualifies only the earliest intended action difference. See [coverage rules](EXPERIMENT_PROTOCOL.md#decision-comparison). Retrieve details on demand with the existing trace route. Deletion makes future reads unavailable. No comparison is persisted.
+
+## DecisionTrace v1
+
+Omit `trace` to disable capture. For a baseline run with Agent 8 selected on ticks 51 and 52, post the following body to the experiment runs route.
+
+```json
+{"mode":"baseline_evaluation","trace":{"schemaVersion":1,"agents":[8],"start":51,"end":52,"stride":1}}
+```
+
+Select 1–50 distinct, zero-based IDs. The window is inclusive and steps from `start` by `stride`. The product of selected agents and scheduled ticks may not exceed 10,000. An invalid field returns 422. An incompatible plan, including adaptation or an ID outside the population, returns 409 without creating a run.
+
+Trace reads default to the latest recorded tick. `state` is `unavailable` for untraced and historical runs, `deleted` after removal, `recorded` for an enabled plan or `limited` at the payload cap. A recorded plan includes `records`, uncompressed `bytes` and nullable `lastTick`. Missing `decisions` indicates no batch for that tick. An empty decisions object denotes a recorded tick with no living selected agents. The legal action list pairs action IDs with frozen values or null for baselines. Damaged evidence returns 503. The trace never changes stream or export v1 payloads.
 
 ## Shapes and errors
 

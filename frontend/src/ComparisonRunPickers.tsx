@@ -16,7 +16,8 @@ function runDetails(run: RunCatalogEntry) {
   return `Run #${run.ordinal} · ${policies[run.policy]} · Seed ${run.seed}`
 }
 
-export function ComparisonRunPickers({ filter, selection, disabled, add, remove }: {
+export function ComparisonRunPickers({ filter, selection, disabled, add, remove, limit = comparisonLimit }: {
+  limit?: number
   filter: string
   selection: SelectedRuns
   disabled: boolean
@@ -40,7 +41,7 @@ export function ComparisonRunPickers({ filter, selection, disabled, add, remove 
             <div className="field">
               <label htmlFor={`comparison-${side}`}>Add {side} run</label>
               <select id={`comparison-${side}`} value={available ? draft[side] : ''} aria-describedby="comparison-run-help"
-                disabled={catalog.items.length === 0 || picked.length >= comparisonLimit}
+                disabled={catalog.items.length === 0 || picked.length >= limit}
                 onChange={event => setDraft(previous => ({ ...previous, [side]: event.target.value }))}>
                 <option value="">Choose a saved run</option>
                 {catalog.items.map(run => <option key={run.id} value={run.id} disabled={used.has(run.id)}>
@@ -49,7 +50,7 @@ export function ComparisonRunPickers({ filter, selection, disabled, add, remove 
               </select>
             </div>
             <button type="button" className="button secondary" aria-label={`Add selected ${side} run`}
-              disabled={!available || picked.length >= comparisonLimit}
+              disabled={!available || picked.length >= limit}
               onClick={event => {
                 if (!available) return
                 event.currentTarget.closest('fieldset')?.focus()
@@ -71,7 +72,7 @@ export function ComparisonRunPickers({ filter, selection, disabled, add, remove 
                 }}>Remove</button>
             </li>)}
           </ul>}
-          {picked.length === comparisonLimit && <p className="hint">This group has 12 runs.</p>}
+          {picked.length === limit && limit > 1 && <p className="hint">This group has 12 runs.</p>}
         </fieldset>
       })}
     </div>

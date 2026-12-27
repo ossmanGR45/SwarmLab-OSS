@@ -1,3 +1,4 @@
+import { TracePanel } from './TracePanel'
 import { useEffect, useRef, useState } from 'react'
 import { cancelRun, errorMessage, getExperiment } from './api'
 import type { AgentSnapshot, Experiment, Policy, Snapshot } from './api'
@@ -142,6 +143,7 @@ function Laboratory({ id }: { id: string }) {
       <div className="workspace-heading lab-heading">
         <div><h2>Live laboratory</h2><p>{experiment?.name ?? 'Run'} <code className="lab-id">{id}</code></p></div>
         {run && <div className="button-row">
+          <a className="button quiet" href={`?view=compare&mode=decisions&reference=${encodeURIComponent(id)}`}>Compare decisions</a>
           <a className="button secondary" href={`?run=${encodeURIComponent(id)}&view=results`}>View results</a>
           {!isTerminal(run) && <button type="button" className="button danger" onClick={cancel} disabled={cancelling}>
             {cancelling ? 'Cancelling…' : 'Cancel run'}
@@ -221,6 +223,7 @@ function Laboratory({ id }: { id: string }) {
           </div>}
         </div>
       )}
+      {run && <TracePanel run={run} mapTick={snapshot?.tick} selected={selected} select={setSelected} />}
     </div>
   )
 }

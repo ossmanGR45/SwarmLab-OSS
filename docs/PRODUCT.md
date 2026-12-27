@@ -33,7 +33,7 @@ Operators can save the fixed Village example from the builder. Its 100-tick reco
 
 The Experiments and Laboratory sidebars link to a read-only, bundled example. The same viewer can run as a self-contained HTML file. It reconstructs one frozen SL-020 scarcity episode and opens at Agent 6, tick 34. Users can follow any of the ten agents, change map view, play, pause, step and seek by keyboard. The map depicts the committed outcome. The decision inspector separates the observation and ranked legal actions from execution, conflict, reward and death settlement. A dead agent has no later decisions.
 
-The example has no server dependency or trace import. Existing recordings retain their original snapshot evidence. Capturing arbitrary local runs and synchronizing two recordings are separate [backlog items](../planning/BACKLOG.md#sl-036--optional-decision-traces-for-local-runs).
+The example has no server dependency or trace import. Existing recordings retain their original snapshot evidence. For new runs, users can [record decisions](DEVELOPMENT.md#record-local-decisions) for selected agents and ticks. Laboratory and Results share the inspector. Settings shows storage use. A confirmed deletion removes only decision evidence. [Compare decisions](DEVELOPMENT.md#compare-decisions) links two recorded runs by tick and agent. A head-to-head launch shares one saved experiment and records both policies.
 
 ## Live laboratory and inspector
 

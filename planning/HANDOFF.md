@@ -1,5 +1,9 @@
 # Handoff
 
+## v1.1.0 · Decision Intelligence
+
+The owner authorized the combined SL-036 and SL-037 release after verification. See [release checks](STATUS.md#v110-release-verification), [recording instructions](../docs/DEVELOPMENT.md#record-local-decisions) and [comparison controls](../docs/DEVELOPMENT.md#compare-decisions). Preserve the study-v1 branch, offline replay and DecisionTrace v1. Keep a verified schema 2 backup for rollback to v1.0.0. Future public changes require separate approval.
+
 ## Next task
 
-[SL-036](BACKLOG.md#sl-036--optional-decision-traces-for-local-runs) requires a trace design decision. Preserve the separate study-v1 branch for reproduction. See the [v1.0.0 release notes](../docs/releases/v1.0.0.md) and [verification record](STATUS.md#sl-024-release-verification).
+[SL-038](BACKLOG.md#sl-038--audit-missed-food-opportunities) depends on SL-020 and SL-034. Prespecify diagnostics before collecting new evidence. Keep the 30 historical seeds separate from development evidence and distinguish the Agent 6 example from population results.
