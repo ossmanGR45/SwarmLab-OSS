@@ -13,7 +13,7 @@ Use CPython 3.14, uv 0.13.12, Node.js 24.22.3, and npm 11.19.1. The backend runt
 
 ## Install the local ZIP
 
-Download the local ZIP and checksum file from the [v1.0.0 release](https://github.com/ossmanGR45/SwarmLab-OSS/releases/tag/v1.0.0). Compare the ZIP’s SHA-256 against the matching `SHA256SUMS` using `Get-FileHash` in PowerShell or `sha256sum` on Ubuntu. Extract into a fresh directory and open a terminal there. You need uv and Python 3.14. The browser app is prebuilt. The first install downloads pinned Python dependencies unless cached.
+Download the local ZIP and checksum file from the [v1.1.0 release](https://github.com/ossmanGR45/SwarmLab-OSS/releases/tag/v1.1.0). Compare the ZIP’s SHA-256 against the matching `SHA256SUMS` using `Get-FileHash` in PowerShell or `sha256sum` on Ubuntu. Extract into a fresh directory and open a terminal there. You need uv and Python 3.14. The browser app is prebuilt. The first install downloads pinned Python dependencies unless cached.
 
 ```sh
 uv venv --python 3.14
@@ -93,7 +93,7 @@ The backend and frontend locks identify the exact versions. For the backend runt
 
 For the browser runtime, React, React DOM and scheduler declare MIT in `frontend/package-lock.json`. Use `npm --prefix frontend ls --omit=dev --all` and the upstream package license files as attribution inputs. The locks also track build and test dependencies. If those tools are distributed with an artifact, include their license files in the release review.
 
-The lab ships [browser notices](../frontend/public/THIRD_PARTY_NOTICES.txt) alongside the built assets. The [offline replay](demo/README.md) embeds the three React runtime notices. Python dependencies install separately. The [release notes](releases/v1.0.0.md#distribution-and-support) list attribution and support resources.
+The lab ships [browser notices](../frontend/public/THIRD_PARTY_NOTICES.txt) alongside the built assets. The [offline replay](demo/README.md) embeds the three React runtime notices. Python dependencies install separately. The [release notes](releases/v1.1.0.md#distribution-and-support) list attribution and support resources.
 
 ## Research artifacts
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [1.1.0](docs/releases/v1.1.0.md) · 2026-12-27 · Decision Intelligence
 
 - Run two policies head-to-head or inspect saved recordings in Compare runs → Decisions. Scrub synchronized Village maps, find the first recorded action difference and inspect execution, rewards and missing evidence.
 

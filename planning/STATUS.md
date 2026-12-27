@@ -2,9 +2,17 @@
 
 The local lab includes SL-001 through SL-023 and SL-025 through SL-037. See the [roadmap](../ROADMAP.md) and [backlog](BACKLOG.md) for the next experiments. [SwarmLab v1.0.0](https://github.com/ossmanGR45/SwarmLab-OSS/releases/tag/v1.0.0) is the first public release.
 
+## v1.1.0 release verification
+
+The owner approved publication of [Decision Intelligence](../docs/releases/v1.1.0.md) with SL-036 and SL-037 together. Independent release review checked the packaged frontend, Python modules, attribution, security policy, links and captioned video. [GitHub CI](https://github.com/ossmanGR45/SwarmLab-OSS/actions/workflows/ci.yml) checks Ubuntu and Windows.
+
+- Repeated the SL-037 backend and frontend commands below at 1.1.0 on Windows x64. All 303 backend, 35 frontend and 12 browser tests passed. One POSIX-only test skipped. A Windows connection reset was logged during browser test shutdown. The assertions passed.
+- Verified the 73-tick replay, both capacity smoke paths and `uv run --project backend --no-sync python scripts/package_smoke.py --out <fresh-directory>`. The ZIP includes the wheel and built frontend. The checksum manifest covers the three packages, comparison film, captions and offline replay.
+- Installed the v1.0.0 and v1.1.0 ZIPs in separate environments. Created a 100-tick Village run with a registered checkpoint under v1.0.0. Backed up schema 2, restored a copy, upgraded it to schema 3 and compared run metadata, metrics, 101 snapshots, checkpoint catalog and JSON export content excluding the per-server revision token. The old run had no decision data. A fresh comparison returned 489 paired decisions. Restoring the original backup under v1.0.0 preserved schema 2 and the same historical results.
+
 ## SL-037 local verification
 
-The owner approved all eight [comparison decisions](../docs/decisions/0010-decision-comparison.md). SL-019 and SL-036 are implemented. The local branch starts at `4ec8c1a`. No public release is included.
+The owner approved all eight [comparison decisions](../docs/decisions/0010-decision-comparison.md). SL-019 and SL-036 are implemented.
 
 - Windows x64, Python 3.14.6, Node 24.22.3 and Chrome. In backend, `ruff check .`, `ruff format --check .`, `mypy src` and `python -m pytest -q --tb=short` passed with 303 tests and one POSIX-only skip. Tests cover atomic rollback, full population and sparse trace prefixes, identical frozen policies, seed and build differences, cancellation, extinction, deletion and generated OpenAPI.
 - In frontend, `npm run lint`, `npm run typecheck`, `npm run test:ci`, `npm run build` and `npm run test:e2e` passed with 35 unit tests and 12 browser tests. The Chrome suite exercised the launch, playback, keyboard controls, held maps, 320 px layout and Outcomes switch. A Windows connection reset appeared at disposable server shutdown during the sparse trace test. Its assertions passed. After refining the viewer copy and retry control, the frontend checks and all four cases in `npm run test:e2e -- decisionComparison.e2e.ts trace.e2e.ts` passed again without the reset. Checked 193 local documentation links and `git diff --cached --check`.
@@ -19,7 +27,7 @@ The owner approved [DecisionTrace v1](../docs/decisions/0009-decision-traces.md)
 - Windows x64, Python 3.14.6. From backend, `ruff check .`, `ruff format --check .`, `mypy src` and `python -m pytest -q --tb=short` passed with 298 tests and one POSIX-only skip. Tests cover action, reward and state parity, partial runs, migration, damaged recordings, retention, export stability and bounds. The generated OpenAPI description matches the API.
 - From frontend, `npm run lint`, `npm run typecheck`, `npm run test:ci`, `npm run build` and `npm run test:e2e` passed with 34 unit tests and 10 Chrome tests, including keyboard seeking, sparse coverage, narrow layout and confirmed deletion.
 - From the root, `python research/decision_replay.py` verified 73 ticks. `python -m benchmarks.local_capacity --smoke --out artifacts/trace-capacity.json` verified both paths at 100 ticks and 11 snapshots. `uv run --project backend --no-sync python scripts/package_smoke.py` verified two installed runs and backup restoration.
-- `python -m benchmarks.decision_traces` measured [10.4% Village overhead and 21.6% at maximum selection](../docs/PERFORMANCE.md#decision-recording-overhead). Use a larger stride to reduce overhead. This source change is unreleased.
+- `python -m benchmarks.decision_traces` measured [10.4% Village overhead and 21.6% at maximum selection](../docs/PERFORMANCE.md#decision-recording-overhead). Use a larger stride to reduce overhead.
 
 ## SL-024 release verification
 

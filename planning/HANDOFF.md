@@ -1,12 +1,8 @@
 # Handoff
 
-## SL-036 complete locally
+## v1.1.0 · Decision Intelligence
 
-See [verification](STATUS.md#sl-036-local-verification) and [recording instructions](../docs/DEVELOPMENT.md#record-local-decisions). Use a separate data directory when testing alongside v1.0.0. Opening an existing store upgrades it to schema 3. Keep a pre-upgrade backup for rollback. Preserve the study-v1 branch and offline replay.
-
-## SL-037 complete locally
-
-The [comparison workspace](../docs/DEVELOPMENT.md#compare-decisions) and atomic head-to-head launcher are on `codex/sl-037-decision-comparison` based on `4ec8c1a`. See [verification](STATUS.md#sl-037-local-verification) and [coverage rules](../docs/EXPERIMENT_PROTOCOL.md#decision-comparison). Preserve DecisionTrace v1. The local branch includes SL-036. Public push, merge and release require separate approval.
+The owner authorized the combined SL-036 and SL-037 release after verification. See [release checks](STATUS.md#v110-release-verification), [recording instructions](../docs/DEVELOPMENT.md#record-local-decisions) and [comparison controls](../docs/DEVELOPMENT.md#compare-decisions). Preserve the study-v1 branch, offline replay and DecisionTrace v1. Keep a verified schema 2 backup for rollback to v1.0.0. Future public changes require separate approval.
 
 ## Next task
 

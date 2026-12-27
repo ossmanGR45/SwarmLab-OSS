@@ -1,16 +1,32 @@
-# SwarmLab
+# SwarmLab · Decision Intelligence
 
-**Agent 6 died with food in its inventory.** It had 19 chances to eat. Each time, its trained policy chose to rest.
+**Ten agents. Two identical starting worlds. At the first decision, one agent waits. Its counterpart moves north.**
 
-SwarmLab is a local lab for multi-agent simulation and reinforcement learning. Run the same village under different decision rules, compare who survives, then step inside a recorded decision to see how the agent chose.
+SwarmLab is a local multi-agent simulation lab. Run two policies on the same seed, rewind to the first different choice and inspect what each agent saw, which moves were legal and how the world responded.
 
-[![Watch the 39-second SwarmLab demo. Agent 6 stands on a berry patch at tick 34 with Rest selected.](docs/demo/cover.png)](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.0.0/agent-6.mp4)
+[![Watch the 42-second head-to-head demo. Agent 0 waits under Rule-based and moves north under Random.](docs/demo/comparison.png)](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.1.0/head-to-head.mp4)
 
-**[Watch the demo](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.0.0/agent-6.mp4)** · **[Try Decision Replay offline](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.0.0/decision-replay.zip)** · [Read the transcript](docs/demo/agent-6.srt) · [Explore the code](#how-one-decision-works)
+**[Download the local lab](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.1.0/SwarmLab-1.1.0-local.zip)** · [Watch the demo](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.1.0/head-to-head.mp4) · [Captions](docs/demo/head-to-head.srt) · [Try the offline replay](#try-it-without-installing-anything) · [Build from source](#run-locally)
+
+The ZIP includes the browser app. Install with Python 3.14 and uv using the [quick start](docs/DEPLOYMENT.md#install-the-local-zip). **Upgrading from v1.0.0?** [Back up first](docs/DEPLOYMENT.md#back-up-restore-and-upgrade). Opening a store upgrades it to schema 3. The old app cannot reopen that copy.
+
+## Try a head-to-head run
+
+What changes when two agents see the same village and choose different actions?
+
+1. Choose **Save Village example → Run head-to-head → Run comparison**. Keep Rule-based and Random.
+2. Open **First divergence**. At tick 0, Agent 0 waits under Rule-based and moves north under Random. Compare the legal actions below each map. Press the right arrow on the timeline to see what each agent observes next.
+3. Jump to tick 57. The Random run has ended in extinction. Rule-based continues. Switch to **Outcomes** to compare survival on the same pair.
+
+This is one seeded example. The viewer shows which decisions differed and when. It cannot establish which choice caused extinction. [Explore the comparison controls](docs/DEVELOPMENT.md#compare-decisions) or [read the comparison engine](backend/src/swarmlab/api/decisions.py).
+
+The [comparison engine](backend/src/swarmlab/api/decisions.py) checks every living agent from tick zero before it calls a difference the first divergence. With gaps, the [viewer](frontend/src/DecisionComparison.tsx) labels the earliest observed difference. [See the coverage rules](docs/EXPERIMENT_PROTOCOL.md#decision-comparison).
 
 ## Try it without installing anything
 
-Download the [replay ZIP](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.0.0/decision-replay.zip), extract it and open `SwarmLab-Decision-Replay.html` in a browser. The file includes the village, ten agents and all 73 ticks of one reconstructed episode. It works offline. You can also [build it from source](docs/DEVELOPMENT.md#decision-replay).
+**Agent 6 died with food in its inventory.** In this separate frozen Q-learning study, it had 19 chances to eat and chose Rest every time. [Watch the original walkthrough](docs/demo/agent-6.mp4) · [Captions](docs/demo/agent-6.srt)
+
+Download the [replay ZIP](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.1.0/decision-replay.zip), extract it and open `SwarmLab-Decision-Replay.html` in a browser. The file includes the village, ten agents and all 73 ticks of one reconstructed episode. It works offline. You can also [build it from source](docs/DEVELOPMENT.md#decision-replay).
 
 1. Choose **33 · Harvest**. Agent 6 picks up one unit of food.
 2. Step to **34 · Rest**. Eating is legal. Compare its Q-value with Rest, then open **Observation and outcome**.
@@ -74,7 +90,7 @@ Look for **Verified 73 ticks, seed 11557885522336586308**. The script reconstruc
 
 ## Run locally
 
-**[Download SwarmLab v1.0.0](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.0.0/SwarmLab-1.0.0-local.zip)** to skip the frontend build. You’ll need Python 3.14 and uv. Follow the [ZIP installation guide](docs/DEPLOYMENT.md#install-the-local-zip) or continue below to build from source. [Release notes](docs/releases/v1.0.0.md)
+**[Download SwarmLab v1.1.0](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.1.0/SwarmLab-1.1.0-local.zip)** to skip the frontend build. You’ll need Python 3.14 and uv. Follow the [ZIP installation guide](docs/DEPLOYMENT.md#install-the-local-zip) or continue below to build from source. [Release notes](docs/releases/v1.1.0.md)
 
 To build your own experiments, continue from the repository root with [Node.js 24.22.3 and npm 11.19.1](docs/DEVELOPMENT.md#toolchain). SwarmLab runs on a CPU without a cloud account, GPU or paid API.
 
@@ -94,21 +110,11 @@ Change just the policy. This separate **12 × 12** example uses seed **42** and 
 2. In **Laboratory**, reopen **Village example**, set **Run policy** to **Random** and queue the second run.
 3. In **Compare runs**, add Rule-based as the reference and Random as the candidate. Choose **Compare**. Find the first tick where survival differs.
 
-### Watch two strategies split (source build)
-
-What changes when two agents see the same village and choose different actions?
-
-1. Choose **Save Village example → Run head-to-head → Run comparison**. Keep Rule-based and Random.
-2. Open **First divergence**. At tick 0, Agent 0 waits under Rule-based and moves north under Random. Compare the legal actions below each map. Press the right arrow on the timeline to see what each agent observes next.
-3. Jump to tick 57. The Random run has ended in extinction. Rule-based continues. Switch to **Outcomes** to compare survival on the same pair.
-
-This is one seeded example. The viewer shows which decisions differed and when. It cannot establish which choice caused extinction. [Explore the comparison controls](docs/DEVELOPMENT.md#compare-decisions) or [read the comparison engine](backend/src/swarmlab/api/decisions.py).
-
-### Inspect your own decisions (source build)
+### Inspect your own decisions
 
 In the Village example, turn on **Record agent decisions** before queuing. Select Agent 8 and ticks 51–52. Open **Laboratory → Inspect decisions** and compare why it harvested at 51 and ate at 52. The same inspector is available in Results. [Recording, limits and deletion](docs/DEVELOPMENT.md#record-local-decisions)
 
-This feature is newer than the v1.0.0 download. Use a fresh data directory or [back up your store](docs/DEPLOYMENT.md#back-up-restore-and-upgrade) before opening it with the new build.
+Historical runs retain their original samples. Only new recordings can show the decisions between them.
 
 ### Run without a browser
 
