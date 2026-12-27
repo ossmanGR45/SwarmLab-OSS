@@ -12,6 +12,7 @@ from swarmlab.storage.traces import TracePlan
 
 from .boundary import ApiProblem
 from .comparison import MAX_COMPARISON_BYTES, CompareRuns, compare_runs
+from .decisions import DecisionComparison, HeadToHead, Pair, compare_decisions, launch
 from .exports import MEDIA_TYPES, ExportFormat, ResultCapture, encode_export
 from .models import (
     CheckpointView,
@@ -144,6 +145,16 @@ class ExperimentService:
 
     def run(self, run_id: str) -> RunView:
         return RunView.model_validate(asdict(self._repository.run(run_id)))
+
+    def decision_comparison(self, command: Pair) -> DecisionComparison:
+        return compare_decisions(self._repository, command)
+
+    def head_to_head(self, experiment_id: str, command: HeadToHead) -> Pair:
+        return launch(self._repository, experiment_id, command)
+
+    def snapshot_at(self, run_id: str, tick: int) -> SnapshotView | None:
+        raw = self._repository.snapshot_at(run_id, tick)
+        return SnapshotView.model_validate(raw) if raw else None
 
     def trace(self, run_id: str, tick: int | None) -> dict[str, object]:
         return self._repository.trace(run_id, tick)

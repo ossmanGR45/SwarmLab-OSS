@@ -8,6 +8,7 @@ import type { FieldErrors, FormProblem } from './experimentForm'
 import { InputField, ProblemNotice, SelectField } from './Fields'
 import { statusNames } from './runStream'
 import { TraceSetup, useTracePlan } from './TraceSetup'
+import { HeadToHead } from './HeadToHead'
 import { useCatalog } from './useCatalog'
 
 type LearningMode = 'frozen_evaluation' | 'online_adaptation'
@@ -277,7 +278,7 @@ export function ExperimentDetails({ id, laboratory = false, onRevised, onRemoved
     focusHeading.current = true
     setEditing(false)
   }} />
-  const setup = active ? <RunSetup key={experiment.id} experiment={experiment} openOnQueue={laboratory} onQueued={queued} /> : null
+  const setup = active ? <><HeadToHead key={experiment.id + "-pair"} experiment={experiment} /><RunSetup key={experiment.id} experiment={experiment} openOnQueue={laboratory} onQueued={queued} /></> : null
   return (
     <div className="builder">
       <div className="workspace-heading"><div>

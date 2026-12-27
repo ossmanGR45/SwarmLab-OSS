@@ -16,3 +16,7 @@ Decision recording uses distinct IDs and a bounded range verified at admission. 
 Admission bounds each run's planned snapshots. The storage transaction also checks the actual count before publishing a snapshot. A rejected commit preserves the last committed metric and snapshot. **Settings** shows per-run and per-file limits. The data volume must accommodate the accumulated database and retained artifacts.
 
 Avoid accepting arbitrary code, plugins or external URL fetches in the MVP. Public hosting requires a separate approved threat model, authentication, authorization, quotas, monitoring and privacy work. Follow [SECURITY.md](../SECURITY.md) for reporting.
+
+## Decision comparison
+
+Head-to-head admission applies the normal scenario, queue, trace and frozen checkpoint checks inside one SQLite write transaction. The index uses two distinct terminal run IDs, one consistent read transaction and the shared comparison semaphore. Only recorded decision differences and coverage leave the index route. Frame endpoints accept bounded tick numbers and resolve stored artifacts internally. A deleted recording cannot be recovered through comparison. Data already displayed in another tab may remain until its next read.

@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from swarmlab.api.decisions import Pair, compare_decisions, decode, difference
 from swarmlab.api.models import ConfigInput, StartRun
 from swarmlab.api.runner import _execute_episode
 from swarmlab.experiment import RunMode
@@ -41,7 +42,7 @@ class Sink:
         return b"stop" if len(self.ticks) == self.stop else b""
 
 
-def play(repo, policy="heuristic", trace=PLAN, stop=None, interval=1):
+def play(repo, policy="heuristic", trace=PLAN, stop=None, interval=1, energy=100):
     frozen = policy == "q_learning"
     config = ConfigInput(
         seed="11557885522336586308" if frozen else "42",
@@ -51,6 +52,7 @@ def play(repo, policy="heuristic", trace=PLAN, stop=None, interval=1):
         population=10,
         duration=100,
         snapshotEvery=interval,
+        initialEnergy=energy,
     ).domain()
     exp = repo.create_experiment("Trace", config)
     mode = RunMode.FROZEN if frozen else RunMode.BASELINE
@@ -252,3 +254,88 @@ def test_size_integrity_and_bounded_decoder(tmp_path):
     packed = traces.Frame.encode(b"x" * 1024, (1,), 1024)
     with pytest.raises(ArtifactUnavailable):
         traces.unpack(packed.payload, 128)
+
+
+FULL = TracePlan(tuple(range(10)), 0, 99, 1)
+
+
+def test_compare_population_and_evidence(tmp_path):
+    repo = Repository(tmp_path)
+    a = play(repo, trace=FULL, interval=10)
+    b = play(repo, trace=FULL)
+    report = compare_decisions(repo, Pair(reference=a.id, candidate=b.id))
+    assert report.complete and not report.differences and not report.mismatches
+    assert report.compared == repo.trace(a.id)["records"]
+    assert repo.snapshot_at(a.id, 0)["tick"] is None
+    assert repo.snapshot_at(a.id, 12)["tick"] == 9
+    c = play(repo, "random", FULL)
+    pair = Pair(reference=a.id, candidate=c.id)
+    report = compare_decisions(repo, pair)
+    assert report.verified_first and report.differences[0].tick == 0
+    assert "decision" in report.differences[0].kinds
+    assert "observation" not in report.differences[0].kinds
+    assert set(k for event in report.differences for k in event.kinds) == {
+        "observation",
+        "decision",
+        "execution",
+        "outcome",
+    }
+    d = decode(repo.trace(a.id, 0))[0]
+    assert difference(0, 0, d, d.model_copy(update={"reward": 999})).kinds == [
+        "outcome"
+    ]
+    assert difference(0, 0, d, d.model_copy(update={"conflict": "occupied"})).kinds == [
+        "execution"
+    ]
+    repo.delete_trace(c.id)
+    assert not compare_decisions(repo, pair).compared
+
+
+def test_compare_gaps_and_mismatched_starts(tmp_path):
+    repo = Repository(tmp_path)
+    a = play(repo)
+    b = play(repo, "random", FULL)
+    report = compare_decisions(repo, Pair(reference=a.id, candidate=b.id))
+    assert report.differences and not report.verified_first and not report.complete
+    assert all(t % 2 for t in report.shared_ticks)
+    c = play(repo, "q_learning", FULL)
+    report = compare_decisions(repo, Pair(reference=b.id, candidate=c.id))
+    assert {"seed", "width", "height"} <= set(report.mismatches)
+    assert report.differences and not report.verified_first
+    partial = play(repo, trace=FULL, stop=4)
+    repo.finish_if_active(partial.id, RunStatus.CANCELLED, "user_cancelled")
+    report = compare_decisions(repo, Pair(reference=partial.id, candidate=b.id))
+    assert report.shared_ticks == list(range(4)) and not report.complete
+    assert report.verified_first
+
+
+def test_decision_extinction_has_no_posthumous_actions(tmp_path):
+    repo = Repository(tmp_path)
+    left = play(repo, "random", FULL, energy=1)
+    right = play(repo, "heuristic", FULL, energy=1)
+    ends = [repo.run(i.id) for i in (left, right)]
+    assert any(r.terminal_reason == "extinction" for r in ends)
+    report = compare_decisions(repo, Pair(reference=left.id, candidate=right.id))
+    assert report.shared_ticks
+    assert max(report.shared_ticks) <= min(r.last_committed_tick for r in ends)
+    assert all(event.tick in report.shared_ticks for event in report.differences)
+
+
+def test_matching_frozen_policies_and_partial_population(tmp_path):
+    repo = Repository(tmp_path)
+    a = play(repo, "q_learning", FULL)
+    b = play(repo, "q_learning", FULL)
+    report = compare_decisions(repo, Pair(reference=a.id, candidate=b.id))
+    assert report.complete and report.compared and not report.differences
+    c = play(repo, "heuristic", TracePlan((0,), 0, 99, 1))
+    d = play(repo, "random", FULL)
+    pair = Pair(reference=c.id, candidate=d.id)
+    report = compare_decisions(repo, pair)
+    assert report.differences[0].tick == 0 and not report.verified_first
+    with closing(sqlite3.connect(repo.database)) as db, db:
+        db.execute(
+            "UPDATE runs SET provenance=json_set(provenance,'$.python','other') "
+            "WHERE id=?",
+            (d.id,),
+        )
+    assert "python" in compare_decisions(repo, pair).mismatches

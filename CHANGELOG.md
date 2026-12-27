@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Run two policies head-to-head or inspect saved recordings in Compare runs → Decisions. Scrub synchronized Village maps, find the first recorded action difference and inspect execution, rewards and missing evidence.
+
 - Optional recording for selected agents and ticks in Rule-based, Random and frozen Q-learning runs. Inspect decisions in Laboratory or Results and check storage usage in Settings.
 - Opening a store upgrades its SQLite schema to v3. [Back up before upgrading](docs/DEPLOYMENT.md#back-up-restore-and-upgrade).
 

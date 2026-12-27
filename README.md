@@ -94,6 +94,16 @@ Change just the policy. This separate **12 × 12** example uses seed **42** and 
 2. In **Laboratory**, reopen **Village example**, set **Run policy** to **Random** and queue the second run.
 3. In **Compare runs**, add Rule-based as the reference and Random as the candidate. Choose **Compare**. Find the first tick where survival differs.
 
+### Watch two strategies split (source build)
+
+What changes when two agents see the same village and choose different actions?
+
+1. Choose **Save Village example → Run head-to-head → Run comparison**. Keep Rule-based and Random.
+2. Open **First divergence**. At tick 0, Agent 0 waits under Rule-based and moves north under Random. Compare the legal actions below each map. Press the right arrow on the timeline to see what each agent observes next.
+3. Jump to tick 57. The Random run has ended in extinction. Rule-based continues. Switch to **Outcomes** to compare survival on the same pair.
+
+This is one seeded example. The viewer shows which decisions differed and when. It cannot establish which choice caused extinction. [Explore the comparison controls](docs/DEVELOPMENT.md#compare-decisions) or [read the comparison engine](backend/src/swarmlab/api/decisions.py).
+
 ### Inspect your own decisions (source build)
 
 In the Village example, turn on **Record agent decisions** before queuing. Select Agent 8 and ticks 51–52. Open **Laboratory → Inspect decisions** and compare why it harvested at 51 and ate at 52. The same inspector is available in Results. [Recording, limits and deletion](docs/DEVELOPMENT.md#record-local-decisions)

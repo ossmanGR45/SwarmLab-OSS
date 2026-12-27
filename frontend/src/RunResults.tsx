@@ -55,7 +55,8 @@ export function RunResults({ id }: { id: string }) {
     <div className="workspace-heading lab-heading">
       <div><h2>Results</h2><p>{results?.experiment.name ?? 'Run'} <code className="lab-id">{id}</code></p></div>
       {results && <div className="button-row">
-        <a className="button quiet" href={`?view=compare&reference=${encodeURIComponent(id)}`}>Add to comparison</a>
+        <a className="button quiet" href={`?view=compare&mode=decisions&reference=${encodeURIComponent(id)}`}>Compare decisions</a>
+          <a className="button quiet" href={`?view=compare&reference=${encodeURIComponent(id)}`}>Add to comparison</a>
         <button className="button quiet" type="button" disabled={downloading !== null} onClick={refresh}>Refresh results</button>
         {(['csv', 'json'] as const).map((format) => <button className="button secondary" type="button" key={format}
           disabled={downloading !== null} onClick={() => { void save(format) }}>

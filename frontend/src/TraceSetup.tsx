@@ -1,3 +1,4 @@
+import { recordingStride } from './recordingStride'
 import { useState } from 'react'
 import type { ExperimentConfig } from './api'
 import { InputField, SelectField } from './Fields'
@@ -7,7 +8,7 @@ export function useTracePlan({ population, duration }: ExperimentConfig) {
   const [all, setAll] = useState(population <= 50)
   const [ids, setIds] = useState('0')
   const [range, setRange] = useState({ start: '0', end: String(duration - 1),
-    stride: String(Math.ceil(duration * (population <= 50 ? population : 1) / 10000)) })
+    stride: String(recordingStride(duration, population <= 50 ? population : 1)) })
   const agents = all ? Array.from({ length: population }, (_, i) => i) : ids.split(',').map(Number)
   const start = Number(range.start), end = Number(range.end), stride = Number(range.stride)
   const count = (1 + Math.floor((end - start) / stride)) * agents.length

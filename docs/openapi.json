@@ -171,6 +171,29 @@
         "title": "CheckpointView",
         "type": "object"
       },
+      "Choice": {
+        "additionalProperties": false,
+        "properties": {
+          "checkpointId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ObjectID"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "policy": {
+            "$ref": "#/components/schemas/PolicyKind"
+          }
+        },
+        "required": [
+          "policy"
+        ],
+        "title": "Choice",
+        "type": "object"
+      },
       "CompareRuns": {
         "additionalProperties": false,
         "properties": {
@@ -509,6 +532,57 @@
         "title": "CreateExperiment",
         "type": "object"
       },
+      "DecisionComparison": {
+        "properties": {
+          "compared": {
+            "default": 0,
+            "title": "Compared",
+            "type": "integer"
+          },
+          "complete": {
+            "default": false,
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "differences": {
+            "items": {
+              "$ref": "#/components/schemas/Difference"
+            },
+            "title": "Differences",
+            "type": "array"
+          },
+          "mismatches": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Mismatches",
+            "type": "array"
+          },
+          "schemaVersion": {
+            "$ref": "#/components/schemas/Version",
+            "default": 1
+          },
+          "sharedTicks": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Sharedticks",
+            "type": "array"
+          },
+          "verifiedFirst": {
+            "default": false,
+            "title": "Verifiedfirst",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "mismatches",
+          "differences",
+          "sharedTicks"
+        ],
+        "title": "DecisionComparison",
+        "type": "object"
+      },
       "DecisionView": {
         "properties": {
           "actionCount": {
@@ -721,6 +795,38 @@
           "after"
         ],
         "title": "DecisionView",
+        "type": "object"
+      },
+      "Difference": {
+        "properties": {
+          "agent": {
+            "title": "Agent",
+            "type": "integer"
+          },
+          "kinds": {
+            "items": {
+              "enum": [
+                "observation",
+                "decision",
+                "execution",
+                "outcome"
+              ],
+              "type": "string"
+            },
+            "title": "Kinds",
+            "type": "array"
+          },
+          "tick": {
+            "title": "Tick",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "tick",
+          "agent",
+          "kinds"
+        ],
+        "title": "Difference",
         "type": "object"
       },
       "Distribution": {
@@ -989,6 +1095,27 @@
           "code"
         ],
         "title": "FieldError",
+        "type": "object"
+      },
+      "HeadToHead": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate": {
+            "$ref": "#/components/schemas/Choice"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/Choice"
+          },
+          "trace": {
+            "$ref": "#/components/schemas/TraceInput"
+          }
+        },
+        "required": [
+          "reference",
+          "candidate",
+          "trace"
+        ],
+        "title": "HeadToHead",
         "type": "object"
       },
       "LibraryExperimentView": {
@@ -1614,6 +1741,23 @@
           "nextCursor"
         ],
         "title": "Page[SnapshotView]",
+        "type": "object"
+      },
+      "Pair": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate": {
+            "$ref": "#/components/schemas/ObjectID"
+          },
+          "reference": {
+            "$ref": "#/components/schemas/ObjectID"
+          }
+        },
+        "required": [
+          "reference",
+          "candidate"
+        ],
+        "title": "Pair",
         "type": "object"
       },
       "PairStatus": {
@@ -2765,6 +2909,84 @@
         "summary": "Compare"
       }
     },
+    "/api/comparisons/decisions": {
+      "post": {
+        "operationId": "decision_comparison_api_comparisons_decisions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pair"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionComparison"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Local HTTP policy denied the request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource was not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid fields or cursor"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Local storage is unavailable"
+          }
+        },
+        "summary": "Decision Comparison"
+      }
+    },
     "/api/experiments": {
       "get": {
         "operationId": "list_experiments_api_experiments_get",
@@ -3292,6 +3514,96 @@
           }
         },
         "summary": "Archive Experiment"
+      }
+    },
+    "/api/experiments/{experiment_id}/head-to-head": {
+      "post": {
+        "operationId": "head_to_head_api_experiments__experiment_id__head_to_head_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "experiment_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{32}$",
+              "title": "Experiment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeadToHead"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pair"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Local HTTP policy denied the request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource was not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid fields or cursor"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Local storage is unavailable"
+          }
+        },
+        "summary": "Head To Head"
       }
     },
     "/api/experiments/{experiment_id}/runs": {
@@ -4229,6 +4541,108 @@
           }
         },
         "summary": "Get Results"
+      }
+    },
+    "/api/runs/{run_id}/snapshot-at": {
+      "get": {
+        "operationId": "snapshot_at_api_runs__run_id__snapshot_at_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{32}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "tick",
+            "required": true,
+            "schema": {
+              "exclusiveMaximum": 10000,
+              "minimum": 0,
+              "title": "Tick",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/SnapshotView"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "title": "Response Snapshot At Api Runs  Run Id  Snapshot At Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Local HTTP policy denied the request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource was not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid fields or cursor"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Local storage is unavailable"
+          }
+        },
+        "summary": "Snapshot At"
       }
     },
     "/api/runs/{run_id}/snapshots": {

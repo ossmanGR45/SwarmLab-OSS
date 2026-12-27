@@ -29,6 +29,22 @@ The [master plan](MASTER_PLAN.md) defines the local API lifecycle. The versioned
 | `DELETE /api/runs/{id}/trace` | Remove only this terminal run’s decision recording, 204. Active or queued runs return 409. |
 | `GET /api/settings/traces` | Recording count, uncompressed and stored payload bytes, and per-run limits, 200. |
 
+## Decision comparison v1
+
+| Route | Contract |
+| --- | --- |
+| `POST /api/experiments/{id}/head-to-head` | One saved configuration, two policy choices and one required trace plan. Both queue entries commit together. Returns 202 with reference and candidate run IDs. |
+| `POST /api/comparisons/decisions` | Pass the pair of IDs returned above or two distinct saved run IDs in the same shape. Returns 200 with a versioned difference index. Active runs return 409. |
+| `GET /api/runs/{id}/snapshot-at?tick=12` | Returns 200 with `snapshot` holding the last committed map at or before the tick, including the initial map if applicable, or null. |
+
+Example launch body for Village
+
+```json
+{"reference":{"policy":"heuristic"},"candidate":{"policy":"random"},"trace":{"agents":[0,1,2,3,4,5,6,7,8,9],"start":0,"end":99,"stride":1}}
+```
+
+Use `q_learning` with a registered `checkpointId` for frozen evaluation. The index contains `sharedTicks`, `compared` agent pairs, field names in `mismatches`, and `differences` ordered by tick then agent with one or more kinds. `complete` describes full population coverage through equal completed horizons. `verifiedFirst` qualifies only the earliest intended action difference. See [coverage rules](EXPERIMENT_PROTOCOL.md#decision-comparison). Retrieve details on demand with the existing trace route. Deletion makes future reads unavailable. No comparison is persisted.
+
 ## DecisionTrace v1
 
 Omit `trace` to disable capture. For a baseline run with Agent 8 selected on ticks 51 and 52, post the following body to the experiment runs route.

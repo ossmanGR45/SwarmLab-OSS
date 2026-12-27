@@ -13,5 +13,6 @@ An ADR records context, alternatives, decision, consequences and status. A propo
 | [0007 Seasonal regrowth](0007-seasonal-regrowth.md) | Authorized for SL-028 on 2026-12-14 | World ruleset v2 and first headless study. |
 | [0008 Travel energy](0008-travel-energy.md) | Authorized for SL-030 on 2026-12-15 | Versioned movement energy and the travel Learn exercise. |
 | [0009 Decision traces](0009-decision-traces.md) | Accepted for SL-036 | Opt-in local recording, retention and budgets. |
+| [0010 Decision comparison](0010-decision-comparison.md) | Accepted 2026-12-27 | SL-037 matched pairs, coverage and explanations. |
 
 See [status](../../planning/STATUS.md) for further open questions that may warrant additional ADRs.

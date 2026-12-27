@@ -81,6 +81,7 @@ export interface RunSummary extends RunReceipt {
   experimentId: string
   provenance?: Record<string, unknown>
   seed: string
+  checkpointId?: string | null
   mode: StartRun['mode']
   status: RunStatus
   targetTicks: number
@@ -277,7 +278,7 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   return body as T
 }
 
-function post<T>(path: string, body: ExperimentDraft | StartRun, signal?: AbortSignal) {
+function post<T>(path: string, body: ExperimentDraft | StartRun | DecisionPair | MatchRequest, signal?: AbortSignal) {
   return request<T>(path, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal,
   })
@@ -425,3 +426,26 @@ export const deleteTrace = (id: string) =>
 
 export interface TraceUsage { storedBytes: number; runs: number; bytes: number; maxBytes: number; maxAgents: number; maxDecisions: number }
 export const getTraceUsage = (signal: AbortSignal) => request<TraceUsage>('/settings/traces', { signal })
+
+export interface DecisionPair { reference: string; candidate: string }
+export interface MatchChoice { policy: Policy; checkpointId?: string }
+interface MatchRequest { reference: MatchChoice; candidate: MatchChoice; trace: TracePlan }
+export interface Difference {
+  tick: number
+  agent: number
+  kinds: ('observation' | 'decision' | 'execution' | 'outcome')[]
+}
+export interface DecisionReport {
+  mismatches: string[]
+  compared: number
+  complete: boolean
+  verifiedFirst: boolean
+  differences: Difference[]
+  sharedTicks: number[]
+}
+export const launchPair = (id: string, command: MatchRequest) =>
+  post<DecisionPair>(`/experiments/${encodeURIComponent(id)}/head-to-head`, command)
+export const compareDecisions = (pair: DecisionPair, signal: AbortSignal) =>
+  post<DecisionReport>('/comparisons/decisions', pair, signal)
+export const snapshotAt = (id: string, tick: number, signal: AbortSignal) =>
+  request<{ snapshot: Snapshot | null }>(`/runs/${encodeURIComponent(id)}/snapshot-at?tick=${tick}`, { signal })

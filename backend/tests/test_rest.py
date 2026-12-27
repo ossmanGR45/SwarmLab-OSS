@@ -952,3 +952,31 @@ def test_trace_rest_boundaries_and_export_identity(tmp_path):
     assert document(app, "DELETE", base + "/trace")[0] == 204
     assert document(app, "GET", base + "/trace")[1]["state"] == "deleted"
     assert document(app, "GET", export)[1] == before
+
+
+def test_match_admission_is_atomic(tmp_path, monkeypatch):
+    app = create_app(tmp_path)
+    exp = create_experiment(app, policy="random", population=10, duration=100)
+    route = f"/api/experiments/{exp['id']}/head-to-head"
+    payload = {
+        "reference": {"policy": "heuristic"},
+        "candidate": {"policy": "q_learning"},
+        "trace": {"agents": [0], "start": 0, "end": 99, "stride": 1},
+    }
+    assert document(app, "POST", route, payload)[0] == 409
+    assert document(app, "GET", "/api/runs")[1]["items"] == []
+    payload["candidate"] = {"policy": "random"}
+    with monkeypatch.context() as m:
+        m.setattr(persistence, "MAX_QUEUED_RUNS", 1)
+        assert document(app, "POST", route, payload)[0] == 429
+    assert document(app, "GET", "/api/runs")[1]["items"] == []
+    status, pair = document(app, "POST", route, payload)
+    assert status == 202 and pair["reference"] != pair["candidate"]
+    assert document(app, "POST", "/api/comparisons/decisions", pair)[0] == 409
+    for run_id in pair.values():
+        assert document(app, "GET", f"/api/runs/{run_id}/trace")[1]["plan"][
+            "agents"
+        ] == [0]
+        assert document(app, "GET", f"/api/runs/{run_id}/snapshot-at?tick=0")[1] == {
+            "snapshot": None
+        }

@@ -219,6 +219,16 @@ Select **Add to comparison** from a run's Results page or use **Compare runs** i
 
 Review each run's observed coverage and outcome at the analysis tick. The seed table identifies completed matches, missing runs, incomplete outcomes and incompatible conditions. Matched differences use candidate minus reference. Their observed range describes the selected seeds. Select a run name to reopen its Results page. [Pairing and coverage rules](EXPERIMENT_PROTOCOL.md#interactive-comparison)
 
+## Compare decisions
+
+In a saved experiment, open **Run head-to-head**. Choose a policy on each side. Identical policies are useful for reproducibility. For frozen Q-learning choose a registered checkpoint on a supported world. Select **Run comparison** to queue both runs. Each records the first 50 agents or the entire population if smaller. The launcher uses the smallest whole stride that fits 10,000 choices per run. For different selections, record each run separately.
+
+Alternatively, select **Compare decisions** in Laboratory or Results, or open **Compare runs → Decisions**. Add one saved run to each side. Wait for both to finish. Switch to **Outcomes** to keep the pair for metric comparisons.
+
+- Click a map cell or select an agent. Both maps share the selection. Each map shows settled state. Expand **Observation and outcome** for the inputs that preceded a choice.
+- Use the timeline arrow keys, Home and End, or play at up to eight ticks per second. Playback waits for both frames. Rewind returns to tick zero. Previous and next difference move through all four categories in tick and agent order. Several agents can differ at one tick.
+- A held map shows its original tick. A missing decision stays empty. Compare terminal reasons when one run stops early. A [verified first divergence](EXPERIMENT_PROTOCOL.md#decision-comparison) may precede a later gap.
+
 ## Instruction discovery check
 
 On 2026-12-01, [OpenAI's official guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md) confirmed the startup instruction order described in [AGENTS.md](../AGENTS.md). It also documents `project_doc_max_bytes` (32 KiB by default) and configured fallback filenames. SwarmLab requires reading the linked documents explicitly. Restart in the intended directory after editing instructions. Check for overrides and the active project root if a new session loads unexpected instructions.

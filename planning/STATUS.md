@@ -1,6 +1,16 @@
 # Project status
 
-The local lab includes SL-001 through SL-023 and SL-025 through SL-036. See the [roadmap](../ROADMAP.md) and [backlog](BACKLOG.md) for the next experiments. [SwarmLab v1.0.0](https://github.com/ossmanGR45/SwarmLab-OSS/releases/tag/v1.0.0) is the first public release.
+The local lab includes SL-001 through SL-023 and SL-025 through SL-037. See the [roadmap](../ROADMAP.md) and [backlog](BACKLOG.md) for the next experiments. [SwarmLab v1.0.0](https://github.com/ossmanGR45/SwarmLab-OSS/releases/tag/v1.0.0) is the first public release.
+
+## SL-037 local verification
+
+The owner approved all eight [comparison decisions](../docs/decisions/0010-decision-comparison.md). SL-019 and SL-036 are implemented. The local branch starts at `4ec8c1a`. No public release is included.
+
+- Windows x64, Python 3.14.6, Node 24.22.3 and Chrome. In backend, `ruff check .`, `ruff format --check .`, `mypy src` and `python -m pytest -q --tb=short` passed with 303 tests and one POSIX-only skip. Tests cover atomic rollback, full population and sparse trace prefixes, identical frozen policies, seed and build differences, cancellation, extinction, deletion and generated OpenAPI.
+- In frontend, `npm run lint`, `npm run typecheck`, `npm run test:ci`, `npm run build` and `npm run test:e2e` passed with 35 unit tests and 12 browser tests. The Chrome suite exercised the launch, playback, keyboard controls, held maps, 320 px layout and Outcomes switch. A Windows connection reset appeared at disposable server shutdown during the sparse trace test. Its assertions passed. After refining the viewer copy and retry control, the frontend checks and all four cases in `npm run test:e2e -- decisionComparison.e2e.ts trace.e2e.ts` passed again without the reset. Checked 193 local documentation links and `git diff --cached --check`.
+- From the root, `uv run --project backend --no-sync python scripts/package_smoke.py` verified the installed app, two matching 100-tick runs, 101 snapshots each, restored exports and checkpoint. `python -m benchmarks.decision_comparison` measured [indexing and serialization](../docs/PERFORMANCE.md#decision-comparison-overhead) for two population sizes.
+- Independent review identified stride rounding, distinguishing checkpoints, handling deletion during playback and a terminal-state admission race. All four were addressed. A 12-agent, 3,333-tick regression test checks that the launcher stays within the 10,000-decision limit.
+- Seed 42 Village produced 489 paired decisions across 57 shared ticks. At tick 0 Agent 0 waited under Rule-based and moved north under Random. The latter run ended in extinction after 57 ticks. Rule-based reached 100. This example establishes no causal effect.
 
 ## SL-036 local verification
 

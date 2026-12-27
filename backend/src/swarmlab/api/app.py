@@ -35,6 +35,7 @@ from swarmlab.storage.repository import (
 from . import runner, stream
 from .boundary import ApiProblem, LocalBoundary, error_response, local_origins
 from .comparison import MAX_COMPARISON_BYTES, CompareRuns, ComparisonResult
+from .decisions import DecisionComparison, HeadToHead, Pair
 from .exports import MAX_EXPORT_BYTES, ExportFormat
 from .models import (
     ID_PATTERN,
@@ -225,6 +226,32 @@ def create_app(
         api: ExperimentService = Depends(service),
     ) -> RunView:
         return api.start_run(experiment_id, command)
+
+    @router.post("/experiments/{experiment_id}/head-to-head", status_code=202)
+    def head_to_head(
+        experiment_id: ResourceID,
+        command: HeadToHead,
+        api: ExperimentService = Depends(service),
+    ) -> Pair:
+        return api.head_to_head(experiment_id, command)
+
+    @router.post(
+        "/comparisons/decisions",
+        dependencies=[Depends(comparison_slot, scope="request")],
+    )
+    def decision_comparison(
+        command: Pair, response: Response, api: ExperimentService = Depends(service)
+    ) -> DecisionComparison:
+        response.headers["Cache-Control"] = "no-store"
+        return api.decision_comparison(command)
+
+    @router.get("/runs/{run_id}/snapshot-at")
+    def snapshot_at(
+        run_id: ResourceID,
+        tick: Annotated[int, Query(ge=0, lt=10000)],
+        api: ExperimentService = Depends(service),
+    ) -> dict[str, SnapshotView | None]:
+        return {"snapshot": api.snapshot_at(run_id, tick)}
 
     @router.get("/runs")
     def list_runs(
