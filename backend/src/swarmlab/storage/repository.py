@@ -33,6 +33,7 @@ from swarmlab.simulation.rewards import REWARD_VERSION
 from swarmlab.simulation.scheduler import Snapshot, StopReason
 from swarmlab.simulation.world import WORLD_RULESET_VERSION, WorldConfig
 
+from . import traces
 from .artifacts import (
     MAX_SNAPSHOT_BYTES,
     Artifact,
@@ -40,7 +41,7 @@ from .artifacts import (
     ArtifactStore,
     ArtifactUnavailable,
 )
-from .schema import SCHEMA_V1, SCHEMA_V2, SCHEMA_VERSION
+from .schema import SCHEMA_V1, SCHEMA_V2, SCHEMA_V3, SCHEMA_VERSION
 
 MAX_RECORD_BYTES = 128 * 1024
 MAX_QUEUED_RUNS = 32
@@ -194,7 +195,11 @@ class Repository:
             if version == 1:
                 for statement in SCHEMA_V2:
                     connection.execute(statement)
-                connection.execute("PRAGMA user_version = 2")
+                version = 2
+            if version == 2:
+                for statement in SCHEMA_V3:
+                    connection.execute(statement)
+                connection.execute("PRAGMA user_version = 3")
             elif version != SCHEMA_VERSION:
                 raise ValueError("unsupported repository schema version")
 
@@ -442,6 +447,7 @@ class Repository:
         epsilon: float | None = None,
         provenance: BuildProvenance | None = None,
         policy: PolicyKind | None = None,
+        trace: traces.TracePlan | None = None,
     ) -> Run:
         _validate_mode(mode, checkpoint_id, epsilon)
         if provenance is None:
@@ -545,7 +551,60 @@ class Repository:
                     timestamp,
                 ),
             )
+            if trace is not None:
+                if mode is RunMode.ADAPTATION:
+                    raise Conflict(
+                        "Adaptive policies do not support decision recording."
+                    )
+                try:
+                    trace.validate(experiment["population"], horizon)
+                except ValueError as exc:
+                    raise Conflict(str(exc)) from exc
+                traces.register(connection, run_id, trace)
             return self._run_by_id(connection, run_id)
+
+    def trace_plan(self, run_id: str) -> traces.TracePlan | None:
+        with self._connect() as db:
+            row = db.execute(
+                "SELECT * FROM decision_traces WHERE run_id=? AND deleted=0",
+                (run_id,),
+            ).fetchone()
+            return traces.plan_from(row) if row else None
+
+    def trace(self, run_id: str, tick: int | None = None) -> dict[str, object]:
+        with self._connect() as db:
+            db.execute("BEGIN")
+            self._run_by_id(db, run_id)
+            return traces.read(db, run_id, tick)
+
+    def trace_usage(self) -> dict[str, int]:
+        with self._connect() as db:
+            total, size = db.execute(
+                "SELECT count(*),coalesce(sum(size),0) FROM decision_traces "
+                "WHERE deleted=0"
+            ).fetchone()
+            return {
+                "runs": total,
+                "bytes": size,
+                "storedBytes": db.execute(
+                    "SELECT coalesce(sum(length(payload)),0) FROM decision_frames"
+                ).fetchone()[0],
+                "maxAgents": traces.MAX_AGENTS,
+                "maxDecisions": traces.MAX_DECISIONS,
+                "maxBytes": traces.MAX_BYTES,
+            }
+
+    def delete_trace(self, run_id: str) -> None:
+        with self._connect(write=True) as db:
+            if not self._run_by_id(db, run_id).status.terminal:
+                raise Conflict("Wait for the run to finish before deleting decisions.")
+            db.execute("DELETE FROM decision_frames WHERE run_id=?", (run_id,))
+            db.execute(
+                "UPDATE decision_traces SET deleted=1,plan='{}',plan_checksum='',"
+                "size=0,"
+                "records=0,last_tick=NULL WHERE run_id=?",
+                (run_id,),
+            )
 
     def run(self, run_id: str) -> Run:
         with self._connect() as connection:
@@ -662,7 +721,12 @@ class Repository:
             self._store_snapshot(connection, run, -1, snapshot)
 
     def commit_sample(
-        self, run_id: str, sample: Sample, *, stop_reason: StopReason | None = None
+        self,
+        run_id: str,
+        sample: Sample,
+        *,
+        stop_reason: StopReason | None = None,
+        trace: traces.Frame | None = None,
     ) -> Run:
         tick = sample.metrics.tick
         if (
@@ -687,6 +751,8 @@ class Repository:
                 run.world.ruleset != WORLD_RULESET_VERSION
             ):
                 raise ValueError("regrowth measurements must match the world ruleset")
+            if trace is not None:
+                traces.store(connection, run_id, tick, trace)
             if sample.snapshot is not None:
                 self._store_snapshot(
                     connection, run, tick, sample.snapshot, sample.agent_actions
@@ -976,7 +1042,9 @@ def reconcile_artifacts(
         _artifact(row)
         for row in connection.execute("SELECT * FROM artifacts ORDER BY relative_key")
     ]
-    issues = []
+    issues = [
+        ReconciliationIssue(f"trace/{i}", "corrupt") for i in traces.audit(connection)
+    ]
     for ref in refs:
         try:
             artifacts.read(ref)

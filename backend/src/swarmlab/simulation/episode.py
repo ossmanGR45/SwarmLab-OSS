@@ -15,7 +15,14 @@ from .policy import (
 )
 from .randomness import MAX_ROOT_SEED
 from .regrowth_metrics import RegrowthReading, measure_regrowth
-from .scheduler import ActionOutcome, Simulation, Snapshot, StopReason, TickResult
+from .scheduler import (
+    ActionOutcome,
+    Blocked,
+    Simulation,
+    Snapshot,
+    StopReason,
+    TickResult,
+)
 
 type RewardFunction = Callable[
     [Observation, ActionOutcome, TickResult], tuple[RewardComponent, ...]
@@ -44,6 +51,7 @@ class PolicyEpisode:
         if measure_rewards and reward is None:
             raise ValueError("measured rewards require a reward function")
         policy.reset(seed)
+        self.inputs: dict[int, tuple[Observation, ActionMask]] = {}
         self._simulation = simulation
         self._policy = policy
         self._learning = learning
@@ -73,7 +81,7 @@ class PolicyEpisode:
         """Measured components grouped by acting agent in resolution order."""
         return self._last_agent_rewards
 
-    def step(self) -> TickResult:
+    def step(self, *, capture: Blocked | None = None) -> TickResult:
         if self._failed:
             raise RuntimeError("policy episode failed")
         if self._stepping:
@@ -85,14 +93,14 @@ class PolicyEpisode:
 
         self._stepping = True
         try:
-            return self._step()
+            return self._step(capture)
         except BaseException:
             self._failed = True
             raise
         finally:
             self._stepping = False
 
-    def _step(self) -> TickResult:
+    def _step(self, capture: Blocked | None) -> TickResult:
         observations: dict[int, tuple[Observation, ActionMask]] = {}
         decision_snapshot: Snapshot | None = None
 
@@ -132,8 +140,13 @@ class PolicyEpisode:
         result = self._simulation.step(
             choose,
             prepare=prepare,
+            blocked=capture,
             on_resolved=record if self._learning or self._measure_rewards else None,
         )
+        if capture is not None or self.inputs:
+            self.inputs = {
+                i: observations[i] for i in capture or () if i in observations
+            }
         if decision_snapshot is not None:
             self.last_regrowth = measure_regrowth(
                 decision_snapshot,

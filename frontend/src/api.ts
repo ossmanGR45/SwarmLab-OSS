@@ -63,7 +63,7 @@ export type StartRun = (
   | { mode: 'baseline_evaluation' }
   | { mode: 'frozen_evaluation'; checkpointId: string }
   | { mode: 'online_adaptation'; checkpointId: string; epsilon: number }
-) & { policy?: Policy }
+) & { policy?: Policy; trace?: TracePlan }
 
 export interface RunCatalogEntry extends ExperimentRun {
   ordinal: number
@@ -396,3 +396,32 @@ export function listSnapshots(id: string, cursor: string | null, signal: AbortSi
   if (cursor !== null) params.set('cursor', cursor)
   return request<Page<Snapshot>>(`/runs/${encodeURIComponent(id)}/snapshots?${params}`, { signal })
 }
+
+export interface TracePlan {
+  agents: number[]
+  start: number
+  end: number
+  stride: number
+}
+
+export type TracePage = { state: 'unavailable' | 'deleted' } | {
+  state: 'recorded' | 'limited'
+  plan: TracePlan
+  records: number
+  bytes: number
+  lastTick: number | null
+  tick?: number
+  decisions?: Partial<Record<number, import('./DecisionEvidence').Decision & {
+    after: Pick<AgentSnapshot, 'position' | 'money' | 'alive' | 'energy' | 'food'>
+    reward: number
+  }>>
+}
+
+export const getTrace = (id: string, tick: number | null, signal: AbortSignal) =>
+  request<TracePage>(`/runs/${encodeURIComponent(id)}/trace` + (tick === null ? '' : '?tick=' + tick), { signal })
+
+export const deleteTrace = (id: string) =>
+  localResponse(`/runs/${encodeURIComponent(id)}/trace`, { method: 'DELETE', signal: AbortSignal.timeout(10000) })
+
+export interface TraceUsage { storedBytes: number; runs: number; bytes: number; maxBytes: number; maxAgents: number; maxDecisions: number }
+export const getTraceUsage = (signal: AbortSignal) => request<TraceUsage>('/settings/traces', { signal })

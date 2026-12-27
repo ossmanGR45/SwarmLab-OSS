@@ -51,6 +51,8 @@ From the root run `uv run --project backend --no-sync python research/decision_r
 
 From `frontend/`, run `npm run build` and `npm run test:e2e -- decisionReplay.e2e.ts`. The npm pretest builds the standalone HTML. The tests cover keyboard seeking, ranked values, selection, playback, terminal behavior, offline rendering and viewport widths of 320, 810 and 1440 pixels.
 
+For local recording, run `uv run --no-sync pytest tests/test_decision_traces.py tests/test_rest.py tests/test_storage.py` from backend. Compare traced and plain samples, including actual actions and rewards, across the three supported policies. Check inactive and partial runs, backup and restore, budget enforcement, corruption and export compatibility. From frontend, build and run `npm run test:e2e -- trace.e2e.ts` to inspect selected actions, navigate by keyboard across sparse map samples and delete a recording. From the root, profile the [worker overhead](PERFORMANCE.md#decision-recording-overhead) separately from correctness checks.
+
 ## Full browser workflow
 
 The browser tests use [Playwright](https://playwright.dev/docs/ci), pinned as an Apache-2.0 development dependency. The test launcher serves the built frontend and the normal API over one ephemeral loopback origin. Each test uses its own temporary SQLite and artifact store.

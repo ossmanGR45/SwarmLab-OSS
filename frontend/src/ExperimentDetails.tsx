@@ -7,13 +7,19 @@ import { eventDescriptions, eventKinds, formProblem, policies } from './experime
 import type { FieldErrors, FormProblem } from './experimentForm'
 import { InputField, ProblemNotice, SelectField } from './Fields'
 import { statusNames } from './runStream'
+import { TraceSetup, useTracePlan } from './TraceSetup'
 import { useCatalog } from './useCatalog'
 
 type LearningMode = 'frozen_evaluation' | 'online_adaptation'
 
-function CheckpointFields({ config, errors }: { config: ExperimentConfig; errors: FieldErrors }) {
+function CheckpointFields({ config, errors, mode, setMode }: {
+  mode: LearningMode
+  setMode: (mode: LearningMode) => void
+  config: ExperimentConfig
+  errors: FieldErrors
+}) {
   const catalog = useCatalog(listCheckpoints)
-  const [mode, setMode] = useState<LearningMode>('frozen_evaluation')
+
   const compatible = catalog.items.filter((checkpoint) =>
     checkpoint.population === config.population && checkpoint.versions.worldRuleset === config.worldRulesetVersion,
   )
@@ -64,8 +70,11 @@ function RunSetup({ experiment, openOnQueue, onQueued }: {
   const [queuing, setQueuing] = useState(false)
   const pending = useRef(false)
   const [policy, setPolicy] = useState<Policy>(experiment.config.policy)
+  const [mode, setMode] = useState<LearningMode>('frozen_evaluation')
+  const recording = useTracePlan(experiment.config)
   const learned = policy === 'q_learning'
 
+  const adaptive = learned && mode === 'online_adaptation'
   async function queue(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (pending.current) return
@@ -83,6 +92,7 @@ function RunSetup({ experiment, openOnQueue, onQueued }: {
     setReceipt(null)
     try {
       if (policy !== experiment.config.policy) command.policy = policy
+      if (!adaptive && recording.plan) command.trace = recording.plan
       const result = await startRun(experiment.id, command)
       setReceipt(result)
       onQueued(result)
@@ -102,17 +112,19 @@ function RunSetup({ experiment, openOnQueue, onQueued }: {
         <ProblemNotice problem={problem} />
         <SelectField name="run-policy" label="Run policy" value={policy}
           hint="Choose a policy for this run. The saved experiment supplies the scenario and seed."
-          onChange={event => setPolicy(event.target.value as Policy)}>
+          onChange={event => { setMode('frozen_evaluation'); setPolicy(event.target.value as Policy) }}>
           {Object.entries(policies).filter(([value]) => experiment.config.worldRulesetVersion === 1 || value !== 'q_learning')
             .map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </SelectField>
-        {learned ? <CheckpointFields config={experiment.config} errors={problem?.fields ?? {}} />
+        {learned ? <CheckpointFields mode={mode} setMode={setMode} config={experiment.config} errors={problem?.fields ?? {}} />
           : <p className="hint">Baseline evaluation · {policies[policy]}</p>}
+        {adaptive ? <p className="hint">Decision recording is unavailable while the policy learns. Choose frozen evaluation to record decisions.</p>
+          : <TraceSetup {...recording} />}
         {receipt && <div className="notice success run-receipt">
           <p role="status">Run submitted <code>{receipt.id}</code></p>
           <a className="button primary" href={`?run=${encodeURIComponent(receipt.id)}`}>Open laboratory <span aria-hidden="true">↗</span></a>
         </div>}
-        <button type="submit" className="button primary" disabled={queuing}>
+        <button type="submit" className="button primary" disabled={queuing || (!adaptive && !!recording.error)}>
           {queuing ? 'Submitting…' : receipt ? 'Queue another run' : 'Queue run'}<span aria-hidden="true">↗</span>
         </button>
       </fieldset>
@@ -265,7 +277,7 @@ export function ExperimentDetails({ id, laboratory = false, onRevised, onRemoved
     focusHeading.current = true
     setEditing(false)
   }} />
-  const setup = active ? <RunSetup experiment={experiment} openOnQueue={laboratory} onQueued={queued} /> : null
+  const setup = active ? <RunSetup key={experiment.id} experiment={experiment} openOnQueue={laboratory} onQueued={queued} /> : null
   return (
     <div className="builder">
       <div className="workspace-heading"><div>

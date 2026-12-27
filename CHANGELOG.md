@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Optional recording for selected agents and ticks in Rule-based, Random and frozen Q-learning runs. Inspect decisions in Laboratory or Results and check storage usage in Settings.
+- Opening a store upgrades its SQLite schema to v3. [Back up before upgrading](docs/DEPLOYMENT.md#back-up-restore-and-upgrade).
+
 ## [1.0.0](docs/releases/v1.0.0.md) · 2026-12-25
 
 This first release brings together a local experiment lab, reproducible training and a held-out study. [Install from source](docs/DEPLOYMENT.md#install-and-start) or test the [local ZIP](docs/DEPLOYMENT.md#install-the-local-zip).

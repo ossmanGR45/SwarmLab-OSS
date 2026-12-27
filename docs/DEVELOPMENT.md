@@ -158,6 +158,18 @@ Use the versioned API to create constant- and seasonal-regrowth runs or vary the
 
 Previously saved guided-study runs are available in experiment history and in the comparison picker.
 
+## Record local decisions
+
+Open **Save Village example**. Under **Run setup**, turn on **Record agent decisions**. Choose **Selected agents**, enter `8`, and set the first and last ticks to `51` and `52`. Leave **Every N ticks** at `1`. Queue the run and open **Laboratory → Inspect decisions**. Use the range control or Previous decision to compare Harvest and Eat. **Observation and outcome** shows credits, position, food, conflicts and reward components.
+
+Tick numbers and agent IDs start at zero. To inspect multiple agents, enter comma-separated IDs. Recording defaults off and belongs to this run only. Rule-based decisions include the matching rule. Random decisions show the uniform choice set. Frozen Q-learning includes the encoded row and legal values. Online adaptation is unsupported because its table changes.
+
+In Laboratory, pause the map or select an agent. The inspector follows the sampled tick when available. Decision navigation can show a different tick without moving the map. **Follow map** restores alignment. On Results, open the same inspector to revisit the last recorded tick. Tab to the slider and use arrows, Home or End. An unavailable tick is never replaced by a nearby decision. Dead agents have no later choices.
+
+Select up to 50 agents and 10,000 possible decisions. The estimate assumes 1 KiB per decision. The worker stops capture before the first batch beyond 16 MiB uncompressed per run or 128 KiB per tick. Simulation continues. Narrow the selection or increase the interval on large runs. **Settings → Decision recordings** shows stored payloads and the uncompressed budget use, excluding SQLite overhead.
+
+After completion, failure or cancellation, use **Delete recording → Confirm deletion** to remove the trace. Metrics, snapshots and existing backups remain. Old runs cannot recover unrecorded decisions. Back up any existing store before using this build. [Upgrade procedure](DEPLOYMENT.md#back-up-restore-and-upgrade)
+
 ## Decision Replay
 
 Choose **Decision Replay** in the experiment library or open [the local replay](http://127.0.0.1:8000/?view=decision-replay). The example is a reconstruction of the frozen SL-020 scarcity episode with seed `11557885522336586308`, grid 10 × 11 and ten agents. The run ended at zero-based tick 72. The study recorded metrics each tick. The viewer reconstructs the missing map frames from the checkpoint and checks the resulting episode against the archive.

@@ -94,6 +94,12 @@ Change just the policy. This separate **12 × 12** example uses seed **42** and 
 2. In **Laboratory**, reopen **Village example**, set **Run policy** to **Random** and queue the second run.
 3. In **Compare runs**, add Rule-based as the reference and Random as the candidate. Choose **Compare**. Find the first tick where survival differs.
 
+### Inspect your own decisions (source build)
+
+In the Village example, turn on **Record agent decisions** before queuing. Select Agent 8 and ticks 51–52. Open **Laboratory → Inspect decisions** and compare why it harvested at 51 and ate at 52. The same inspector is available in Results. [Recording, limits and deletion](docs/DEVELOPMENT.md#record-local-decisions)
+
+This feature is newer than the v1.0.0 download. Use a fresh data directory or [back up your store](docs/DEPLOYMENT.md#back-up-restore-and-upgrade) before opening it with the new build.
+
 ### Run without a browser
 
 After the backend setup, these two commands run the same example headlessly.

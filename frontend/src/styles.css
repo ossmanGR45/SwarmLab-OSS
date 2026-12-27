@@ -472,3 +472,15 @@ pre { overflow: auto; padding: .85rem; background: var(--surface); border-radius
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.trace-setup { display: grid; gap: .85rem; margin: 1rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.trace-setup > label { display: flex; align-items: center; gap: .55rem; font-size: .9rem; font-weight: 600; }
+.trace-setup input, .trace-panel input { accent-color: var(--action); }
+.trace-range { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit,minmax(min(100%, 8rem), 1fr)); }
+.trace-panel { font-variant-numeric: tabular-nums; min-width: 0; }
+.trace-panel input[type=range] { min-height: 32px; width: 100%; cursor: pointer; }
+.trace-panel select { min-width: 10rem; }
+.trace-panel .button-row { flex-wrap: wrap; }
+.trace-panel summary { cursor: pointer; font-weight: 600; }
+.trace-panel .lab-values { margin-top: .8rem; }
+.trace-panel .lab-values dd { overflow-wrap: anywhere; }

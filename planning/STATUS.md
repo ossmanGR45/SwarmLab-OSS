@@ -1,6 +1,15 @@
 # Project status
 
-The local lab includes SL-001 through SL-023 and SL-025 through SL-035. See the [roadmap](../ROADMAP.md) and [backlog](BACKLOG.md) for the next experiments. [SwarmLab v1.0.0](https://github.com/ossmanGR45/SwarmLab-OSS/releases/tag/v1.0.0) is the first public release.
+The local lab includes SL-001 through SL-023 and SL-025 through SL-036. See the [roadmap](../ROADMAP.md) and [backlog](BACKLOG.md) for the next experiments. [SwarmLab v1.0.0](https://github.com/ossmanGR45/SwarmLab-OSS/releases/tag/v1.0.0) is the first public release.
+
+## SL-036 local verification
+
+The owner approved [DecisionTrace v1](../docs/decisions/0009-decision-traces.md) after SL-034. Independent review identified plan integrity, worker cutoff, API typing and migration coverage issues. Follow-up review found no remaining blockers. The checksum now covers the uncompressed size too.
+
+- Windows x64, Python 3.14.6. From backend, `ruff check .`, `ruff format --check .`, `mypy src` and `python -m pytest -q --tb=short` passed with 298 tests and one POSIX-only skip. Tests cover action, reward and state parity, partial runs, migration, damaged recordings, retention, export stability and bounds. The generated OpenAPI description matches the API.
+- From frontend, `npm run lint`, `npm run typecheck`, `npm run test:ci`, `npm run build` and `npm run test:e2e` passed with 34 unit tests and 10 Chrome tests, including keyboard seeking, sparse coverage, narrow layout and confirmed deletion.
+- From the root, `python research/decision_replay.py` verified 73 ticks. `python -m benchmarks.local_capacity --smoke --out artifacts/trace-capacity.json` verified both paths at 100 ticks and 11 snapshots. `uv run --project backend --no-sync python scripts/package_smoke.py` verified two installed runs and backup restoration.
+- `python -m benchmarks.decision_traces` measured [10.4% Village overhead and 21.6% at maximum selection](../docs/PERFORMANCE.md#decision-recording-overhead). Use a larger stride to reduce overhead. This source change is unreleased.
 
 ## SL-024 release verification
 

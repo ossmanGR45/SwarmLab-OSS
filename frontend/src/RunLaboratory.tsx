@@ -1,3 +1,4 @@
+import { TracePanel } from './TracePanel'
 import { useEffect, useRef, useState } from 'react'
 import { cancelRun, errorMessage, getExperiment } from './api'
 import type { AgentSnapshot, Experiment, Policy, Snapshot } from './api'
@@ -221,6 +222,7 @@ function Laboratory({ id }: { id: string }) {
           </div>}
         </div>
       )}
+      {run && <TracePanel run={run} mapTick={snapshot?.tick} selected={selected} select={setSelected} />}
     </div>
   )
 }

@@ -8,6 +8,7 @@ from hashlib import sha256
 from starlette.responses import Response
 
 from swarmlab.storage.repository import Repository, RunStatus
+from swarmlab.storage.traces import TracePlan
 
 from .boundary import ApiProblem
 from .comparison import MAX_COMPARISON_BYTES, CompareRuns, compare_runs
@@ -130,11 +131,28 @@ class ExperimentService:
             checkpoint_id=command.checkpoint_id,
             epsilon=command.epsilon,
             policy=command.policy,
+            trace=TracePlan(
+                tuple(command.trace.agents),
+                command.trace.start,
+                command.trace.end,
+                command.trace.stride,
+            )
+            if command.trace
+            else None,
         )
         return RunView.model_validate(asdict(run))
 
     def run(self, run_id: str) -> RunView:
         return RunView.model_validate(asdict(self._repository.run(run_id)))
+
+    def trace(self, run_id: str, tick: int | None) -> dict[str, object]:
+        return self._repository.trace(run_id, tick)
+
+    def trace_usage(self) -> dict[str, int]:
+        return self._repository.trace_usage()
+
+    def delete_trace(self, run_id: str) -> None:
+        self._repository.delete_trace(run_id)
 
     def cancel(self, run_id: str) -> RunView:
         run = self._repository.finish_if_active(

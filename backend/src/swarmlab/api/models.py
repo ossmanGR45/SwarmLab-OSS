@@ -1,6 +1,6 @@
 """V1 REST boundary schemas and conversion to domain configuration."""
 
-from typing import Annotated, Self
+from typing import Annotated, Literal, Self
 
 from pydantic import (
     BaseModel,
@@ -211,7 +211,18 @@ class CreateExperiment(InputModel):
         return name
 
 
+class TraceInput(InputModel):
+    schema_version: Version = 1
+    agents: list[Annotated[int, Field(strict=True, ge=0, lt=500)]] = Field(
+        min_length=1, max_length=50
+    )
+    start: int = Field(strict=True, ge=0, lt=10000)
+    end: int = Field(strict=True, ge=0, lt=10000)
+    stride: int = Field(strict=True, ge=1, le=10000)
+
+
 class StartRun(InputModel):
+    trace: TraceInput | None = None
     policy: PolicyKind | None = None
     mode: RunMode = RunMode.BASELINE
     checkpoint_id: ObjectID | None = None
@@ -363,6 +374,66 @@ class MarketView(OutputModel):
     food: int
     treasury: int
     jobs: int
+
+
+class TraceOutcome(OutputModel):
+    energy: int
+    money: int
+    food: int
+    alive: bool
+    position: tuple[int, int]
+
+
+class DecisionView(OutputModel):
+    energy: int
+    food: int
+    money: int
+    position: tuple[int, int]
+    age: int
+    food_capacity: int
+    action_count: int
+    policy_type: str | None
+    cumulative_reward: float
+    food_here: int
+    market_position: tuple[int, int]
+    market_in_range: bool
+    market: MarketView | None
+    adjacent_food: dict[Action, int]
+    row: int | None
+    rule: str | None
+    legal: list[tuple[Action, float | None]]
+    blocked: dict[Action, str]
+    intended: Action
+    executed: Action
+    conflict: str | None
+    rewards: dict[str, float]
+    reward: float
+    after: TraceOutcome
+
+
+class TracePage(OutputModel):
+    schema_version: Version
+    state: Literal["recorded", "limited"]
+    plan: TraceInput
+    records: int
+    bytes: int
+    last_tick: int | None
+    tick: int | None = None
+    decisions: dict[str, DecisionView] | None = None
+
+
+class MissingTrace(OutputModel):
+    schema_version: Version
+    state: Literal["unavailable", "deleted"]
+
+
+class TraceUsage(OutputModel):
+    stored_bytes: int
+    runs: int
+    bytes: int
+    max_agents: int
+    max_decisions: int
+    max_bytes: int
 
 
 class PatchView(OutputModel):

@@ -931,3 +931,24 @@ def test_error_envelopes_keep_cors_and_cross_field_guidance(
     assert status == 500 and response_headers["access-control-allow-origin"] == origin
     assert json.loads(raw)["error"]["code"] == "internal_error"
     assert b"private detail" not in raw
+
+
+def test_trace_rest_boundaries_and_export_identity(tmp_path):
+    app = create_app(tmp_path)
+    experiment = create_experiment(app)
+    path = f"/api/experiments/{experiment['id']}/runs"
+    plan = {"start": 0, "end": 99, "agents": [1], "stride": 2}
+    assert document(app, "POST", path, {"trace": {**plan, "agents": [10]}})[0] == 409
+    status, run = document(app, "POST", path, {"trace": plan})
+    assert status == 202 and run["configSha256"] == experiment["configSha256"]
+    base = f"/api/runs/{run['id']}"
+    assert document(app, "GET", base + "/trace")[1]["lastTick"] is None
+    assert document(app, "GET", base + "/trace?tick=-1")[0] == 422
+    assert document(app, "DELETE", base + "/trace")[0] == 409
+    assert document(app, "POST", base + "/cancel", {})[0] == 200
+    export = base + "/export?format=json"
+    status, before = document(app, "GET", export)
+    assert status == 200 and "trace" not in json.dumps(before)
+    assert document(app, "DELETE", base + "/trace")[0] == 204
+    assert document(app, "GET", base + "/trace")[1]["state"] == "deleted"
+    assert document(app, "GET", export)[1] == before

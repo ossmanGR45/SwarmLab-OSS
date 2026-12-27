@@ -73,6 +73,10 @@ def heuristic_action(
 
 
 def _heuristic(observation: Observation, legal: ActionMask) -> Action:
+    return heuristic_choice(observation, legal)[0]
+
+
+def heuristic_choice(observation: Observation, legal: ActionMask) -> tuple[Action, str]:
     """Select the first applicable v1 heuristic rule in its fixed order."""
     agent = observation.agent
     low_energy = agent.energy <= 50
@@ -87,24 +91,24 @@ def _heuristic(observation: Observation, legal: ActionMask) -> Action:
     )
     for action, applicable in priorities:
         if applicable and action in legal:
-            return action
+            return action, action.value
 
     moves = [neighbor for neighbor in observation.neighbors if neighbor.action in legal]
     if low_food:
         for neighbor in moves:
             if neighbor.food > 0:
-                return neighbor.action
+                return neighbor.action, "seek_food"
     if low_money:
         market = observation.market_position
         distance = manhattan_distance(agent.position, market)
         if distance > 1:
             for neighbor in moves:
                 if manhattan_distance(neighbor.position, market) < distance:
-                    return neighbor.action
+                    return neighbor.action, "approach_market"
     if (
         low_energy
         and moves
         and not any(a in legal for a in (Action.EAT, Action.HARVEST, Action.BUY))
     ):
-        return moves[0].action
-    return Action.REST if Action.REST in legal else Action.WAIT
+        return moves[0].action, "search"
+    return (Action.REST if Action.REST in legal else Action.WAIT), "fallback"

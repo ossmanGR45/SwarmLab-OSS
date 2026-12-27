@@ -509,6 +509,220 @@
         "title": "CreateExperiment",
         "type": "object"
       },
+      "DecisionView": {
+        "properties": {
+          "actionCount": {
+            "title": "Actioncount",
+            "type": "integer"
+          },
+          "adjacentFood": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "title": "Adjacentfood",
+            "type": "object"
+          },
+          "after": {
+            "$ref": "#/components/schemas/TraceOutcome"
+          },
+          "age": {
+            "title": "Age",
+            "type": "integer"
+          },
+          "blocked": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "title": "Blocked",
+            "type": "object"
+          },
+          "conflict": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conflict"
+          },
+          "cumulativeReward": {
+            "title": "Cumulativereward",
+            "type": "number"
+          },
+          "energy": {
+            "title": "Energy",
+            "type": "integer"
+          },
+          "executed": {
+            "$ref": "#/components/schemas/Action"
+          },
+          "food": {
+            "title": "Food",
+            "type": "integer"
+          },
+          "foodCapacity": {
+            "title": "Foodcapacity",
+            "type": "integer"
+          },
+          "foodHere": {
+            "title": "Foodhere",
+            "type": "integer"
+          },
+          "intended": {
+            "$ref": "#/components/schemas/Action"
+          },
+          "legal": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "$ref": "#/components/schemas/Action"
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              ],
+              "type": "array"
+            },
+            "title": "Legal",
+            "type": "array"
+          },
+          "market": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MarketView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "marketInRange": {
+            "title": "Marketinrange",
+            "type": "boolean"
+          },
+          "marketPosition": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Marketposition",
+            "type": "array"
+          },
+          "money": {
+            "title": "Money",
+            "type": "integer"
+          },
+          "policyType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policytype"
+          },
+          "position": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Position",
+            "type": "array"
+          },
+          "reward": {
+            "title": "Reward",
+            "type": "number"
+          },
+          "rewards": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Rewards",
+            "type": "object"
+          },
+          "row": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Row"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule"
+          }
+        },
+        "required": [
+          "energy",
+          "food",
+          "money",
+          "position",
+          "age",
+          "foodCapacity",
+          "actionCount",
+          "policyType",
+          "cumulativeReward",
+          "foodHere",
+          "marketPosition",
+          "marketInRange",
+          "market",
+          "adjacentFood",
+          "row",
+          "rule",
+          "legal",
+          "blocked",
+          "intended",
+          "executed",
+          "conflict",
+          "rewards",
+          "reward",
+          "after"
+        ],
+        "title": "DecisionView",
+        "type": "object"
+      },
       "Distribution": {
         "properties": {
           "count": {
@@ -1110,6 +1324,27 @@
           "activeEventIds"
         ],
         "title": "MetricView",
+        "type": "object"
+      },
+      "MissingTrace": {
+        "properties": {
+          "schemaVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "state": {
+            "enum": [
+              "unavailable",
+              "deleted"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "state"
+        ],
+        "title": "MissingTrace",
         "type": "object"
       },
       "MultiplierInput": {
@@ -2025,6 +2260,16 @@
                 "type": "null"
               }
             ]
+          },
+          "trace": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TraceInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "title": "StartRun",
@@ -2083,6 +2328,205 @@
           "undefinedReason"
         ],
         "title": "SurvivorWealthView",
+        "type": "object"
+      },
+      "TraceInput": {
+        "additionalProperties": false,
+        "properties": {
+          "agents": {
+            "items": {
+              "exclusiveMaximum": 500.0,
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Agents",
+            "type": "array"
+          },
+          "end": {
+            "exclusiveMaximum": 10000.0,
+            "minimum": 0.0,
+            "title": "End",
+            "type": "integer"
+          },
+          "schemaVersion": {
+            "$ref": "#/components/schemas/Version",
+            "default": 1
+          },
+          "start": {
+            "exclusiveMaximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Start",
+            "type": "integer"
+          },
+          "stride": {
+            "maximum": 10000.0,
+            "minimum": 1.0,
+            "title": "Stride",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "agents",
+          "start",
+          "end",
+          "stride"
+        ],
+        "title": "TraceInput",
+        "type": "object"
+      },
+      "TraceOutcome": {
+        "properties": {
+          "alive": {
+            "title": "Alive",
+            "type": "boolean"
+          },
+          "energy": {
+            "title": "Energy",
+            "type": "integer"
+          },
+          "food": {
+            "title": "Food",
+            "type": "integer"
+          },
+          "money": {
+            "title": "Money",
+            "type": "integer"
+          },
+          "position": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Position",
+            "type": "array"
+          }
+        },
+        "required": [
+          "energy",
+          "money",
+          "food",
+          "alive",
+          "position"
+        ],
+        "title": "TraceOutcome",
+        "type": "object"
+      },
+      "TracePage": {
+        "properties": {
+          "bytes": {
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "decisions": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/DecisionView"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decisions"
+          },
+          "lastTick": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lasttick"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/TraceInput"
+          },
+          "records": {
+            "title": "Records",
+            "type": "integer"
+          },
+          "schemaVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "state": {
+            "enum": [
+              "recorded",
+              "limited"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "tick": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tick"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "state",
+          "plan",
+          "records",
+          "bytes",
+          "lastTick"
+        ],
+        "title": "TracePage",
+        "type": "object"
+      },
+      "TraceUsage": {
+        "properties": {
+          "bytes": {
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "maxAgents": {
+            "title": "Maxagents",
+            "type": "integer"
+          },
+          "maxBytes": {
+            "title": "Maxbytes",
+            "type": "integer"
+          },
+          "maxDecisions": {
+            "title": "Maxdecisions",
+            "type": "integer"
+          },
+          "runs": {
+            "title": "Runs",
+            "type": "integer"
+          },
+          "storedBytes": {
+            "title": "Storedbytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "storedBytes",
+          "runs",
+          "bytes",
+          "maxAgents",
+          "maxDecisions",
+          "maxBytes"
+        ],
+        "title": "TraceUsage",
         "type": "object"
       },
       "UnitInterval": {
@@ -3897,6 +4341,183 @@
         "summary": "List Snapshots"
       }
     },
+    "/api/runs/{run_id}/trace": {
+      "delete": {
+        "operationId": "delete_trace_api_runs__run_id__trace_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{32}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Local HTTP policy denied the request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource was not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid fields or cursor"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Local storage is unavailable"
+          }
+        },
+        "summary": "Delete Trace"
+      },
+      "get": {
+        "operationId": "get_trace_api_runs__run_id__trace_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-f]{32}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "tick",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "exclusiveMaximum": 10000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tick"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/TracePage"
+                    },
+                    {
+                      "$ref": "#/components/schemas/MissingTrace"
+                    }
+                  ],
+                  "title": "Response Get Trace Api Runs  Run Id  Trace Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Local HTTP policy denied the request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource was not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid fields or cursor"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Local storage is unavailable"
+          }
+        },
+        "summary": "Get Trace"
+      }
+    },
     "/api/settings/limits": {
       "get": {
         "operationId": "local_limits_api_settings_limits_get",
@@ -3963,6 +4584,74 @@
           }
         },
         "summary": "Local Limits"
+      }
+    },
+    "/api/settings/traces": {
+      "get": {
+        "operationId": "trace_usage_api_settings_traces_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraceUsage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Local HTTP policy denied the request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource was not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Invalid fields or cursor"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected service failure"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Local storage is unavailable"
+          }
+        },
+        "summary": "Trace Usage"
       }
     }
   }

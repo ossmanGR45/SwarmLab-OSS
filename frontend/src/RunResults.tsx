@@ -1,3 +1,4 @@
+import { TracePanel } from './TracePanel'
 import { useEffect, useState } from 'react'
 import { downloadResults, errorMessage, getResults } from './api'
 import type { ExportFormat, RunResultsData } from './api'
@@ -83,6 +84,7 @@ export function RunResults({ id }: { id: string }) {
           {results.run.terminalReason && stopDescription(results.run.terminalReason)}
         </p>}
       </section>
+      <TracePanel run={results.run} key={results.run.id} />
       {results.metrics.length ? <ResultsChart rows={results.metrics} target={results.coverage.targetTicks} />
         : <p className="panel">No measurements have been committed for this run.</p>}
     </>}
