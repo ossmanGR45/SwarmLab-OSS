@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.0](docs/releases/v1.2.0.md) · 2026-12-28 · Learning Dynamics
+
+- Trace missed food opportunities and compare five training budgets across 20 replicates and 30 fresh evaluation worlds. [Results](research/TRAINING_BUDGET_RESULTS_V1.md) include offline charts and reproducible protocols.
+- Train for up to 1,000 episodes in Python within the existing workload limit. Schedules above 50 use checkpoint schema 2. The default stays at 20 and existing checkpoints remain readable.
+
 ## [1.1.0](docs/releases/v1.1.0.md) · 2026-12-27 · Decision Intelligence
 
 - Run two policies head-to-head or inspect saved recordings in Compare runs → Decisions. Scrub synchronized Village maps, find the first recorded action difference and inspect execution, rewards and missing evidence.

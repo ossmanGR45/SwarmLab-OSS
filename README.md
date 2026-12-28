@@ -1,12 +1,12 @@
-# SwarmLab · Decision Intelligence
+# SwarmLab · Learning Dynamics
 
-**Ten agents. Two identical starting worlds. At the first decision, one agent waits. Its counterpart moves north.**
+**How much does longer training help?** In 30 fresh simulated worlds, survival at tick 100 rose from **0.73% after 20 episodes to 63.38% after 1,000**. The rule-based policy reached 96.67%. [Read the study](research/TRAINING_BUDGET_RESULTS_V1.md) or [download the charts and 100 trained models](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.2.0/SL-039-review.zip).
 
 SwarmLab is a local multi-agent simulation lab. Run two policies on the same seed, rewind to the first different choice and inspect what each agent saw, which moves were legal and how the world responded.
 
-[![Watch the 42-second head-to-head demo. Agent 0 waits under Rule-based and moves north under Random.](docs/demo/comparison.png)](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.1.0/head-to-head.mp4)
+[![Watch the 42-second head-to-head demo. Agent 0 waits under Rule-based and moves north under Random.](docs/demo/comparison.png)](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.2.0/head-to-head.mp4)
 
-**[Download the local lab](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.1.0/SwarmLab-1.1.0-local.zip)** · [Watch the demo](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.1.0/head-to-head.mp4) · [Captions](docs/demo/head-to-head.srt) · [Try the offline replay](#try-it-without-installing-anything) · [Build from source](#run-locally)
+**[Download the local lab](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.2.0/SwarmLab-1.2.0-local.zip)** · [Watch the demo](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.2.0/head-to-head.mp4) · [Captions](docs/demo/head-to-head.srt) · [Try the offline replay](#try-it-without-installing-anything) · [Build from source](#run-locally)
 
 The ZIP includes the browser app. Install with Python 3.14 and uv using the [quick start](docs/DEPLOYMENT.md#install-the-local-zip). **Upgrading from v1.0.0?** [Back up first](docs/DEPLOYMENT.md#back-up-restore-and-upgrade). Opening a store upgrades it to schema 3. The old app cannot reopen that copy.
 
@@ -26,7 +26,7 @@ The [comparison engine](backend/src/swarmlab/api/decisions.py) checks every livi
 
 **Agent 6 died with food in its inventory.** In this separate frozen Q-learning study, it had 19 chances to eat and chose Rest every time. [Watch the original walkthrough](docs/demo/agent-6.mp4) · [Captions](docs/demo/agent-6.srt)
 
-Download the [replay ZIP](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.1.0/decision-replay.zip), extract it and open `SwarmLab-Decision-Replay.html` in a browser. The file includes the village, ten agents and all 73 ticks of one reconstructed episode. It works offline. You can also [build it from source](docs/DEVELOPMENT.md#decision-replay).
+Download the [replay ZIP](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.2.0/decision-replay.zip), extract it and open `SwarmLab-Decision-Replay.html` in a browser. The file includes the village, ten agents and all 73 ticks of one reconstructed episode. It works offline. You can also [build it from source](docs/DEVELOPMENT.md#decision-replay).
 
 1. Choose **33 · Harvest**. Agent 6 picks up one unit of food.
 2. Step to **34 · Rest**. Eating is legal. Compare its Q-value with Rest, then open **Observation and outcome**.
@@ -51,11 +51,15 @@ The policy groups energy levels 1 through 25 together. The other four inputs sta
 
 The [policy](backend/src/swarmlab/simulation/q_learning.py#L98-L117) takes the highest value among legal actions. The [scheduler](backend/src/swarmlab/simulation/scheduler.py#L162-L247) resolves everyone's choices, then charges two energy per tick. Rest restores only one. At tick 52, the agent spent its last unit.
 
-That explains the choice. **Why did training give Eat a value of zero here?** To tell an unvisited action from one that learned a value near zero, we need [training visit counts](planning/BACKLOG.md#sl-038--audit-missed-food-opportunities).
+That explains the choice. **Why did training give Eat a value of zero here?** To tell an unvisited action from one that learned a value near zero, the [food audit](research/FOOD_RESULTS_V1.md) traced training visits and updates.
 
 Follow the implementation from [immutable observations](backend/src/swarmlab/simulation/policy.py) through [reward accounting](backend/src/swarmlab/simulation/rewards.py) to the [Python replay generator](research/decision_replay.py) and [React inspector](frontend/src/DecisionReplay.tsx). The [simulation core](docs/ARCHITECTURE.md) runs independently of the browser and database.
 
 ## Did training help?
+
+The [five-budget study](research/TRAINING_BUDGET_RESULTS_V1.md) compared 20, 50, 100, 500 and 1,000 episodes with 20 independent training replicates per budget. The largest gain came between 100 and 500. At 500 episodes 62.87% survived. The difference from 500 to 1,000 was uncertain. Longer schedules also extended exploration. The study used no shocks.
+
+### Original scarcity study
 
 The trained agents lasted longer on average. At the 100-tick horizon, the primary difference in survival between trained and untrained agents was **0 percentage points**.
 
@@ -90,7 +94,7 @@ Look for **Verified 73 ticks, seed 11557885522336586308**. The script reconstruc
 
 ## Run locally
 
-**[Download SwarmLab v1.1.0](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.1.0/SwarmLab-1.1.0-local.zip)** to skip the frontend build. You’ll need Python 3.14 and uv. Follow the [ZIP installation guide](docs/DEPLOYMENT.md#install-the-local-zip) or continue below to build from source. [Release notes](docs/releases/v1.1.0.md)
+**[Download SwarmLab v1.2.0](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.2.0/SwarmLab-1.2.0-local.zip)** to skip the frontend build. You’ll need Python 3.14 and uv. Follow the [ZIP installation guide](docs/DEPLOYMENT.md#install-the-local-zip) or continue below to build from source. [Release notes](docs/releases/v1.2.0.md)
 
 To build your own experiments, continue from the repository root with [Node.js 24.22.3 and npm 11.19.1](docs/DEVELOPMENT.md#toolchain). SwarmLab runs on a CPU without a cloud account, GPU or paid API.
 
@@ -131,7 +135,7 @@ Check that `initial_state_sha256` matches. For this seed, `measurements.survivin
 
 A good first contribution is a test that makes the row 35 puzzle easy to understand. Start with [the observation helper and boundary tests](backend/tests/test_q_learning.py). Can you construct two observations with different energy levels that encode to 35, then cross the threshold with one more unit? [Run the focused test and propose a change](CONTRIBUTING.md#your-first-contribution).
 
-Other questions to explore include [when two runs first diverge](planning/BACKLOG.md#sl-037--synchronized-decision-comparison), [whether longer training helps](planning/BACKLOG.md#sl-039--training-budget-experiment) and [whether agents need to distinguish food here from food nearby](planning/BACKLOG.md#sl-040--observation-encoding-experiment).
+The next research question is [whether agents need to distinguish food here from food nearby](planning/BACKLOG.md#sl-040--observation-encoding-experiment).
 
 [Roadmap](ROADMAP.md) · [Backlog](planning/BACKLOG.md) · [Project status](planning/STATUS.md) · [Training guide](docs/DEVELOPMENT.md#train-and-evaluate-q-learning) · [Tests](docs/TESTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 

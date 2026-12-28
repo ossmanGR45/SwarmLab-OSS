@@ -34,6 +34,8 @@ jobs:
       - run: uv run --no-sync ruff format --check .
       - run: uv run --no-sync mypy src
       - run: uv run --no-sync pytest
+      - name: Check research diagnostics and analysis fixtures
+        run: uv run --no-sync python -m pytest -q ../research/test_food_audit.py ../research/test_budget.py
       - name: Check Decision Replay against the held-out episode
         run: uv run --no-sync python ../research/decision_replay.py
       - run: uv build --no-build-isolation

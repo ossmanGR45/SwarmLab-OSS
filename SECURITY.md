@@ -1,6 +1,6 @@
 # Security policy
 
-SwarmLab v1.1.0 is a local lab for a single operator on a trusted machine. Bind the lab to loopback and keep stores and backups private. The source repository includes the threat model in `docs/THREAT_MODEL.md`. Security fixes target the latest stable release. Older versions remain available for reproduction. Please identify the affected version when reporting a problem.
+SwarmLab v1.2.0 is a local lab for a single operator on a trusted machine. Bind the lab to loopback and keep stores and backups private. The source repository includes the threat model in `docs/THREAT_MODEL.md`. Security fixes target the latest stable release. Older versions remain available for reproduction. Please identify the affected version when reporting a problem.
 
 ## Private reports
 

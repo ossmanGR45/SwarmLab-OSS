@@ -7,9 +7,9 @@ The owner authorized the combined SL-036 and SL-037 release after verification. 
 
 Branch `codex/sl-038-food-audit` from main `47640ab` contains the [protocol](../research/FOOD_PROTOCOL_V1.md), [results](../research/FOOD_RESULTS_V1.md) and [verification](STATUS.md#sl-038-food-audit). Preserve local raw output in `artifacts/food-v1`. Frozen agents missed every Harvest and Buy opportunity. Eat was never legal. The selected historical replay is separate.
 
-## SL-039 · Completed locally
+## SL-039 · Learning Dynamics v1.2.0
 
-The owner approved [protocol revision 2](../research/TRAINING_BUDGET_PROTOCOL_V1.md). The [results](../research/TRAINING_BUDGET_RESULTS_V1.md), [offline charts](../research/budget-results-v1/index.html) and [verification](STATUS.md#sl-039-study-verification) cover all five budgets. Preserve the original output under `artifacts/sl039-v1` until the owner decides on retention. The compact review archive excludes raw decisions and episode logs. All 30 study evaluation roots are now historical. No change to the default or public repository.
+The owner approved [protocol revision 2](../research/TRAINING_BUDGET_PROTOCOL_V1.md). The [results](../research/TRAINING_BUDGET_RESULTS_V1.md), [offline charts](../research/budget-results-v1/index.html) and [verification](STATUS.md#sl-039-study-verification) cover all five budgets. The [release archive](https://github.com/ossmanGR45/SwarmLab-OSS/releases/download/v1.2.0/SL-039-review.zip) includes all 100 checkpoints. Raw decisions and episode logs were removed after verification. Regenerate them with the study runner for a full audit. Reserve all 30 evaluation roots for historical comparisons. The training default remains 20 episodes.
 
 ## Next task
 
