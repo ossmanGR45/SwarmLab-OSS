@@ -41,3 +41,14 @@ The [release notes](../docs/releases/v1.0.0.md) map the four delivery gates to t
 ## Village renderer verification
 
 The Village and Grid views share [world geometry](../frontend/src/worldGeometry.ts). Tests covered stock levels 0 through 10. A browser check reopened a completed run, cycled two agents on one cell in both views and confirmed keyboard access at narrow widths. Independent review verified that the [art generator](../frontend/art/build_village.py) reproduced the sprite sheet with 512 distinct character tiles.
+
+## SL-038 food audit
+
+Local implementation on `codex/sl-038-food-audit` from `47640ab`. SL-020 and SL-034 complete. [Protocol](../research/FOOD_PROTOCOL_V1.md) at `e9ed514`, clean measurement revision `ed60d3b`. See the [report](../research/FOOD_RESULTS_V1.md) and [per-world data](../research/food-v1.csv). No changes to scientific rules, simulator, app, checkpoints or replay.
+
+Windows 11 x64, Ryzen 5 7535HS, 16,452,968,448 bytes RAM, Python 3.14.6. Commands below exited 0. From the repository root in PowerShell with backend/.venv/Scripts executables (shown by name) we ran the following.
+
+- `python research/food_audit.py artifacts/food-v1` took 3.86 s wall and 3.58 s process CPU internally. All 20 training and 40 development episodes matched plain copies on ordered outcomes, living series, final state, stop and applicable table bytes. Matched initial hashes across policies. Every Harvest and Eat execution matched its ledger entry. No failures. Frozen Eat rate undefined on all ten roots.
+- `python research/food_summary.py artifacts/food-v1 research/food-v1.csv` exported 60 rows. `python -m pytest -q research/test_food_audit.py` passed three tests including contention, corrupted ledger, zero denominators and updated zero. `ruff check research/*food*.py`, `ruff format --check research/*food*.py` and `git diff --cached --check` passed. `python research/decision_replay.py` verified all 73 historical ticks separately.
+- From backend, `ruff check .`, `ruff format --check .`, `mypy src` and `python -m pytest -q --tb=short` passed with 303 tests and one platform skip. Research-only change, no frontend or hosted CI run.
+- Independent review checked all 60 raw files and reconstructed the archived table digest from training coverage. The report clarifies the embedded historical plan versus active roots, shock settings and bootstrap seed. Follow-up review confirmed the summary and report against raw evidence. One checkpoint limits interpretation. SL-039 requires an approved protocol.
