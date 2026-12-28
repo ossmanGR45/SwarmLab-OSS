@@ -78,7 +78,7 @@ Pass the `revision` issued by Results or a JSON export to download either format
 
 ### Seasonal runs
 
-Experiment schema v1 accepts world ruleset v1 or v2. For world ruleset v2, `seasonalRegrowth` must be a boolean. Use `false` for constant regrowth and `true` for the alternating regional schedule. World ruleset v1 uses the existing request and response fields. World ruleset v2 accepts Random and Rule-based baseline runs. The existing Q-learning checkpoints are tied to v1.
+Experiment schema v1 accepts world ruleset v1 or v2. For world ruleset v2, `seasonalRegrowth` must be a boolean. Use `false` for constant regrowth and `true` for the alternating regional schedule. World ruleset v1 uses the existing request and response fields. World ruleset v2 accepts Random and Rule-based baseline runs. Both checkpoint file schemas use world ruleset v1. Catalog metadata reports the file schema in `versions.schema`.
 
 A v2 committed tick includes a `regrowth` object in metrics and JSON export. It records `decisions`, `localFood` (decisions with food in the current or a cardinal neighboring cell), `moves` (executed one-cell moves), `lowEnergy` (decisions at energy 50 or below), `missedMeals` (low-energy decisions without an Eat action), and `westStock` and `eastStock` (total patch stocks before actions). The CSV export for v2 adds the same fields as columns. Compare treats different world versions or regrowth modes as different scenarios.
 

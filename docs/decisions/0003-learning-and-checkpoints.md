@@ -10,6 +10,8 @@
 
 ## SL-009 contract v1
 
+[ADR 0011](0011-extended-training.md) extends the schedule limit with checkpoint schema 2. The original schema 1 remains valid.
+
 Store one uncompressed UTF-8 JSON file capped at 8 MiB. Include checkpoint schema `1`, the normalized training scenario and Q-learning parameters, world ruleset and RNG versions, algorithm, encoding and reward versions, ordered action IDs, the episode seed manifest and epsilon schedule, completed episode count, and software and environment provenance. Store the Q payload as standard base64 without whitespace, with its SHA-256 digest, explicit little-endian float32 dtype, and shape `[population, 216, 11]` in row-major order. The first axis maps directly to ascending stable agent IDs starting at zero. At 500 agents, the payload is 4,752,000 decoded bytes.
 
 Bound the file read before parsing. Check schema and version compatibility, manifest fields, action order, exact population and shape, base64 validity, decoded length, digest and finite values before installing any tables. A checkpoint can be used in a different evaluation scenario under the same compatible versions and with the same agent ID mapping. Publish a checkpoint for a completed training schedule by flushing a sibling temporary file and atomically renaming it. Exact continuation within an interrupted episode is outside v1.

@@ -47,6 +47,10 @@ World ruleset v2 adds a `regrowth` object to committed samples for local food ex
 
 The first table index is the stable agent ID. Loading validates the exact decoded length, digest, and finite values before any policy uses the payload. A compatible scenario has the same population and versions. The file is flushed and atomically published in its destination directory. The checkpoint represents completion of the training schedule. See the [episode contract](decisions/0003-learning-and-checkpoints.md#sl-009-contract-v1).
 
+## Checkpoint v2
+
+[ADR 0011](decisions/0011-extended-training.md) keeps the v1 fields and payload. The codec derives the required integer `schema_version` from the number of distinct training roots. Counts 1–50 require 1 and counts 51–1,000 require 2. Reject any mismatch. Both versions enforce 5,000,000 planned agent-ticks per schedule and 8 MiB per file. The catalog reports the validated schema under `versions.schema`. No stored file or database migration is required. Older readers support only schema 1. The legacy Python constant `CHECKPOINT_SCHEMA_VERSION` remains 1. Use `plan.checkpoint_schema` for individual files.
+
 ## SQLite repository v1
 
 The v1 store migrates through v2 to v3.

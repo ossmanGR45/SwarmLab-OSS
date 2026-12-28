@@ -4,6 +4,7 @@ from base64 import b64decode, b64encode
 from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 
@@ -67,7 +68,7 @@ def test_schedule_endpoints_and_single_episode() -> None:
 
 
 @pytest.mark.parametrize(
-    "seeds", [(), tuple(range(51)), (1, 1), (-1,), (True,), (1 << 64,)]
+    "seeds", [(), tuple(range(1001)), (1, 1), (-1,), (True,), (1 << 64,)]
 )
 def test_training_roots_are_bounded_distinct_unsigned_integers(
     seeds: tuple[int, ...],
@@ -85,6 +86,65 @@ def test_seed_groups_are_disjoint(
 ) -> None:
     with pytest.raises(ValueError, match="unique"):
         SeedManifest(training, tuning, held_out)
+
+
+@pytest.mark.parametrize(
+    ("episodes", "schema"), [(20, 1), (50, 1), (51, 2), (100, 2), (500, 2), (1000, 2)]
+)
+def test_schedule_dispatch_and_checkpoint_versions(
+    tmp_path: Path, episodes: int, schema: int
+) -> None:
+    # Exercise the real schedule loop without running a study or learning Q-values.
+    plan = TrainingPlan(
+        agents=AgentConfig(population=10, duration=100),
+        seeds=SeedManifest(training=tuple(range(episodes)), held_out=(2000,)),
+    )
+    with patch("swarmlab.simulation.training._run_episode", autospec=True) as episode:
+        result = train(plan)
+    assert len(result.episodes) == episodes
+    assert [call.args[0].root_seed for call in episode.call_args_list] == list(
+        range(episodes)
+    )
+    assert [call.args[-1] for call in episode.call_args_list] == list(
+        plan.epsilon_schedule()
+    )
+    assert plan.epsilon_schedule()[0] == 1.0
+    assert plan.epsilon_schedule()[-1] == 0.05
+
+    path = tmp_path / "schedule.json"
+    save_checkpoint(path, result.checkpoint)
+    document = json.loads(path.read_bytes())
+    assert document["schema_version"] == schema
+    assert document["completed_episodes"] == episodes
+    restored = load_checkpoint(path)
+    assert restored == result.checkpoint
+    if episodes == 1000:
+        assert evaluate(restored, 2000) == evaluate(result.checkpoint, 2000)
+        for field, invalid, reason in (
+            ("completed_episodes", 999, "completed training schedule"),
+            ("epsilon_schedule", document["epsilon_schedule"][:-1], "epsilon schedule"),
+            (
+                "seeds",
+                {**document["seeds"], "training": list(map(str, range(1001)))},
+                "episode seeds",
+            ),
+        ):
+            with pytest.raises(ValueError, match=reason):
+                checkpoints.decode_checkpoint(
+                    json.dumps({**document, field: invalid}).encode()
+                )
+    document["schema_version"] = 3 - schema
+    with pytest.raises(ValueError, match="schema version"):
+        checkpoints.decode_checkpoint(json.dumps(document).encode())
+
+
+def test_long_schedule_limits() -> None:
+    seeds = SeedManifest(training=tuple(range(1000)))
+    TrainingPlan(agents=AgentConfig(population=50, duration=100), seeds=seeds)
+    with pytest.raises(ValueError, match="planned agent-tick limit"):
+        TrainingPlan(agents=AgentConfig(population=50, duration=101), seeds=seeds)
+    with pytest.raises(ValueError, match="unique"):
+        SeedManifest(training=seeds.training, held_out=(999,))
 
 
 def test_planned_workload_uses_full_horizon() -> None:
@@ -203,6 +263,7 @@ def test_adaptation_learns_from_a_copy(trained: TrainingResult) -> None:
     ("key", "value", "message"),
     [
         (("schema_version",), True, "schema version"),
+        (("schema_version",), 3, "schema version"),
         (("versions", "world_ruleset"), 2, "world_ruleset version"),
         (("versions", "algorithm"), 2, "algorithm version"),
         (("versions", "encoding"), 2, "encoding version"),

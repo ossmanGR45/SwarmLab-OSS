@@ -277,11 +277,16 @@ def test_missing_corrupt_and_unsafe_artifacts_are_reported(tmp_path: Path) -> No
         repo.artifacts.publish(ArtifactKind.SNAPSHOT, b"x" * (MAX_SNAPSHOT_BYTES + 1))
 
 
-def test_checkpoint_catalog_round_trip_and_seed_compatibility(tmp_path: Path) -> None:
+@pytest.mark.parametrize(("episodes", "schema"), [(1, 1), (1000, 2)])
+def test_checkpoint_catalog_round_trip_and_seed_compatibility(
+    tmp_path: Path, episodes: int, schema: int
+) -> None:
     source = tmp_path / "checkpoint.json"
     plan = TrainingPlan(
         agents=scenario().agents,
-        seeds=SeedManifest(training=(4,), tuning=(5,), held_out=(6,)),
+        seeds=SeedManifest(
+            training=tuple(range(10, 10 + episodes)), tuning=(5,), held_out=(6,)
+        ),
     )
     artifact = TrainingCheckpoint(
         plan, BuildProvenance.capture(), QLearningPolicy(10).export_table_bytes()
@@ -289,6 +294,8 @@ def test_checkpoint_catalog_round_trip_and_seed_compatibility(tmp_path: Path) ->
     save_checkpoint(source, artifact)
     repo = Repository(tmp_path / "local")
     registered = repo.import_checkpoint(source)
+    assert registered.versions["schema"] == schema
+    assert registered.completed_episodes == episodes
     assert registered.id != registered.artifact_id
     assert registered.table_sha256 == artifact.table_sha256
     source.unlink()

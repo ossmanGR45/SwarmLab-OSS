@@ -15,7 +15,6 @@ from uuid import uuid4
 
 from swarmlab.experiment import ExperimentConfig, PolicyKind, RunMode
 from swarmlab.simulation.checkpoints import (
-    CHECKPOINT_SCHEMA_VERSION,
     MAX_CHECKPOINT_BYTES,
     BuildProvenance,
     decode_checkpoint,
@@ -1008,7 +1007,7 @@ class Repository:
             raw = stream.read(MAX_CHECKPOINT_BYTES + 1)
         data = decode_checkpoint(raw)
         versions = {
-            "schema": CHECKPOINT_SCHEMA_VERSION,
+            "schema": data.plan.checkpoint_schema,
             "worldRuleset": WORLD_RULESET_VERSION,
             "rng": RNG_VERSION,
             "algorithm": Q_LEARNING_VERSION,

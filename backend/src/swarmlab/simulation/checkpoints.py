@@ -1,4 +1,4 @@
-"""Bounded v1 interchange for training plans and independent Q-tables."""
+"""Bounded v1 and v2 interchange for training plans and independent Q-tables."""
 
 import json
 import os
@@ -24,7 +24,10 @@ from .randomness import MAX_ROOT_SEED, RNG_VERSION
 from .rewards import REWARD_VERSION
 from .world import WORLD_RULESET_VERSION, WorldConfig
 
+# Legacy import for v1 callers. Use plan.checkpoint_schema for individual files.
 CHECKPOINT_SCHEMA_VERSION = 1
+MAX_V1_EPISODES = 50
+MAX_TRAINING_EPISODES = 1_000
 MAX_CHECKPOINT_BYTES = 8 * 1024 * 1024
 MAX_TRAINING_AGENT_TICKS = 5_000_000
 _VERSIONS = {
@@ -48,8 +51,10 @@ class SeedManifest:
         groups = (self.training, self.tuning, self.held_out)
         if any(type(group) is not tuple for group in groups):
             raise ValueError("seed groups must be tuples")
-        if not 1 <= len(self.training) <= 50:
-            raise ValueError("training requires 1 to 50 episode seeds")
+        if not 1 <= len(self.training) <= MAX_TRAINING_EPISODES:
+            raise ValueError(
+                f"training requires 1 to {MAX_TRAINING_EPISODES} episode seeds"
+            )
         seen: set[int] = set()
         for group in groups:
             for root in group:
@@ -79,6 +84,15 @@ class TrainingPlan:
         )
         if planned_ticks > MAX_TRAINING_AGENT_TICKS:
             raise ValueError("training exceeds the 5,000,000 planned agent-tick limit")
+
+    @property
+    def checkpoint_schema(self) -> int:
+        """Keep short schedules readable by the original v1 loader."""
+        return (
+            CHECKPOINT_SCHEMA_VERSION
+            if len(self.seeds.training) <= MAX_V1_EPISODES
+            else 2
+        )
 
     def epsilon_schedule(self) -> tuple[float, ...]:
         start = float(self.learning.epsilon)
@@ -163,7 +177,7 @@ def save_checkpoint(path: Path, checkpoint: TrainingCheckpoint) -> None:
     """Publish a complete checkpoint atomically in an existing directory."""
     plan = checkpoint.plan
     document = {
-        "schema_version": CHECKPOINT_SCHEMA_VERSION,
+        "schema_version": plan.checkpoint_schema,
         "versions": _VERSIONS,
         "action_ids": _ACTION_IDS,
         "scenario": {
@@ -211,7 +225,7 @@ def save_checkpoint(path: Path, checkpoint: TrainingCheckpoint) -> None:
 
 
 def load_checkpoint(path: Path) -> TrainingCheckpoint:
-    """Read and validate a complete v1 file before returning any learned state."""
+    """Read and validate a completed schedule before returning any learned state."""
     with path.open("rb") as stream:
         raw = stream.read(MAX_CHECKPOINT_BYTES + 1)
     return decode_checkpoint(raw)
@@ -232,7 +246,6 @@ def decode_checkpoint(raw: bytes) -> TrainingCheckpoint:
         "schema_version versions action_ids scenario learning epsilon_end "
         "epsilon_schedule completed_episodes seeds provenance tables",
     )
-    _check_version(document["schema_version"], CHECKPOINT_SCHEMA_VERSION, "schema")
     versions = _record(document["versions"], " ".join(_VERSIONS))
     for name, version_id in _VERSIONS.items():
         _check_version(versions[name], version_id, name)
@@ -240,6 +253,7 @@ def decode_checkpoint(raw: bytes) -> TrainingCheckpoint:
         raise ValueError("incompatible checkpoint action order")
 
     plan = _load_plan(document)
+    _check_version(document["schema_version"], plan.checkpoint_schema, "schema")
     provenance = BuildProvenance(
         **_record(
             document["provenance"],

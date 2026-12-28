@@ -94,6 +94,8 @@ Use a new output path for each run. Read `mechanism.json` for matched summaries 
 
 ## Train and evaluate Q-learning
 
+For a longer schedule, supply up to 1,000 distinct roots in `SeedManifest.training`. Keep evaluation roots separate. Check admission without training by constructing a `TrainingPlan` and reading `plan.checkpoint_schema`. A 10-agent, 100-tick scenario permits 1,000 episodes. The default 50 agents and 1,000 ticks permit 100 episodes under the five-million agent-tick cap. Use a [v2-capable reader](DATA_MODEL.md#checkpoint-v2) for schedules longer than 50 episodes.
+
 From the repository root, open Python with `uv run --project backend --no-sync python` and run this small fixture. It saves a local checkpoint and pairs frozen Q-learning and the heuristic on the same held-out root.
 
 ```python
