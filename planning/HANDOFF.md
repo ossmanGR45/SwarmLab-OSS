@@ -7,8 +7,10 @@ The owner authorized the combined SL-036 and SL-037 release after verification. 
 
 Branch `codex/sl-038-food-audit` from main `47640ab` contains the [protocol](../research/FOOD_PROTOCOL_V1.md), [results](../research/FOOD_RESULTS_V1.md) and [verification](STATUS.md#sl-038-food-audit). Preserve local raw output in `artifacts/food-v1`. Frozen agents missed every Harvest and Buy opportunity. Eat was never legal. The selected historical replay is separate.
 
-## SL-039 · Revised protocol awaiting owner review
+## SL-039 Â· Completed locally
 
-The owner approved [ADR 0011](../docs/decisions/0011-extended-training.md). Local implementation `f924907` on `codex/sl-039-extended-schedules` extends the limit and preserves v1. See [verification](STATUS.md#sl-039-extended-schedules). No study runs have started.
+The owner approved [protocol revision 2](../research/TRAINING_BUDGET_PROTOCOL_V1.md). The [results](../research/TRAINING_BUDGET_RESULTS_V1.md), [offline charts](../research/budget-results-v1/index.html) and [verification](STATUS.md#sl-039-study-verification) cover all five budgets. Preserve the original output under `artifacts/sl039-v1` until the owner decides on retention. The compact review archive excludes raw decisions and episode logs. All 30 study evaluation roots are now historical. No change to the default or public repository.
 
-[SL-039](BACKLOG.md#sl-039--training-budget-experiment) awaits approval of [revision 2](../research/TRAINING_BUDGET_PROTOCOL_V1.md) covering 20, 50, 100, 500 and 1,000 episodes. After approval, implement and verify the runner and analysis, then freeze the manifest and code before data collection. Public pushes and merges require separate approval.
+## Next task
+
+[SL-040](BACKLOG.md#sl-040--observation-encoding-experiment) needs owner acceptance of encoding and checkpoint compatibility decisions. Propose separate current-cell and energy experiments. Consider a fixed 500-episode comparison budget, subject to protocol approval. Use fresh evaluation roots.
