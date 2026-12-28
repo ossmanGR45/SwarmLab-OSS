@@ -1,10 +1,10 @@
 # SL-039 · Does a longer training schedule improve survival?
 
-**Draft v1, revision 2 for owner review. No training or evaluation authorized by this document.** Supersedes draft 1 at `c903d44`. Based on [SL-038](FOOD_RESULTS_V1.md) at `0869189`. Approval applies to this study only. No new default, release or changes to accepted scientific rules.
+**Approved by the owner on 2026-12-28, v1 revision 2 at 5690bb7.** Supersedes draft 1 at `c903d44`. Based on [SL-038](FOOD_RESULTS_V1.md) at `0869189`. Approval applies to this study only. No new default, release or changes to accepted scientific rules.
 
-## Decision requested
+## Approved design
 
-Approve **20, 50, 100, 500 and 1,000 episodes**, 20 independent training replicates and 30 fresh evaluation worlds. The primary comparison is **1,000 versus 20**. Intermediate budgets show when gains appear or level off. [ADR 0011](../docs/decisions/0011-extended-training.md) allows extended schedules. It does not approve running this study.
+Use **20, 50, 100, 500 and 1,000 episodes**, 20 independent training replicates and 30 fresh evaluation worlds. The primary comparison is **1,000 versus 20**. Intermediate budgets show when gains appear or level off. [ADR 0011](../docs/decisions/0011-extended-training.md) allows extended schedules. It does not approve running this study.
 
 | Episodes | Checkpoint schema | ε at episode 20 (rounded) | Planned agent-ticks per schedule |
 | ---: | ---: | ---: | ---: |
