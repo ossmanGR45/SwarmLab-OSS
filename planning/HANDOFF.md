@@ -7,3 +7,5 @@ The owner authorized the combined SL-036 and SL-037 release after verification. 
 ## Next task
 
 [SL-038](BACKLOG.md#sl-038--audit-missed-food-opportunities) depends on SL-020 and SL-034. Prespecify diagnostics before collecting new evidence. Keep the 30 historical seeds separate from development evidence and distinguish the Agent 6 example from population results.
+
+SL-038 starts on codex/sl-038-food-audit from 47640ab. Both dependencies are complete. Scope is research scripts, tests, protocol, report and planning evidence. Check ledger reconciliation, observation parity, zero histories and undefined ratios before interpreting results.
