@@ -10,3 +10,7 @@ Branch `codex/sl-038-food-audit` from main `47640ab` contains the [protocol](../
 ## Next task
 
 [SL-039](BACKLOG.md#sl-039--training-budget-experiment) requires owner approval of a study protocol before training. Specify independent replicates, budgets, exploration, resource limits and fresh evaluation seeds. Keep rewards and encoding fixed. Public pushes and merges require separate approval.
+
+## SL-039 protocol review
+
+[Draft v1](../research/TRAINING_BUDGET_PROTOCOL_V1.md) is ready for owner review on `codex/sl-039-protocol` from `0869189`. Training and evaluation have not started. Confirm the 20/35/50 schedules with linear exploration decay, 20 replicates, 30 evaluation worlds and proposed analysis before implementation. See [draft checks](STATUS.md#sl-039-protocol-draft).
